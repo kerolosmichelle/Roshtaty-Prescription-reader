@@ -1,0 +1,12 @@
+﻿{
+  "name": "roshtaty-screenshots",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Regenerates the Roshtaty project screenshots with headless Chrome.",
+  "scripts": {
+    "shots": "node screenshot.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.16.0"
+  }
+}

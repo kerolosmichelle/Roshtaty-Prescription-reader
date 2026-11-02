@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary uploads (cleared after every request anyway)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Screenshot tooling
+node_modules/
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary output
+*.log
+map_out.txt
+
+# Local databases - review before publishing
+backend/data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3

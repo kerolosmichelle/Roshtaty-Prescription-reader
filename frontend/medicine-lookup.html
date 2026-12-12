@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roshtaty | Medicine lookup trial</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 32px 16px; background: #edf5f4; color: #122e32;
+               font: 16px/1.55 system-ui, sans-serif; }
+        main { max-width: 600px; margin: 5vh auto 0; padding: clamp(20px, 6vw, 42px);
+               background: white; border: 1px solid #d8e8e6; border-radius: 16px; box-shadow: 0 10px 35px #122e3210; }
+        h1 { margin: 12px 0; line-height: 1.14; }
+        a { color: #145d61; }
+        label { display: block; font-weight: 650; }
+        input, button { font: inherit; padding: 10px 12px; border-radius: 8px; }
+        input { width: 100%; margin: 6px 0 10px; border: 1px solid #738e90; }
+        button { background: #145d61; color: white; border: 0; cursor: pointer; font-weight: 650; }
+        button:disabled { opacity: .65; }
+        #status:empty, ul:empty { display: none; }
+        ul { padding-left: 22px; }
+        li { margin-top: 8px; }
+        .note { color: #3d5c5e; font-size: .92rem; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="/">Roshtaty home</a>
+        <h1>Medicine lookup trial</h1>
+        <p>Search the medicine database by typing a name. Photo scanning is not available on this trial host.</p>
+        <form id="lookup">
+            <label for="medicine">Medicine name</label>
+            <input id="medicine" maxlength="200" placeholder="Augmentin 1 gm tab" required autocomplete="off" dir="auto">
+            <button type="submit">Find candidates</button>
+        </form>
+        <p class="note">Results are candidates, not a prescription. Do not enter patient details or use results to make treatment decisions.</p>
+        <p id="status" role="status"></p>
+        <ul id="results"></ul>
+    </main>
+    <script>
+        const form = document.getElementById('lookup');
+        const input = document.getElementById('medicine');
+        const button = form.querySelector('button');
+        const status = document.getElementById('status');
+        const results = document.getElementById('results');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+            button.disabled = true;
+            status.textContent = 'Searching…';
+            results.replaceChildren();
+            try {
+                const response = await fetch('/api/medicines/lookup', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text})
+                });
+                if (!response.ok) throw new Error('Lookup unavailable');
+                const {candidates} = await response.json();
+                status.textContent = candidates.length ? 'Database candidates:' : 'No confident match found.';
+                for (const row of candidates) {
+                    const item = document.createElement('li');
+                    item.dir = 'auto';
+                    item.textContent = [row.brand_name, row.strength, row.dosage_form].filter(Boolean).join(' · ');
+                    results.append(item);
+                }
+            } catch {
+                status.textContent = 'Search is temporarily unavailable.';
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

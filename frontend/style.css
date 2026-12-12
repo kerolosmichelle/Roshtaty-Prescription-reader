@@ -570,6 +570,30 @@ svg {
     background: #fff6f5;
 }
 
+.ocr-engine {
+    display: grid;
+    gap: 6px;
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.ocr-engine select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.ocr-engine select:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
 .upload-divider {
     display: flex;
     align-items: center;

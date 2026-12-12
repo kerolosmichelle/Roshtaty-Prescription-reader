@@ -1,7 +1,11 @@
-from pydantic_settings import BaseSettings
 from functools import lru_cache
+from pathlib import Path
 from typing import Optional
-import os
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+DEFAULT_DATABASE = Path(__file__).resolve().parents[2] / "data" / "roshtaty.db"
 
 class Settings(BaseSettings):
     # App
@@ -12,7 +16,7 @@ class Settings(BaseSettings):
     PORT: int = 5000
 
     # Database
-    DATABASE_URL: str = "sqlite:///./data/roshtaty.db"
+    DATABASE_URL: str = f"sqlite:///{DEFAULT_DATABASE.as_posix()}"
 
     # Security
     SECRET_KEY: str = "change-me-in-production"
@@ -40,10 +44,11 @@ class Settings(BaseSettings):
     INGESTION_ENABLED: bool = True
     RATE_LIMIT_PER_MINUTE: int = 60
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = False
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+    )
 
 @lru_cache()
 def get_settings() -> Settings:

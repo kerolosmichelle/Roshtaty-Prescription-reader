@@ -1,8 +1,9 @@
 Flask
 flask-cors
-opencv-python-headless==4.10.0.84
+opencv-contrib-python==4.10.0.84
 pytesseract
 SQLAlchemy
+pydantic-settings
 Pillow
 numpy
 gunicorn

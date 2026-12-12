@@ -35,6 +35,12 @@ def _configure_tesseract():
             pytesseract.pytesseract.tesseract_cmd = candidate
             return
 
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    if local_app_data:
+        candidate = os.path.join(local_app_data, "Programs", "Tesseract-OCR", "tesseract.exe")
+        if os.path.isfile(candidate):
+            pytesseract.pytesseract.tesseract_cmd = candidate
+
 
 _configure_tesseract()
 

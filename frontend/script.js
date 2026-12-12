@@ -18,6 +18,7 @@ const elements = {
     fileName: document.getElementById("fileName"),
     fileSize: document.getElementById("fileSize"),
     removeFile: document.getElementById("removeFile"),
+    ocrEngine: document.getElementById("ocrEngine"),
     extractButton: document.getElementById("extractButton"),
     sampleButton: document.getElementById("sampleButton"),
     resultsPanel: document.getElementById("resultsPanel"),
@@ -256,6 +257,8 @@ function renderResult(result) {
     if (patient.date) chips.push(metaChip(ICON_CALENDAR, "Date", patient.date));
     if (patient.doctor) chips.push(metaChip(ICON_DOCTOR, "Doctor", patient.doctor));
     if (result.filename) chips.push(metaChip(ICON_FILE, "Source", result.filename));
+    const engine = Array.from(elements.ocrEngine.options).find(option => option.value === result.ocr_engine);
+    if (engine) chips.push(metaChip(ICON_FILE, "OCR engine", engine.textContent));
     elements.resultMeta.innerHTML = chips.join("");
 
     /* Stats */
@@ -263,7 +266,7 @@ function renderResult(result) {
     elements.statRow.innerHTML = `
         <div class="stat">
             <span class="stat-value">${Math.round(result.confidence || 0)}%</span>
-            <span class="stat-label">OCR confidence</span>
+            <span class="stat-label">OCR score</span>
         </div>
         <div class="stat">
             <span class="stat-value">${medicines.length}</span>
@@ -334,6 +337,7 @@ function renderResult(result) {
 
     /* Raw text */
     elements.rawText.textContent = result.raw_text || "";
+    elements.rawText.dir = result.language === "ara" ? "rtl" : "auto";
     elements.rawMeta.textContent = result.word_count ? `${result.word_count} words read` : "";
 
     resultActionsState(true);
@@ -367,6 +371,7 @@ async function runExtraction() {
     try {
         const formData = new FormData();
         formData.append("image", state.file);
+        formData.append("ocr_engine", elements.ocrEngine.value);
 
         const response = await fetch(`${API_BASE}/extract-text`, {
             method: "POST",
@@ -761,13 +766,29 @@ elements.clearHistory.addEventListener("click", () => {
 
 renderHistory();
 
+async function loadOcrEngines() {
+    try {
+        const response = await fetch(`${API_BASE}/api/health`);
+        if (!response.ok) return;
+        const { ocr_engines: engines } = await response.json();
+        if (!Array.isArray(engines)) return;
+        for (const option of elements.ocrEngine.options) {
+            option.disabled = !engines.includes(option.value);
+        }
+        if (engines.includes("paddle-en")) elements.ocrEngine.value = "paddle-en";
+    } catch {
+        // Keep the Tesseract default if capabilities cannot be loaded.
+    }
+}
+
+const ocrEnginesReady = loadOcrEngines();
 const params = new URLSearchParams(window.location.search);
 const demoParam = params.get("demo");
 const sampleParam = params.get("sample");
 
 if (demoParam !== null || sampleParam !== null) {
     const index = Number.parseInt(sampleParam || "0", 10) || 0;
-    window.setTimeout(() => loadSample(index), 250);
+    ocrEnginesReady.then(() => window.setTimeout(() => loadSample(index), 250));
 }
 
 

@@ -149,6 +149,15 @@
                     </button>
                 </div>
 
+                <label class="ocr-engine" for="ocrEngine">
+                    OCR engine
+                    <select id="ocrEngine">
+                        <option value="tesseract">Tesseract</option>
+                        <option value="paddle-en" disabled>PaddleOCR (English)</option>
+                        <option value="paddle-ar" disabled>PaddleOCR (Arabic)</option>
+                    </select>
+                </label>
+
                 <button class="button button-primary" id="extractButton" type="button" disabled>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     Extract prescription

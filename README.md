@@ -123,7 +123,21 @@ Make sure Tesseract is installed and accessible to the application. If it is not
 
 The OCR language defaults to English. Arabic recognition requires the appropriate Arabic language data to be installed and configured.
 
+### Enable PaddleOCR
+
+Install the optional packages in the same virtual environment to enable the PaddleOCR choices in the scanner.
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r backend\requirements-paddle.txt
+```
+
+If your virtual environment previously used `opencv-python-headless`, uninstall that package before installing the PaddleOCR requirements. Both OpenCV packages use the `cv2` namespace.
+
+PaddleOCR uses Learnova's model choices for local image recognition. The English mode uses PP-OCRv6 Small for detection and recognition. The Arabic mode uses the same detector and the Arabic PP-OCRv5 Mobile recognizer. Use **Raw text** to review Arabic scans. The model files are downloaded on first use and recognition runs on the local CPU. The browser defaults to PaddleOCR (English) when the optional packages are installed.
+
 ### Run the Application
+
+On Windows, double-click `start.bat` to start the app. It creates the project's virtual environment if needed and opens the browser once the server is ready.
 
 Start the Flask application:
 
@@ -151,7 +165,7 @@ The endpoint also supports the alias:
 
 `POST /api/extract`
 
-The request uses `multipart/form-data` with an image field.
+The request uses `multipart/form-data` with an `image` field. The optional `ocr_engine` field accepts `tesseract`, `paddle-en`, or `paddle-ar`. Requests that omit it use Tesseract. The response identifies the engine that ran.
 
 A successful response can contain:
 

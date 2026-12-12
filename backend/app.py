@@ -10,9 +10,11 @@ import uuid
 
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
+from PIL import UnidentifiedImageError
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from ocr import LANGUAGE, read_prescription
+from paddle_reader import RECOGNIZERS, paddle_available, read_paddle_prescription
 from parser import parse_prescription
 try:
     from services.medicine_matcher import MedicineMatcher
@@ -64,11 +66,15 @@ def home():
 
 @app.route("/api/health", methods=["GET"])
 def health():
+    engines = ["tesseract"]
+    if paddle_available():
+        engines.extend(RECOGNIZERS)
     return jsonify(
         {
             "success": True,
             "status": "ok",
             "ocr_language": LANGUAGE,
+            "ocr_engines": engines,
             "max_upload_mb": MAX_UPLOAD_MB,
         }
     )
@@ -92,12 +98,25 @@ def extract_text_api():
         allowed = ", ".join(sorted(ALLOWED_EXTENSIONS))
         return _error(f"Unsupported file type. Allowed: {allowed}.", 415, "unsupported_type")
 
+    engine = request.form.get("ocr_engine", "tesseract")
+    if engine != "tesseract" and engine not in RECOGNIZERS:
+        return _error("Choose a supported OCR engine.", 400, "unsupported_ocr_engine")
+    if engine in RECOGNIZERS and not paddle_available():
+        return _error(
+            "PaddleOCR is unavailable. Choose Tesseract or install the PaddleOCR dependencies.",
+            503,
+            "ocr_engine_unavailable",
+        )
+
     filename = f"{uuid.uuid4().hex}.{extension}"
     image_path = os.path.join(UPLOAD_FOLDER, filename)
     file.save(image_path)
 
     try:
-        ocr_result = read_prescription(image_path)
+        if engine == "tesseract":
+            ocr_result = read_prescription(image_path)
+        else:
+            ocr_result = read_paddle_prescription(image_path, engine)
 
         raw_text = ocr_result["text"]
         if not raw_text:
@@ -125,6 +144,7 @@ def extract_text_api():
                 "success": True,
                 "filename": file.filename,
                 "raw_text": raw_text,
+                "ocr_engine": engine,
                 "confidence": ocr_result["confidence"],
                 "word_count": ocr_result["word_count"],
                 "language": ocr_result["language"],
@@ -134,6 +154,8 @@ def extract_text_api():
             }
         )
 
+    except UnidentifiedImageError:
+        return _error("The uploaded file could not be opened as an image.", 422, "invalid_image")
     except ValueError as exc:
         return _error(str(exc), 422, "invalid_image")
     except Exception as exc:  # pragma: no cover - surfaced to the client

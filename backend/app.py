@@ -5,9 +5,13 @@ raw text plus a structured list of medicines.
 """
 
 import os
+import shutil
+import sqlite3
+import tempfile
 import time
 import uuid
 
+import pytesseract
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from PIL import UnidentifiedImageError
@@ -16,6 +20,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from ocr import LANGUAGE, read_prescription
 from paddle_reader import RECOGNIZERS, paddle_available, read_paddle_prescription
 from parser import parse_prescription
+from medicines_lookup import lookup, normalize
 try:
     from services.medicine_matcher import MedicineMatcher
 except Exception as e:
@@ -24,7 +29,11 @@ except Exception as e:
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.normpath(os.path.join(BASE_DIR, "..", "frontend"))
-UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
+UPLOAD_FOLDER = (
+    os.path.join(tempfile.gettempdir(), "roshtaty-uploads")
+    if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+    else os.path.join(BASE_DIR, "uploads")
+)
 
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "bmp", "tif", "tiff", "webp"}
 MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "10"))
@@ -66,7 +75,7 @@ def home():
 
 @app.route("/api/health", methods=["GET"])
 def health():
-    engines = ["tesseract"]
+    engines = ["tesseract"] if tesseract_available() else []
     if paddle_available():
         engines.extend(RECOGNIZERS)
     return jsonify(
@@ -78,6 +87,50 @@ def health():
             "max_upload_mb": MAX_UPLOAD_MB,
         }
     )
+
+
+def tesseract_available():
+    return bool(shutil.which(pytesseract.pytesseract.tesseract_cmd))
+
+
+def _apply_confirmed_candidates(medicines, candidates_by_line):
+    """Use a unique exact brand label; keep the parser's unmodified dosing fields."""
+    fallback = []
+    for medicine in medicines:
+        name = normalize(medicine["name"])
+        candidates = candidates_by_line.get(medicine["raw"], ())
+        named = [row for row in candidates if row["match_type"] == "exact"
+                 and row["matched_on"] == "brand"
+                 and (name == normalize(row["matched_text"])
+                      or name.startswith(normalize(row["matched_text"]) + " "))]
+        confirmed = [row for row in named if row["strength_confirmed"] and row["form_confirmed"]]
+        identities = {(normalize(row["brand_name"]), row["strength"], row["dosage_form"]): row
+                      for row in confirmed}
+        if len(identities) == 1:
+            row = next(iter(identities.values()))
+            medicine["database_match"] = {"brand_name": row["brand_name"], "tier": row["tier"]}
+        else:
+            fallback.append(medicine)
+    return fallback
+
+
+@app.route("/medicine-lookup", methods=["GET"])
+def lookup_page():
+    return send_from_directory(FRONTEND_DIR, "medicine-lookup.html")
+
+
+@app.route("/api/medicines/lookup", methods=["POST"])
+def lookup_medicines_api():
+    payload = request.get_json(silent=True)
+    text = payload.get("text") if isinstance(payload, dict) else None
+    if not isinstance(text, str) or not text.strip() or len(text) > 200:
+        return _error("Send 1 to 200 characters of medicine text.", 400, "invalid_text")
+    try:
+        return jsonify({"success": True, "candidates": lookup(text),
+                        "notice": "Search candidates only. Verify against the original prescription."})
+    except (OSError, ValueError, sqlite3.Error):
+        app.logger.exception("Medicine lookup unavailable")
+        return _error("Medicine lookup is temporarily unavailable.", 503, "lookup_unavailable")
 
 
 @app.route("/extract-text", methods=["POST"])
@@ -108,6 +161,10 @@ def extract_text_api():
             "ocr_engine_unavailable",
         )
 
+    if engine == "tesseract" and not tesseract_available():
+        return _error("Tesseract is not installed in this environment. Use the text-only lookup for this trial.",
+                      503, "ocr_engine_unavailable")
+
     filename = f"{uuid.uuid4().hex}.{extension}"
     image_path = os.path.join(UPLOAD_FOLDER, filename)
     file.save(image_path)
@@ -126,13 +183,29 @@ def extract_text_api():
                 "no_text",
             )
 
+        # Consult the read-only index before invoking the existing parser. This
+        # returns suggestions, not dosing, and never substitutes ambiguous rows.
+        try:
+            candidates_by_line = {
+                line: lookup(line)
+                for line in dict.fromkeys(s.strip()[:300] for s in raw_text.splitlines()[:24])
+                if line
+            }
+        except (OSError, ValueError, sqlite3.Error):
+            app.logger.exception("Medicine lookup unavailable; using existing parser")
+            candidates_by_line = {}
+
         parsed = parse_prescription(raw_text)
         medicines = parsed["medicines"]
+        fallback = _apply_confirmed_candidates(medicines, candidates_by_line)
         try:
-            if MedicineMatcher is not None:
+            if fallback and MedicineMatcher is not None:
                 matcher = MedicineMatcher()
                 try:
-                    medicines = matcher.enrich_medicines(medicines)
+                    replacements = iter(matcher.enrich_medicines(fallback))
+                    fallback_ids = {id(medicine) for medicine in fallback}
+                    medicines = [next(replacements) if id(medicine) in fallback_ids else medicine
+                                 for medicine in medicines]
                 finally:
                     matcher.close()
         except Exception as e:

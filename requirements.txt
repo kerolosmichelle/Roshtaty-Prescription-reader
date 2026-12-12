@@ -1,0 +1,9 @@
+Flask
+flask-cors
+opencv-contrib-python-headless==4.10.0.84
+pytesseract
+SQLAlchemy
+pydantic-settings
+Pillow
+numpy<2.3
+gunicorn

@@ -25,6 +25,7 @@ Usage:
     python3 backend/tools/evaluate_matcher.py --split both --jobs 4
     python3 backend/tools/evaluate_matcher.py --split both --sample 20000   # fixed random sample
     python3 backend/tools/evaluate_matcher.py --split heldout --max-seconds 600 --resume
+    python3 backend/tools/evaluate_matcher.py --split arabic
 """
 
 from __future__ import annotations
@@ -53,7 +54,11 @@ DEFAULT_DB = os.path.join(REPO_ROOT, "data", "roshtaty_medicines.db")
 DEFAULT_DATA = os.path.join(REPO_ROOT, "data", "training")
 DEFAULT_OUT = os.path.join(DEFAULT_DATA, "results")
 
-SPLIT_FILES = {"train": "ocr_eval_train.jsonl.gz", "heldout": "ocr_eval_heldout.jsonl.gz"}
+SPLIT_FILES = {
+    "train": "ocr_eval_train.jsonl.gz",
+    "heldout": "ocr_eval_heldout.jsonl.gz",
+    "arabic": "arabic_eval_heldout.jsonl.gz",
+}
 REAL_FILE = "real_prescription_lines.jsonl"
 
 BANDS = ("high", "medium", "low")
@@ -435,7 +440,12 @@ def markdown_report(summary: dict, split: str, failures: list[dict]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate the medicine matcher on the OCR-style set.")
-    parser.add_argument("--split", default="heldout", choices=("train", "heldout", "both", "real"), help="which set to run")
+    parser.add_argument(
+        "--split",
+        default="heldout",
+        choices=("train", "heldout", "both", "real", "arabic"),
+        help="which set to run",
+    )
     parser.add_argument("--db", default=DEFAULT_DB, help="medicine database")
     parser.add_argument("--data-dir", default=DEFAULT_DATA, help="folder holding the generated set")
     parser.add_argument("--out", default=DEFAULT_OUT, help="folder for the results files")

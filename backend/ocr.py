@@ -9,6 +9,8 @@ import pytesseract
 from PIL import Image, ImageOps
 from pytesseract import Output
 
+from ocr_languages import DEFAULT_LANGUAGES, installed_languages, resolve_languages
+
 # ---------------------------------------------------------------------------
 # Tesseract discovery
 # ---------------------------------------------------------------------------
@@ -44,21 +46,19 @@ def _configure_tesseract():
 
 _configure_tesseract()
 
-OCR_LANG = os.environ.get("OCR_LANG", "eng")
 
-# Languages we request from Tesseract. Missing traineddata files are dropped so
-# the app still works on a default (English-only) Tesseract installation.
-ocr_languages = [lang.strip() for lang in OCR_LANG.split("+") if lang.strip()]
-try:
-    available_languages = set(pytesseract.get_languages(config=""))
-    ocr_languages = [lang for lang in ocr_languages if lang in available_languages]
-except Exception:  # pragma: no cover - tesseract not installed
-    available_languages = set()
+def available_languages() -> set[str]:
+    """Tesseract language codes installed on this machine."""
+    return installed_languages()
 
-if not ocr_languages:
-    ocr_languages = ["eng"]
 
-LANGUAGE = "+".join(ocr_languages)
+LANGUAGE = resolve_languages()
+
+# Words Tesseract's Arabic output can carry that no regex wants: bidi marks.
+_BIDI_MARKS = str.maketrans({"\u061c": None, "\u200e": None, "\u200f": None,
+                             "\u202a": None, "\u202b": None, "\u202c": None,
+                             "\u202d": None, "\u202e": None, "\u2066": None,
+                             "\u2067": None, "\u2068": None, "\u2069": None})
 
 
 # ---------------------------------------------------------------------------
@@ -128,14 +128,14 @@ def _variants(image):
 # OCR
 # ---------------------------------------------------------------------------
 
-def _ocr(image, psm):
+def _ocr(image, psm, lang=None):
     """Run one Tesseract pass and rebuild line-structured text plus confidence."""
 
     config = f"--oem 3 --psm {psm}"
 
     data = pytesseract.image_to_data(
         image,
-        lang=LANGUAGE,
+        lang=lang or LANGUAGE,
         config=config,
         output_type=Output.DICT,
     )
@@ -167,6 +167,7 @@ def _ocr(image, psm):
     text = "\n".join(
         " ".join(words) for _, words in sorted(grouped.items())
     ).strip()
+    text = text.translate(_BIDI_MARKS)
 
     confidence = round(sum(confidences) / len(confidences), 1) if confidences else 0.0
 
@@ -183,13 +184,16 @@ def extract_text(image_path):
     return read_prescription(image_path)["text"]
 
 
-def read_prescription(image_path):
+def read_prescription(image_path, language: str | None = None):
     """Run OCR on a prescription image and return text plus a confidence score.
 
-    The first variant and page-segmentation mode handle the common case. Clean
-    scans stop there; only difficult photos fall back to extra passes.
+    `language` is what the caller asked for ("ar", "arabic", "eng+ara", ...);
+    None uses the configured default. The first variant and page-segmentation
+    mode handle the common case. Clean scans stop there; only difficult photos
+    fall back to extra passes.
     """
 
+    lang = resolve_languages(language)
     image = load_image(image_path)
 
     if image is None or image.size == 0:
@@ -202,7 +206,7 @@ def read_prescription(image_path):
 
     for index, candidate in enumerate(variants):
         try:
-            result = _ocr(candidate, 6)
+            result = _ocr(candidate, 6, lang)
         except pytesseract.TesseractNotFoundError as exc:
             raise RuntimeError(
                 "Tesseract OCR is not installed. Install it and add it to PATH."
@@ -221,7 +225,7 @@ def read_prescription(image_path):
     # Hard images: try a different segmentation mode on the best variant.
     if best and best["confidence"] < 70:
         try:
-            alternative = _ocr(variants[best_index], 4)
+            alternative = _ocr(variants[best_index], 4, lang)
         except pytesseract.TesseractNotFoundError as exc:
             raise RuntimeError(
                 "Tesseract OCR is not installed. Install it and add it to PATH."
@@ -233,11 +237,11 @@ def read_prescription(image_path):
                 best = {**alternative, "score": score}
 
     if best is None:
-        return {"text": "", "confidence": 0.0, "word_count": 0, "language": LANGUAGE}
+        return {"text": "", "confidence": 0.0, "word_count": 0, "language": lang}
 
     return {
         "text": best["text"],
         "confidence": best["confidence"],
         "word_count": best["word_count"],
-        "language": LANGUAGE,
+        "language": lang,
     }

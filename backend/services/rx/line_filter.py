@@ -29,7 +29,10 @@ PATIENT_LABEL_RE = re.compile(
     r"^\s*(?:patient(?:\s*name)?|pt|name|full\s*name|age|sex|gender|dob|"
     r"date\s*of\s*birth|birth\s*date|weight|height|address|phone|mobile|tel|"
     r"telephone|mrn|file\s*(?:no|number)|id\s*(?:no|number)|national\s*id|"
-    r"diagnosis|complaint)\b\s*[:.\-]?",
+    r"diagnosis|complaint|"
+    # Arabic: "اسم المريض", "السن", "العمر", "النوع", "التاريخ", "التشخيص" ...
+    r"اسم\s*المريض|المريض|الاسم|السن|العمر|النوع|الجنس|الوزن|الطول|العنوان|"
+    r"التاريخ|التشخيص|تليفون|موبايل|هاتف)\b\s*[:.\-]?",
     re.IGNORECASE,
 )
 
@@ -45,7 +48,10 @@ DOCTOR_RE = re.compile(
     r"\b(dr|doctor|prof|professor|consultant|specialist|clinic|hospital|"
     r"medical\s+cent(?:er|re)|polyclinic|pharmacy|dispensary|laborator(?:y|ies)|"
     r"license|licence|registration|street|st\.|road|rd\.|building|floor|suite|"
-    r"fax|e-?mail|www\.|https?)\b",
+    r"fax|e-?mail|www\.|https?|"
+    # Arabic letterhead: "دكتور", "عيادة", "مستشفى", "مركز", "صيدلية", "معمل".
+    r"دكتور|دكتورة|د\.|عياد[هة]|مستشف[ىي]|مركز|صيدلي[هة]|معمل|تحاليل|"
+    r"شارع|توقيع)\b",
     re.IGNORECASE,
 )
 
@@ -53,7 +59,8 @@ DATE_LABEL_RE = re.compile(r"^\s*(?:date|dated|d\.?o\.?b)\b\s*[:.\-]?", re.IGNOR
 
 LETTERHEAD_STRONG_RE = re.compile(
     r"\b(dr|doctor|professor|consultant|specialist|clinic|hospital|polyclinic|"
-    r"pharmacy|dispensary|laborator(?:y|ies)|medical\s+cent(?:er|re))\b",
+    r"pharmacy|dispensary|laborator(?:y|ies)|medical\s+cent(?:er|re)|"
+    r"دكتور|دكتورة|عياد[هة]|مستشف[ىي]|صيدلي[هة]|معمل|تحاليل)\b",
     re.IGNORECASE,
 )
 
@@ -77,11 +84,15 @@ DEPARTMENT_RE = re.compile(
     re.IGNORECASE,
 )
 
-RX_MARKER_RE = re.compile(r"^\s*(?:rx|r\s*/|prescription)\s*[:.\-]?\s*$", re.IGNORECASE)
+RX_MARKER_RE = re.compile(
+    r"^\s*(?:rx|r\s*/|prescription|روشت[هة]|الروشت[هة]|ر)\s*[:.\-]?\s*$",
+    re.IGNORECASE,
+)
 
 INSTRUCTION_START_RE = re.compile(
     r"^\s*(?:take|use|apply|give|administer|continue|stop|follow|advice|advise|"
-    r"notes?|review|investigations?|refer|come\s+back)\b",
+    r"notes?|review|investigations?|refer|come\s+back|"
+    r"خذ|تناول|استعمل|استخدم|دهان|استمر|ايقاف|تعليمات|ملاحظات|نصائح)\b",
     re.IGNORECASE,
 )
 

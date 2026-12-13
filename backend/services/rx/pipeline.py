@@ -8,6 +8,7 @@ puts them in order and trims the result for the browser.
 
 from __future__ import annotations
 
+from . import messages
 from .fuzzy_match import get_index
 from .interactions import REVIEW_ONLY, get_engine
 from .line_filter import classify_lines
@@ -46,8 +47,44 @@ def _medicine_summary(line_index: int, match: dict) -> dict:
     }
 
 
-def analyse_text(text: str, patient_name: str | None = None) -> dict:
-    """Analyse one block of OCR text. Raises ValueError on empty input."""
+def _localise(result: dict) -> None:
+    """Rewrite the sentences this API generates in Arabic, in place.
+
+    The English response never passes through here, so it stays exactly what it
+    was. Drug names, strengths and doses are left alone, and the label quote
+    stays in English with an Arabic line saying so.
+    """
+    result["disclaimer"] = messages.DISCLAIMER_AR
+    result["review_notice"] = messages.REVIEW_ONLY_AR
+
+    for finding in result["interactions"]:
+        finding["title"] = messages.finding_title(finding["rule"], finding["ingredients"])
+        finding["message"] = messages.finding_message(finding)
+        finding["severity_label"] = messages.SEVERITY_LABEL_AR.get(
+            finding["severity"], finding["severity"]
+        )
+
+    for medicine in result["medicines"]:
+        medicine["review_reason"] = messages.review_reason(medicine["review_reason"], "ar")
+
+    for item in result["unchecked"]:
+        item["reason"] = messages.UNCHECKED_REASON_AR
+
+    for proposal in result["substitutions"]:
+        proposal["advisory"] = messages.ADVISORY_AR
+        if proposal.get("note"):
+            proposal["note"] = messages.substitution_note(
+                messages.substitution_note_kind(proposal["note"])
+            )
+
+
+def analyse_text(text: str, patient_name: str | None = None, language: str | None = None) -> dict:
+    """Analyse one block of OCR text. Raises ValueError on empty input.
+
+    `language` is the language the caller asked for ("ar", "arabic", "ar-EG", or
+    nothing for English). It only decides which language the generated sentences
+    are written in; the analysis itself is the same either way.
+    """
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Send the OCR text of a prescription.")
 
@@ -71,7 +108,7 @@ def analyse_text(text: str, patient_name: str | None = None) -> dict:
     checked = engine.check(picked)
     proposals = get_substitution(index).suggest(picked, checked["findings"])
 
-    return {
+    result = {
         "success": True,
         "disclaimer": DISCLAIMER,
         "review_notice": REVIEW_ONLY,
@@ -92,3 +129,8 @@ def analyse_text(text: str, patient_name: str | None = None) -> dict:
             "unchecked": len(checked["unchecked"]),
         },
     }
+
+    if messages.language_code(language) == "ar":
+        _localise(result)
+
+    return result

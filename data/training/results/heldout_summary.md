@@ -1,11 +1,11 @@
 # Matcher results, heldout split
 
 - cases: 20000
-- exact row recovered: 11345 (56.7%)
-- right product recovered: 15313 (76.6%)
-- right brand recovered: 17304 (86.5%)
+- exact row recovered: 11346 (56.7%)
+- right product recovered: 15314 (76.6%)
+- right brand recovered: 17305 (86.5%)
 - precision over lines that got a pick: 76.6%
-- lines flagged for review: 11544 (57.7%)
+- lines flagged for review: 11543 (57.7%)
 - precision where the matcher did not ask for review: 91.3% on 42.3% of lines
 
 ## Confidence bands
@@ -31,7 +31,7 @@
 | split_word | 3659 | 75.5% |
 | merge_words | 2103 | 76.6% |
 | digit_to_letter | 1849 | 65.1% |
-| arabic_variant | 37 | 89.2% |
+| arabic_variant | 37 | 94.6% |
 
 | edits | cases | accuracy |
 | --- | --- | --- |
@@ -44,7 +44,7 @@
 
 | kind | cases |
 | --- | --- |
-| wrong_drug | 1502 |
+| wrong_drug | 1501 |
 | wrong_strength | 1289 |
 | near_miss_brand | 1188 |
 | wrong_form | 702 |

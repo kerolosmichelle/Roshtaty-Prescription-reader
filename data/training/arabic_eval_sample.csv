@@ -1,0 +1,151 @@
+id,line,true_brand,true_arabic_name,true_form,true_strength,ops,context
+arabic-000000,ابيمول شراب ١٥٠ مجم,Abimol,أبيمول /,syrup,150MG/5ML,arabic_variant,form:شراب strength
+arabic-000033,جلاسبومول قرص ١٠٠٠ مجم لمدة ١٠ أيام قبل النوم,Glasbomol,جلاسبومول,tablet,1000MG,,form:قرص strength duration:لمدة ١٠ أيام instruction:قبل النوم
+arabic-000066,بينتامول فيال كل ٨ ساعات,Pentamol,بينتامول /,injection,1GM/100ML,,form:فيال frequency:كل ٨ ساعات
+arabic-000099,بروفين شراب ١٠٠ مجم كل ٦ ساعات على الريق,Brufen,بروفين /,syrup,100MG/5ML,,form:شراب strength frequency:كل ٦ ساعات instruction:على الريق
+arabic-000132,جوسبوليد شراب بعد الأكل,Juspoled,جوسبوليد /,syrup,100MG/5ML,,form:شراب instruction:بعد الأكل
+arabic-000165,أولترافين كريم ١ % بعد الأكل,Ultrafen,أولترافين 1%,cream,1% + 15GM,,form:كريم strength instruction:بعد الأكل
+arabic-000198,ديكلوتازين أكياس ٥٠ مجم مرتين يوميا لمدة ٧ أيام قبل النوم,Diclotazen,ديكلوتازين,sachet,50MG,,form:أكياس strength frequency:مرتين يوميا duration:لمدة ٧ أيام instruction:قبل النوم
+arabic-000231,ارثروفاست ١٥٠ مجم مرة يوميا,Arthrofast,أرثروفاست,tablet,150MG,arabic_variant,strength frequency:مرة يوميا
+arabic-000264,دولفين لمدة ٥ أيام قبل الأكل,Dolphin,دولفين 10 سوبب,suppository,12.5MG,,duration:لمدة ٥ أيام instruction:قبل الأكل
+arabic-000297,بروتوفيناك ٣ مرات يوميا قبل النوم,Protofenac,بروتوفيناك 10 سوست. ريل,tablet,150MG,,frequency:٣ مرات يوميا instruction:قبل النوم
+arabic-000330,زاكاجلوني أمبولة ٧٥ مجم على الريق,Zacaglone,زاكاجلوني / 3,injection,75MG/3ML,,form:أمبولة strength instruction:على الريق
+arabic-000363,ريفو قرص ٣٢٠ مجم,Rivo Micro,ريفو ميكرو,tablet,320MG,,form:قرص strength
+arabic-000396,ا-موكس فيال ٥٠٠ مجم لمدة ٧ أيام,E-Mox,إ-موكس,injection,500MG,arabic_variant,form:فيال strength duration:لمدة ٧ أيام
+arabic-000429,اوجماسيللين معلق ٤٥٧ مجم لمدة ١٠ أيام قبل النوم,Augmacillin,أوجماسيللين /,suspension,457MG/5ML,arabic_variant,form:معلق strength duration:لمدة ١٠ أيام instruction:قبل النوم
+arabic-000462,كلافوسيللين قرص ١ جم ٣ مرات يوميا لمدة أسبوع,Clavocillin,كلافوسيللين 10 ديسبيرسيبلي,tablet,1GM,,form:قرص strength frequency:٣ مرات يوميا duration:لمدة أسبوع
+arabic-000495,ا-موكسكلاف قرص ٣٧٥ مجم مرتين يوميا,E-Moxclav,إ-موكسكلاف,tablet,375MG,arabic_variant,form:قرص strength frequency:مرتين يوميا
+arabic-000528,ازاليدي معلق مرتين يوميا لمدة ٧ أيام,Azalide,أزاليدي /,suspension,200MG/5ML,arabic_variant,form:معلق frequency:مرتين يوميا duration:لمدة ٧ أيام
+arabic-000561,سيانارو قطرة ١ % على الريق,Cyanaro,سيانارو 1% إيي,drops,1%,,form:قطرة strength instruction:على الريق
+arabic-000594,كسيثروبيوتيك قطرة ٥٠٠ مجم,Xithrobiotic,كسيثروبيوتيك,drops,500MG,,form:قطرة strength
+arabic-000627,الفاكلارين ٢٥٠ مجم لمدة ١٠ أيام,Alphaclarin,ألفاكلارين,tablet,250MG,arabic_variant,strength duration:لمدة ١٠ أيام
+arabic-000660,باكتيفلوكس قرص ٥٠٠ مجم ٤ مرات يوميا لمدة ١٠ أيام,Bactiflox,باكتيفلوكس 10 لاكتاب,tablet,500MG,,form:قرص strength frequency:٤ مرات يوميا duration:لمدة ١٠ أيام
+arabic-000693,سيبروكوين ٧٥٠ مجم لمدة ١٠ أيام,Ciproquin,سيبروكوين,tablet,750MG,,strength duration:لمدة ١٠ أيام
+arabic-000726,اكساسينوب ٣ مرات يوميا لمدة أسبوعين,Exacinop,إكساسينوب,tablet,500MG,arabic_variant,frequency:٣ مرات يوميا duration:لمدة أسبوعين
+arabic-000759,ليفوكسين قطرة ٠.٥ % لمدة أسبوع,Levoxin,ليفوكسين 0.5% إيي,drops,0.5%,,form:قطرة strength duration:لمدة أسبوع
+arabic-000792,زيناسيف قرص ٢٥٠ مجم ٤ مرات يوميا قبل النوم,Zinacef,زيناسيف,tablet,250MG,,form:قرص strength frequency:٤ مرات يوميا instruction:قبل النوم
+arabic-000825,سيفاكسوني فيال ٢ جم كل ١٢ ساعة لمدة أسبوع,Cefaxone,سيفاكسوني,injection,2GM,,form:فيال strength frequency:كل ١٢ ساعة duration:لمدة أسبوع
+arabic-000858,ابيسيفين فيال ١ جم,Epicephin,إبيسيفين,injection,1GM,arabic_variant,form:فيال strength
+arabic-000891,ابيدروكسيل ١٢٥ مجم كل ١٢ ساعة قبل النوم,Ibidroxil,إبيدروكسيل /,suspension,125MG/5ML,arabic_variant,strength frequency:كل ١٢ ساعة instruction:قبل النوم
+arabic-000924,فلاجيل ٥٠٠ مجم مرة يوميا,Flagyl,فلاجيل 10 أوفوليس,vaginal,500MG,,strength frequency:مرة يوميا
+arabic-000957,الفاكلينداميسين كبسولات,Alfaclindamycin,ألفاكلينداميسين,capsule,150MG,arabic_variant,form:كبسولات
+arabic-000990,فاجيكليند ٢ % كل ١٢ ساعة لمدة ٥ أيام قبل الأكل,Vagiclind,فاجيكليند 2%,vaginal,2% + 20GM,,strength frequency:كل ١٢ ساعة duration:لمدة ٥ أيام instruction:قبل الأكل
+arabic-001023,نافيلوكا كبسولات ١٥٠ مجم كل ٦ ساعات قبل النوم,Naviluca,نافيلوكا,capsule,150MG,,form:كبسولات strength frequency:كل ٦ ساعات instruction:قبل النوم
+arabic-001056,لوسيك فيال مرتين يوميا بعد الأكل,Losec,لوسيك /مل بود,injection,40MG/ML,,form:فيال frequency:مرتين يوميا instruction:بعد الأكل
+arabic-001089,اتميبرازولي كبسولة ٢٠ مجم,Atmiprazole,أتميبرازولي,capsule,20MG,arabic_variant,form:كبسولة strength
+arabic-001122,اسوميوم ٤٠ مجم,Esomium,إسوميوم,capsule,40MG,arabic_variant,strength
+arabic-001155,نيكسيوم قرص ٤٠ مجم مرة يوميا,Nexium,نيكسيوم,tablet,40MG,,form:قرص strength frequency:مرة يوميا
+arabic-001188,بانتوناب,Pantonap,بانتوناب,tablet,40MG,,
+arabic-001221,بيبتولانز ٣٠ مجم لمدة ٥ أيام,Peptolanz,بيبتولانز,capsule,30MG,,strength duration:لمدة ٥ أيام
+arabic-001254,رانيتيديني أكياس ١٥٠ مجم كل ٨ ساعات,Ranitidine,رانيتيديني جر,sachet,150MG,,form:أكياس strength frequency:كل ٨ ساعات
+arabic-001287,جاستروفام معلق ٤٠ مجم مرتين يوميا,Gastrofam,جاستروفام /,suspension,40MG/5ML,,form:معلق strength frequency:مرتين يوميا
+arabic-001320,موتيليوم أقراص ١٠ مجم لمدة ٥ أيام قبل الأكل,Motilium,موتيليوم,tablet,10MG,,form:أقراص strength duration:لمدة ٥ أيام instruction:قبل الأكل
+arabic-001353,داناسيترون أمبولة ٨ مجم كل ١٢ ساعة,Danasetron,داناسيترون / 5 ./,injection,8MG/4ML,,form:أمبولة strength frequency:كل ١٢ ساعة
+arabic-001386,زوفاتروني أمبولة ٤ مجم ٣ مرات يوميا لمدة أسبوعين,Zofatrone,زوفاتروني / . /,injection,4MG/2ML,,form:أمبولة strength frequency:٣ مرات يوميا duration:لمدة أسبوعين
+arabic-001419,نيفونازيدي ٤ مرات يوميا,Nifunazide,نيفونازيدي /,suspension,220MG/5ML,,frequency:٤ مرات يوميا
+arabic-001452,ميجلوكون قرص ٣ مرات يوميا,Meglucon,ميجلوكون,tablet,850MG,,form:قرص frequency:٣ مرات يوميا
+arabic-001485,جيديماديل قرص ٤ مجم كل ٨ ساعات,Gedimadel,جيديماديل,tablet,4MG,,form:قرص strength frequency:كل ٨ ساعات
+arabic-001518,سيرفيكلازيد أقراص لمدة ٥ أيام,Serviclazid,سيرفيكلازيد,tablet,80MG,,form:أقراص duration:لمدة ٥ أيام
+arabic-001551,ادروبيجا قرص مرة يوميا,Adrobega,أدروبيجا,tablet,80MG,arabic_variant,form:قرص frequency:مرة يوميا
+arabic-001584,ليبيتور أقراص ١٠ مجم ٤ مرات يوميا لمدة ١٠ أيام,Lipitor,ليبيتور,tablet,10MG,,form:أقراص strength frequency:٤ مرات يوميا duration:لمدة ١٠ أيام
+arabic-001617,كريستور أقراص كل ٦ ساعات لمدة ٥ أيام قبل النوم,Crestor,كريستور,tablet,10MG,,form:أقراص frequency:كل ٦ ساعات duration:لمدة ٥ أيام instruction:قبل النوم
+arabic-001650,زوكور أقراص ١٠ مجم ٤ مرات يوميا لمدة شهر بعد الأكل,Zocor,زوكور,tablet,10MG,,form:أقراص strength frequency:٤ مرات يوميا duration:لمدة شهر instruction:بعد الأكل
+arabic-001683,اونيبيسول قرص ١٠ مجم,Unibisol,أونيبيسول,tablet,10MG,arabic_variant,form:قرص strength
+arabic-001716,كارفيبريسس لمدة أسبوع بعد الأكل,Carvipress,كارفيبريسس 20 سكوريد,tablet,6.25MG,,duration:لمدة أسبوع instruction:بعد الأكل
+arabic-001749,فاسونورم أقراص كل ٨ ساعات لمدة ٥ أيام,Vasonorm,فاسونورم,tablet,10MG,,form:أقراص frequency:كل ٨ ساعات duration:لمدة ٥ أيام
+arabic-001782,فاسوتيك أقراص ١٦٠ مجم ٣ مرات يوميا,Vasotec,فاسوتيك,tablet,160MG,,form:أقراص strength frequency:٣ مرات يوميا
+arabic-001815,اربيدرين قرص,Irbedrin,إربيدرين,tablet,75MG,arabic_variant,form:قرص
+arabic-001848,إزابريل أقراص مرتين يوميا بعد الأكل,Ezapril,إزابريل,tablet,20MG,,form:أقراص frequency:مرتين يوميا instruction:بعد الأكل
+arabic-001881,الداكتوني مرتين يوميا على الريق,Aldactone,ألداكتوني,tablet,25MG,arabic_variant,frequency:مرتين يوميا instruction:على الريق
+arabic-001914,كلوباسيرك ٧٥ مجم ٤ مرات يوميا,Clopacirc,كلوباسيرك,tablet,75MG,,strength frequency:٤ مرات يوميا
+arabic-001947,ريفابيداكس أقراص ١٠ مجم كل ٨ ساعات,Rivabedax,ريفابيداكس 30 أودت,tablet,10MG,,form:أقراص strength frequency:كل ٨ ساعات
+arabic-001980,اوروفاسكوليتا أقراص لمدة أسبوعين,Eurovasculita Mr,إوروفاسكوليتا مر,tablet,35MG,arabic_variant,form:أقراص duration:لمدة أسبوعين
+arabic-002013,زيرتيك,Zyrtec,زيرتيك,tablet,10MG,,
+arabic-002046,زالكيفور أقراص كل ٨ ساعات,Zalkevor,زالكيفور,tablet,5MG,,form:أقراص frequency:كل ٨ ساعات
+arabic-002079,ديلاريكس أقراص كل ٦ ساعات بعد الأكل,Delarex,ديلاريكس,tablet,5MG,,form:أقراص frequency:كل ٦ ساعات instruction:بعد الأكل
+arabic-002112,الليرجيل ٢ % لمدة ٧ أيام,Allergyl,ألليرجيل 2%,cream,2% + 15GM,arabic_variant,strength duration:لمدة ٧ أيام
+arabic-002145,ليليبيل أكياس لمدة ٧ أيام,Lelipel,ليليبيل 14 أورال إن ساتشيتس,sachet,4MG,,form:أكياس duration:لمدة ٧ أيام
+arabic-002178,اسثماريليف أمبولة ٥ مجم على الريق,Asthmarelief,أسثماريليف نيبوليزير,injection,5MG,arabic_variant,form:أمبولة strength instruction:على الريق
+arabic-002211,بوديكورت بخاخ ٢٠٠ ميكروجرام ٤ مرات يوميا,Budecort,بوديكورت /دوسي,inhaler,200MCG/DOSE,,form:بخاخ strength frequency:٤ مرات يوميا
+arabic-002244,فليكسوتيدي ٢٥٠ ميكروجرام ٣ مرات يوميا,Flixotide Diskus,فليكسوتيدي ديسكوس /دوسي 60 دوسيس,other,250MCG/DOSE,,strength frequency:٣ مرات يوميا
+arabic-002277,بريدسول شراب ٥ مجم لمدة أسبوع,Predsol,بريدسول /,syrup,5MG/5ML,,form:شراب strength duration:لمدة أسبوع
+arabic-002310,كسيلوبريد ٤ مجم,Xilopred,كسيلوبريد,tablet,4MG,,strength
+arabic-002343,برونتشوبرو شراب ١٥ مجم لمدة ٧ أيام على الريق,Bronchopro,برونتشوبرو /,syrup,15MG/5ML,,form:شراب strength duration:لمدة ٧ أيام instruction:على الريق
+arabic-002376,تريامينيك قطرة لمدة ٧ أيام,Triaminic Oral Cold Drops,تريامينيك أورال كولد,drops,,,form:قطرة duration:لمدة ٧ أيام
+arabic-002409,ريستولام أقراص ٠.٢٥ مجم كل ١٢ ساعة على الريق,Restolam,ريستولام,tablet,0.25MG,,form:أقراص strength frequency:كل ١٢ ساعة instruction:على الريق
+arabic-002442,سيرباسس أقراص,Serpass,سيرباسس,tablet,100MG,,form:أقراص
+arabic-002475,اكسسيلسا قرص لمدة ١٠ أيام,Excelsa,إكسسيلسا,tablet,10MG,arabic_variant,form:قرص duration:لمدة ١٠ أيام
+arabic-002508,فيلوزاك كبسولة ٢٠ مجم قبل النوم,Philozac,فيلوزاك,capsule,20MG,,form:كبسولة strength instruction:قبل النوم
+arabic-002541,جابيماش أقراص ٣٠٠ مجم,Gabimash,جابيماش,tablet,300MG,,form:أقراص strength
+arabic-002574,ستابلينتين قرص ٦٠٠ مجم,Stablentin,ستابلينتين,tablet,600MG,,form:قرص strength
+arabic-002607,كيميريكا كبسولة كل ٦ ساعات لمدة أسبوعين,Kemirica,كيميريكا,capsule,25MG,,form:كبسولة frequency:كل ٦ ساعات duration:لمدة أسبوعين
+arabic-002640,نيوروفوتال أقراص ٤٠٠ مجم مرتين يوميا لمدة أسبوع قبل النوم,Neurofutal Sr,نيوروفوتال سر,tablet,400MG,,form:أقراص strength frequency:مرتين يوميا duration:لمدة أسبوع instruction:قبل النوم
+arabic-002673,كيبراديل شراب كل ١٢ ساعة على الريق,Kepradil,كيبراديل /مل أورال,syrup,100MG/ML,,form:شراب frequency:كل ١٢ ساعة instruction:على الريق
+arabic-002706,سيكوسيتام أقراص ٣ مرات يوميا,Sycocetam,سيكوسيتام,tablet,500MG,,form:أقراص frequency:٣ مرات يوميا
+arabic-002739,اولترادول تحاميل مرتين يوميا قبل الأكل,Ultradol,أولترادول 6 سوبب,suppository,100MG,arabic_variant,form:تحاميل frequency:مرتين يوميا instruction:قبل الأكل
+arabic-002772,كولوسباسمين أقراص ٤ مرات يوميا قبل الأكل,Colospasmin,كولوسباسمين,tablet,100MG,,form:أقراص frequency:٤ مرات يوميا instruction:قبل الأكل
+arabic-002805,اسيفيراكس أقراص,Acivirax,أسيفيراكس,tablet,800MG,arabic_variant,form:أقراص
+arabic-002838,افيرزيني ١ % مرتين يوميا,Iverzine,إفيرزيني 1%,lotion,1%,arabic_variant,strength frequency:مرتين يوميا
+arabic-002871,سيلداترونا أقراص ١٠٠ مجم ٤ مرات يوميا,Sildatrona,سيلداترونا,tablet,100MG,,form:أقراص strength frequency:٤ مرات يوميا
+arabic-002904,فوليك قرص ٥ مجم ٣ مرات يوميا لمدة ١٠ أيام,Folic Acid (Memphis),فوليك أسيد,tablet,5MG,,form:قرص strength frequency:٣ مرات يوميا duration:لمدة ١٠ أيام
+arabic-002937,بالكيس قطرة كل ١٢ ساعة على الريق,Balkis,بالكيس 0.05% إنفانتيلي,drops,0.05%,,form:قطرة frequency:كل ١٢ ساعة instruction:على الريق
+arabic-002970,تابونيكس بخاخ ٣ مرات يوميا,Tabunex,تابونيكس /ج 120 دوسيس,spray,50MCG/G,,form:بخاخ frequency:٣ مرات يوميا
+arabic-003003,فوسيدين كل ١٢ ساعة لمدة ١٠ أيام,Fucidin,فوسيدين 2% 10كس10كم إنتيرتوللي,other,2%,,frequency:كل ١٢ ساعة duration:لمدة ١٠ أيام
+arabic-003036,بروباكتسين كريم كل ١٢ ساعة,Probactcin,بروباكتسين 2% توب,cream,2% + 10GM,,form:كريم frequency:كل ١٢ ساعة
+arabic-003069,اسيتامينوفين تحاميل قبل النوم,Acetaminophen,أسيتامينوفين بايد. سوبب.أو.س.ب.كسكسيي,suppository,125MG,arabic_variant,form:تحاميل instruction:قبل النوم
+arabic-003102,انجيكتمول فيال لمدة ٧ أيام قبل النوم,Injectmol,إنجيكتمول /,injection,500MG/50ML,arabic_variant,form:فيال duration:لمدة ٧ أيام instruction:قبل النوم
+arabic-003135,بيرال ١٠٠ مجم,Pyral,بيرال /مل أورال,drops,100MG/ML,,strength
+arabic-003168,بروفين ٦٠٠ مجم ٤ مرات يوميا لمدة أسبوع,Brufen,بروفين 20 إفف. جر. إن ساتشيتس,sachet,600MG,,strength frequency:٤ مرات يوميا duration:لمدة أسبوع
+arabic-003201,ماركوفين تحاميل مرتين يوميا قبل النوم,Marcofen,ماركوفين إنفانتيلي 5 سوبب,suppository,100MG,,form:تحاميل frequency:مرتين يوميا instruction:قبل النوم
+arabic-003234,اولترافين أقراص ٤٠٠ مجم ٣ مرات يوميا على الريق,Ultrafen,أولترافين,tablet,400MG,arabic_variant,form:أقراص strength frequency:٣ مرات يوميا instruction:على الريق
+arabic-003267,دولفين أقراص ٢٥ مجم لمدة ٥ أيام,Dolphin K,دولفين ك,tablet,25MG,,form:أقراص strength duration:لمدة ٥ أيام
+arabic-003300,بابي لبوس ٢٥ مجم قبل الأكل,Baby Relief,بابي ريليف 10 سوبب,suppository,25MG,,form:لبوس strength instruction:قبل الأكل
+arabic-003333,دولفين جل كل ٨ ساعات لمدة أسبوعين,Dolphin,دولفين 5%,gel,5% + 30GM,,form:جل frequency:كل ٨ ساعات duration:لمدة أسبوعين
+arabic-003366,رهيومافين قرص ٥٠ مجم ٣ مرات يوميا على الريق,Rheumafen,رهيومافين 20 إنتيريك كواتيد,tablet,50MG,,form:قرص strength frequency:٣ مرات يوميا instruction:على الريق
+arabic-003399,نابروفين لمدة ٥ أيام,Naprofen,نابروفين,tablet,500MG,,duration:لمدة ٥ أيام
+arabic-003432,اموكسيسيد ٢٥٠ مجم ٤ مرات يوميا,Amoxicid,أموكسيسيد,capsule,250MG,arabic_variant,strength frequency:٤ مرات يوميا
+arabic-003465,فاركونسيل فيال ٢٥٠ مجم لمدة شهر,Farconcil,فاركونسيل,injection,250MG,,form:فيال strength duration:لمدة شهر
+arabic-003498,اوجمينتين معلق ٣١٢ مجم ٣ مرات يوميا لمدة ٧ أيام,Augmentin,أوجمينتين /,suspension,312MG/5ML,arabic_variant,form:معلق strength frequency:٣ مرات يوميا duration:لمدة ٧ أيام
+arabic-003531,كلافوسيجما معلق ٢٥٠ مجم بعد الأكل,Clavosigma,كلافوسيجما /,suspension,250MG + 62.5MG,,form:معلق strength instruction:بعد الأكل
+arabic-003564,فونداكلاف ١ جم مرتين يوميا,Fondaclav,فونداكلاف,tablet,1GM,,strength frequency:مرتين يوميا
+arabic-003597,ازاتريباكت كبسولات ٢٥٠ مجم,Azatribact,أزاتريباكت,capsule,250MG,arabic_variant,form:كبسولات strength
+arabic-003630,ديلزوسين أقراص ٤ مرات يوميا بعد الأكل,Delzosin,ديلزوسين,tablet,600MG,,form:أقراص frequency:٤ مرات يوميا instruction:بعد الأكل
+arabic-003663,كسيثروني فيال ٥٠٠ مجم كل ١٢ ساعة قبل النوم,Xithrone,كسيثروني بد,injection,500MG,,form:فيال strength frequency:كل ١٢ ساعة instruction:قبل النوم
+arabic-003696,كلاريكان معلق لمدة ١٠ أيام قبل النوم,Clarikan,كلاريكان / بد. أورال,suspension,250MG/5ML,,form:معلق duration:لمدة ١٠ أيام instruction:قبل النوم
+arabic-003729,سيبرو قرص ٥٠٠ مجم,Cipro,سيبرو,tablet,500MG,,form:قرص strength
+arabic-003762,إكاسيبروفلوكس قرص مرتين يوميا,Ecaciproflox,إكاسيبروفلوكس,tablet,500MG,,form:قرص frequency:مرتين يوميا
+arabic-003795,كيفورك مرتين يوميا لمدة أسبوعين بعد الأكل,Kevork,كيفورك,tablet,500MG,,frequency:مرتين يوميا duration:لمدة أسبوعين instruction:بعد الأكل
+arabic-003828,ميلوتارج فيال ٣ مرات يوميا,Mylotarg,ميلوتارج /,injection,500MG/100ML,,form:فيال frequency:٣ مرات يوميا
+arabic-003861,زوسيف معلق ١٢٥ مجم لمدة ٥ أيام,Zocef,زوسيف /,suspension,125MG/5ML,,form:معلق strength duration:لمدة ٥ أيام
+arabic-003894,سيفاكسوني فيال ٥٠٠ مجم,Cefaxone,سيفاكسوني,injection,500MG,,form:فيال strength
+arabic-003927,ابيسيفين فيال ٢٥٠ مجم قبل النوم,Epicephin,إبيسيفين,injection,250MG,arabic_variant,form:فيال strength instruction:قبل النوم
+arabic-003960,ابيدروكسيل معلق ٥٠٠ مجم كل ٨ ساعات قبل الأكل,Ibidroxil,إبيدروكسيل /,suspension,500MG/5ML,arabic_variant,form:معلق strength frequency:كل ٨ ساعات instruction:قبل الأكل
+arabic-003993,ميتروفلاج فيال ٥٠٠ مجم,Metroflag,ميتروفلاج /,injection,500MG/100ML,,form:فيال strength
+arabic-004026,تشيناروميتا ١٠٠ مجم ٣ مرات يوميا,Chenaromita,تشيناروميتا 3 أوفوليس,vaginal,100MG,,strength frequency:٣ مرات يوميا
+arabic-004059,أكتريازولي كبسولات,Actriazole,أكتريازولي,capsule,200MG,,form:كبسولات
+arabic-004092,نافيلوكا كبسولة ٢٠٠ مجم لمدة ١٠ أيام,Naviluca,نافيلوكا,capsule,200MG,,form:كبسولة strength duration:لمدة ١٠ أيام
+arabic-004125,نابيزولي لمدة ٥ أيام,Napizole,نابيزولي /مل بود,injection,40MG/ML,,duration:لمدة ٥ أيام
+arabic-004158,بيورازو كبسولة ٤٠ مجم ٣ مرات يوميا,Biorazo,بيورازو,capsule,40MG,,form:كبسولة strength frequency:٣ مرات يوميا
+arabic-004191,اسوفاكسولي كبسولة ٤٠ مجم كل ٦ ساعات قبل الأكل,Esovaxole,إسوفاكسولي,capsule,40MG,arabic_variant,form:كبسولة strength frequency:كل ٦ ساعات instruction:قبل الأكل
+arabic-004224,انتوبرال أقراص كل ٨ ساعات,Antopral,أنتوبرال,tablet,40MG,arabic_variant,form:أقراص frequency:كل ٨ ساعات
+arabic-004257,بانتوبرازولي أقراص ٤ مرات يوميا لمدة شهر,Pantoprazole,بانتوبرازولي,tablet,40MG,,form:أقراص frequency:٤ مرات يوميا duration:لمدة شهر
+arabic-004290,زولليباك ١٥ مجم لمدة ٧ أيام,Zollipak,زولليباك,capsule,15MG,,strength duration:لمدة ٧ أيام
+arabic-004323,رانيتيديني-موب أقراص لمدة ٥ أيام قبل النوم,Ranitidine-Mup,رانيتيديني-موب,tablet,300MG,,form:أقراص duration:لمدة ٥ أيام instruction:قبل النوم
+arabic-004356,بيبتيك أقراص ٢٠ مجم كل ٦ ساعات,Peptec,بيبتيك,tablet,20MG,,form:أقراص strength frequency:كل ٦ ساعات
+arabic-004389,موتينورم لبوس كل ٦ ساعات,Motinorm,موتينورم 5 سوبب,suppository,30MG,,form:لبوس frequency:كل ٦ ساعات
+arabic-004422,دانوفران أمبولة,Danofran,دانوفران,injection,8MG,,form:أمبولة
+arabic-004455,زوفران قرص ٨ مجم مرتين يوميا,Zofran,زوفران,tablet,8MG,,form:قرص strength frequency:مرتين يوميا
+arabic-004488,نيتروفورينال كبسولة ٢٠٠ مجم,Nitrofurinal,نيتروفورينال,capsule,200MG,,form:كبسولة strength
+arabic-004521,ميتفورمين-ال قرص لمدة ٧ أيام,Metformin-El Nasr,ميتفورمين-إل ناسر,tablet,500MG,arabic_variant,form:قرص duration:لمدة ٧ أيام
+arabic-004554,جلاريل أقراص ٤ مجم مرة يوميا على الريق,Glaryl,جلاريل,tablet,4MG,,form:أقراص strength frequency:مرة يوميا instruction:على الريق
+arabic-004587,جلابتيفيا قرص ١٠٠ مجم لمدة أسبوع,Glaptivia,جلابتيفيا,tablet,100MG,,form:قرص strength duration:لمدة أسبوع
+arabic-004620,اتكوليبوكس قرص ٢٠ مجم قبل الأكل,Atcolipox,أتكوليبوكس 30 تشيو,tablet,20MG,arabic_variant,form:قرص strength instruction:قبل الأكل
+arabic-004653,ليبيتور لمدة أسبوع,Lipitor,ليبيتور,tablet,40MG,,duration:لمدة أسبوع
+arabic-004686,كريستور قرص مرة يوميا لمدة شهر,Crestor,كريستور,tablet,5MG,,form:قرص frequency:مرة يوميا duration:لمدة شهر
+arabic-004719,بيسوكارد ١٠ مجم ٣ مرات يوميا,Bisocard,بيسوكارد,tablet,10MG,,strength frequency:٣ مرات يوميا
+arabic-004752,اتيلول أقراص ٥٠ مجم,Atelol,أتيلول,tablet,50MG,arabic_variant,form:أقراص strength
+arabic-004785,ديلاترول ٦.٢٥ مجم ٣ مرات يوميا لمدة شهر,Dilatrol,ديلاترول,tablet,6.25MG,,strength frequency:٣ مرات يوميا duration:لمدة شهر
+arabic-004818,فاسوبيني أقراص كل ١٢ ساعة,Vasopine,فاسوبيني,tablet,5MG,,form:أقراص frequency:كل ١٢ ساعة
+arabic-004851,اموسار قرص ٢٥ مجم,Amosar,أموسار,tablet,25MG,arabic_variant,form:قرص strength
+arabic-004884,اربيسارتان قرص مرتين يوميا لمدة شهر,Irbesartan,إربيسارتان,tablet,150MG,arabic_variant,form:قرص frequency:مرتين يوميا duration:لمدة شهر
+arabic-004917,بريسسليغت أقراص ٤ مرات يوميا بعد الأكل,Presslight,بريسسليغت,tablet,5MG,,form:أقراص frequency:٤ مرات يوميا instruction:بعد الأكل

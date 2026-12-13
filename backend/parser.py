@@ -7,8 +7,10 @@ strength, frequency, duration) and leaves everything else as free-text notes.
 
 import re
 
-WORD_RE = re.compile(r"[A-Za-z\u0600-\u06FF]")
+from services.rx.normalize import fold, fold_digits
 
+WORD_RE = re.compile(r"[A-Za-z\u0600-\u06FF]")
+ARABIC_LETTERS_RE = re.compile(r"[\u0621-\u064a]")
 NUMBERED_LINE_RE = re.compile(r"^\s*(?:rx\s*)?(?:\d{1,2}\s*[\.\)\-:,]\s*)", re.IGNORECASE)
 BULLET_RE = re.compile(r"^[\s\u2022\u25cf\-\*\u00b7]+")
 
@@ -51,9 +53,24 @@ FORM_NAMES = {
 }
 
 STRENGTH_RE = re.compile(
-    r"(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu|i\.u\.|1u|lu|%|units?)\b",
+    r"(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|iu|i\.u\.|1u|lu|%|units?|"
+    r"ميكروجرام|ميكروغرام|ملجم|مجم|جرام|غرام|جم|وحدات|وحده|مل)\b",
     re.IGNORECASE,
 )
+
+# Arabic strength units, reduced to the unit the English path writes.
+ARABIC_STRENGTH_UNITS = {
+    "مجم": "mg",
+    "ملجم": "mg",
+    "ميكروجرام": "mcg",
+    "ميكروغرام": "mcg",
+    "جم": "g",
+    "جرام": "g",
+    "غرام": "g",
+    "مل": "ml",
+    "وحده": "units",
+    "وحدات": "units",
+}
 
 DOSE_RE = re.compile(
     r"\b(\d+(?:\.\d+)?)\s*"
@@ -112,6 +129,107 @@ DURATION_RE = re.compile(
     re.IGNORECASE,
 )
 
+# ---------------------------------------------------------------------------
+# Arabic
+# ---------------------------------------------------------------------------
+
+# Dosage forms as they are written on an Arabic prescription, folded the way
+# normalize.fold leaves them (ة -> ه, أ -> ا, the article dropped).
+ARABIC_FORM_NAMES = {
+    "قرص": "Tablet", "اقراص": "Tablet", "حب": "Tablet", "حبوب": "Tablet", "حبه": "Tablet",
+    "كبسوله": "Capsule", "كبسولات": "Capsule", "كبسول": "Capsule",
+    "شراب": "Syrup", "شربات": "Syrup", "سيرب": "Syrup",
+    "نقط": "Drops", "قطره": "Drops", "قطرات": "Drops", "نقطه": "Drops",
+    "لبوس": "Suppository", "لبوسه": "Suppository", "تحاميل": "Suppository", "تحميله": "Suppository",
+    "مرهم": "Ointment", "مراهم": "Ointment",
+    "كريم": "Cream", "كريمات": "Cream",
+    "جل": "Gel", "جيل": "Gel",
+    "لوشن": "Lotion", "غسول": "Lotion",
+    "امبول": "Injection", "امبوله": "Injection", "امبولات": "Injection",
+    "فيال": "Injection", "فياله": "Injection", "حقنه": "Injection", "ابره": "Injection",
+    "بخاخ": "Spray", "بخاخه": "Spray", "سبراي": "Spray",
+    "استنشاق": "Inhaler",
+    "اكياس": "Sachet", "كيس": "Sachet", "ساشيه": "Sachet",
+    "محلول": "Solution", "معلق": "Suspension",
+    "لاصقه": "Patch", "لصقه": "Patch",
+}
+
+# Dose units on an Arabic line, and what the English path calls them.
+ARABIC_DOSE_RE = re.compile(
+    r"(نصف|ربع|\d+(?:[.,]\d+)?)\s*"
+    r"(اقراص|كبسولات|كبسوله|ملاعق|ملعقه|قطرات|تحميله|اقراص|قرص|حب|حبوب|نقط|لبوس|اكياس|كيس|مل)"
+)
+ARABIC_DOSE_UNITS = {
+    "قرص": "tablet", "اقراص": "tablet", "حب": "tablet", "حبوب": "tablet",
+    "كبسوله": "capsule", "كبسولات": "capsule",
+    "ملعقه": "tsp", "ملاعق": "tsp",
+    "نقط": "drop", "نقطه": "drop", "قطرات": "drop",
+    "لبوس": "suppository", "تحميله": "suppository",
+    "اكياس": "sachet", "كيس": "sachet",
+    "مل": "ml",
+}
+
+# Frequency and timing wording.
+ARABIC_EVERY_HOURS_RE = re.compile(r"كل\s*(\d+)\s*ساع")
+ARABIC_EVERY_TWO_HOURS_RE = re.compile(r"كل\s*ساعتين")
+ARABIC_TIMES_RE = re.compile(r"(\d+)\s*مر(?:ه|ات|تين)")
+ARABIC_DAILY_RE = re.compile(r"يوميا|كل\s*يوم|في\s*اليوم")
+ARABIC_NUMBER_WORDS = {
+    "واحد": "1", "واحده": "1", "اثنين": "2", "اتنيين": "2", "ثلاث": "3", "ثلاثه": "3",
+    "اربع": "4", "اربععه": "4", "خمس": "5", "خمسه": "5", "ست": "6", "سته": "6",
+    "سبع": "7", "سبعه": "7", "ثمان": "8", "ثمانيه": "8", "تسع": "9", "تسعه": "9",
+    "عشر": "10", "عشره": "10",
+}
+ARABIC_WORD_TIMES_RE = re.compile(
+    r"(" + "|".join(ARABIC_NUMBER_WORDS) + r")\s*مرات"
+)
+ARABIC_DURATION_RE = re.compile(
+    r"(?:لمده|مده)?\s*(\d+)\s*(ايام|يوم|اسابيع|اسبوع|شهور|اشهر|شهر)"
+)
+ARABIC_DURATION_UNITS = {
+    "يوم": "day", "ايام": "days",
+    "اسبوع": "week", "اسابيع": "weeks",
+    "شهر": "month", "شهور": "months", "اشهر": "months",
+}
+ARABIC_WORD_DURATIONS = {
+    "يومين": ("2", "days"),
+    "اسبوعين": ("2", "weeks"),
+    "شهرين": ("2", "months"),
+}
+ARABIC_INSTRUCTION_PATTERNS = (
+    (re.compile(r"بعد\s*(?:اكل|طعام|وجبات|وجبه)"), "After meals"),
+    (re.compile(r"قبل\s*(?:اكل|طعام|وجبات)"), "Before meals"),
+    (re.compile(r"(?:علي\s*)?(?:ريق|معده\s*فارغه)"), "On an empty stomach"),
+    (re.compile(r"مع\s*(?:طعام|اكل)"), "With food"),
+    (re.compile(r"قبل\s*(?:نوم|فطار)"), "Before breakfast"),
+    (re.compile(r"(?:قبل|عند)\s*نوم"), "At bedtime"),
+    (re.compile(r"(?:عند|حسب)\s*حاجه"), "As needed"),
+    (re.compile(r"دهان|موضعي|موضعيا"), "Apply topically"),
+    (re.compile(r"في\s*عين|بعين"), "In each eye"),
+    (re.compile(r"في\s*انف|بانف"), "In each nostril"),
+    (re.compile(r"تحت\s*لسان"), "Sublingually"),
+)
+
+# A word that cannot be part of the medicine name: strengths, dose words,
+# timings, instructions, letterhead. Used to cut the name at the first one.
+ARABIC_NAME_STOP = set(
+    "مجم ملجم ميكروجرام ميكروغرام جم جرام غرام مل مللي وحده وحدات "
+    "ملعقه ملاعق صغيره كبيره نصف ربع "
+    "مره مرتين مرات كل ساعه ساعات ساعتين "
+    "يوم ايام يومين يوميا اسبوع اسابيع اسبوعين شهر شهور اشهر لمده مده "
+    "صباحا مساء ليلا ظهرا عصرا قبل بعد الاكل اكل الطعام طعام الوجبات وجبه وجبات "
+    "مع علي الريق ريق معده فارغه عند الحاجه حاجه حسب "
+    "دهان موضعي موضعيا فمويا واحد واحده اثنين اتنيين ثلاث ثلاثه اربع اربعه "
+    "خمس خمسه ست سته سبع سبعه ثمان ثمانيه تسع تسعه عشر عشره".split()
+)
+ARABIC_HEADER_RE = re.compile(
+    r"^\s*(?:د|دكتور|دكتورة|عياده|مستشفي|مركز|صيدليه|معمل|تحاليل|مريض|اسم|سن|عمر|"
+    r"نوع|جنس|وزن|تاريخ|تشخيص|روشته|هاتف|تليفون|موبايل|عنوان|توقيع)"
+)
+ARABIC_LETTERHEAD_RE = re.compile(
+    r"عياده|مستشفي|مركز|صيدليه|معمل|تحاليل|شارع|تليفون|موبايل|توقيع"
+)
+
 INSTRUCTION_PATTERNS = (
     (re.compile(r"\bafter\s+(?:a\s+)?meals?\b", re.IGNORECASE), "After meals"),
     (re.compile(r"\bbefore\s+(?:a\s+)?meals?\b", re.IGNORECASE), "Before meals"),
@@ -140,11 +258,12 @@ HEADER_RE = re.compile(
 )
 
 # Section markers: medicines live between "Rx" and the closing notes.
-RX_START_RE = re.compile(r"^\s*(?:rx|r/|prescription)\s*[:.\-]?\s*$", re.IGNORECASE)
+RX_START_RE = re.compile(r"^\s*(?:rx|r/|prescription|روشته|الروشته|ر)\s*[:.\-]?\s*$", re.IGNORECASE)
 SECTION_STOP_RE = re.compile(
     r"^\s*(advice|notes?|follow[\s-]?up|investigations?|lab\s+tests?|"
     r"signature|signed|pharmacist|this\s+prescription|valid\s+for|"
-    r"diet|instructions?\s+to\s+patient)\b",
+    r"diet|instructions?\s+to\s+patient|"
+    r"نصائح|تعليمات|ملاحظات|متابعه|متابعة|تحاليل|توقيع|هذه\s*الروشته)\b",
     re.IGNORECASE,
 )
 
@@ -175,6 +294,7 @@ def _normalize_strength(value):
         return ""
 
     number, unit = match.group(1), match.group(2).lower()
+    unit = ARABIC_STRENGTH_UNITS.get(unit, unit)
     unit = {
         "i.u.": "IU",
         "iu": "IU",
@@ -207,7 +327,110 @@ def _normalize_duration(value):
     return f"{number} {label}{'' if number == '1' else 's'}"
 
 
+def _folded(line):
+    return fold(line or "")
+
+
+def _arabic_frequency(line):
+    """Arabic dosing frequency, in the words the English path uses."""
+    folded = _folded(line)
+    if not folded:
+        return ""
+    match = ARABIC_EVERY_HOURS_RE.search(folded)
+    if match:
+        return f"Every {match.group(1)} hours"
+    if ARABIC_EVERY_TWO_HOURS_RE.search(folded):
+        return "Every 2 hours"
+    match = ARABIC_TIMES_RE.search(folded)
+    if match:
+        count = match.group(1)
+        return f"{count} times daily" if ARABIC_DAILY_RE.search(folded) else f"{count} times"
+    match = ARABIC_WORD_TIMES_RE.search(folded)
+    if match:
+        count = ARABIC_NUMBER_WORDS[match.group(1)]
+        return f"{count} times daily" if ARABIC_DAILY_RE.search(folded) else f"{count} times"
+    if re.search(r"\bمرتين\b", folded):
+        return "Twice daily"
+    if re.search(r"\bمره\b", folded):
+        return "Once daily"
+    if re.search(r"صباحا\s*و\s*مساء", folded):
+        return "Twice daily"
+    if ARABIC_DAILY_RE.search(folded):
+        return "Once daily"
+    return ""
+
+
+def _arabic_duration(line):
+    folded = _folded(line)
+    match = ARABIC_DURATION_RE.search(folded)
+    if match:
+        return _normalize_duration((match.group(1), ARABIC_DURATION_UNITS[match.group(2)]))
+    for word, pair in ARABIC_WORD_DURATIONS.items():
+        if re.search(rf"(?:لمده|مده)\s*{word}\b", folded):
+            return _normalize_duration(pair)
+    return ""
+
+
+def _arabic_dose(line):
+    folded = _folded(line)
+    match = ARABIC_DOSE_RE.search(folded)
+    if not match:
+        if re.search(r"ملعقه\s*كبيره", folded):
+            return "1 tbsp"
+        if re.search(r"ملعقه\s*صغيره", folded):
+            return "1 tsp"
+        if re.search(r"نقطتين", folded):
+            return "2 drops"
+        return ""
+    quantity = {"نصف": "0.5", "ربع": "0.25"}.get(match.group(1), match.group(1).replace(",", "."))
+    unit = match.group(2)
+    if unit in ("ملعقه", "ملاعق"):
+        unit = "tbsp" if "كبيره" in folded[match.end() : match.end() + 12] else "tsp"
+    label = ARABIC_DOSE_UNITS.get(unit, unit)
+    if label in ("tablet", "capsule", "drop", "suppository", "sachet") and quantity != "1":
+        label += "s"
+    return f"{quantity} {label}"
+
+
+def _arabic_form(line):
+    for token in _folded(line).split():
+        name = ARABIC_FORM_NAMES.get(token)
+        if name:
+            return name
+    return ""
+
+
+def _clean_arabic_name(value):
+    """The name on an Arabic line: the words before the first dose or form word."""
+    words = [word for word in re.split(r"\s+", value.strip()) if fold(word)]
+
+    def stop(word):
+        folded = fold(word)
+        return (
+            bool(re.match(r"^\d", folded))
+            or folded in ARABIC_NAME_STOP
+            or folded in ARABIC_FORM_NAMES
+        )
+
+    start = next((index for index, word in enumerate(words) if not stop(word)), None)
+    if start is None:
+        return ""
+    # "قطرة انف", "كبسولة اوميجا": a form word in front of the name belongs to it.
+    if start > 0 and start - 1 == 0 and fold(words[0]) in ARABIC_FORM_NAMES:
+        start = 0
+    kept = []
+    for word in words[start:]:
+        if kept and stop(word):
+            break
+        kept.append(word.strip(".,;:-"))
+    return _clean(" ".join(kept))
+
+
 def _find_frequency(line):
+    arabic = _arabic_frequency(line)
+    if arabic:
+        return arabic
+
     match = SCHEDULE_RE.search(line)
     if match:
         return match.group(0).replace("/", "-").replace(" ", "")
@@ -253,6 +476,10 @@ def _find_frequency(line):
 
 
 def _find_duration(line):
+    arabic = _arabic_duration(line)
+    if arabic:
+        return arabic
+
     for match in DURATION_RE.finditer(line):
         number, unit = match.group(1), match.group(2)
         # Ignore things like "500 mg" or "12 hours" that are not durations.
@@ -269,13 +496,18 @@ def _find_instructions(line):
         if pattern.search(line) and label not in found:
             found.append(label)
 
+    folded = _folded(line)
+    for pattern, label in ARABIC_INSTRUCTION_PATTERNS:
+        if pattern.search(folded) and label not in found:
+            found.append(label)
+
     return ", ".join(found)
 
 
 def _find_dose(line):
     match = DOSE_RE.search(line)
     if not match:
-        return ""
+        return _arabic_dose(line)
 
     quantity, unit = match.group(1), match.group(2).lower()
     unit = FORM_NAMES.get(unit.rstrip("s"), FORM_NAMES.get(unit, unit))
@@ -290,7 +522,7 @@ def _find_dose(line):
 def _find_form(line):
     match = FORM_RE.search(line)
     if not match:
-        return ""
+        return _arabic_form(line)
 
     token = match.group(1).lower()
     token = token.rstrip("s") if token not in FORM_NAMES else token
@@ -301,6 +533,10 @@ def _clean_name(value):
     value = NUMBERED_LINE_RE.sub(" ", value)
     value = BULLET_RE.sub(" ", value)
     value = re.sub(r"^\s*rx\s*[:\-]?\s*", " ", value, flags=re.IGNORECASE)
+
+    if ARABIC_LETTERS_RE.search(value):
+        return _clean_arabic_name(value)
+
     value = STRENGTH_RE.sub(" ", value)
     value = FORM_RE.sub(" ", value)
 
@@ -329,6 +565,9 @@ def _is_header(line):
         # "Rx" alone, "Dr. X", "Date: ..." etc. are never medicine lines.
         return True
 
+    if ARABIC_HEADER_RE.match(stripped):
+        return True
+
     # A line that is only a date or a phone number.
     without_date = DATE_RE.sub("", stripped)
     if not WORD_RE.search(without_date):
@@ -339,6 +578,24 @@ def _is_header(line):
 
 def _extract_patient(text):
     patient = {}
+
+    match = re.search(
+        r"(?:اسم\s*المريض|المريض|الاسم)\s*[:\-]\s*(.+?)(?=\s{2,}|\n|$)",
+        text,
+    )
+    if match:
+        patient["name"] = _clean(match.group(1))
+
+    match = re.search(r"(?:السن|العمر)\s*[:\-]\s*(\d{1,3})", text)
+    if match:
+        patient["age"] = f"{match.group(1)} years"
+
+    match = re.search(
+        r"(?m)^\s*(?:د\.?|دكتور|دكتورة)\s+([\u0621-\u064a][\u0621-\u064a\s]{2,30}?)(?=\s{2,}|\n|$)",
+        text,
+    )
+    if match:
+        patient["doctor"] = f"Dr. {_clean(match.group(1))}"
 
     match = re.search(
         r"\bpatient(?:\s*name)?\s*[:\-]\s*(.+?)"
@@ -370,7 +627,7 @@ def _extract_patient(text):
 def parse_prescription(raw_text):
     """Parse raw OCR text into medicines plus a little patient context."""
 
-    text = (raw_text or "").replace("\r\n", "\n").replace("\r", "\n")
+    text = fold_digits((raw_text or "").replace("\r\n", "\n").replace("\r", "\n"))
     lines = [line.strip() for line in text.split("\n")]
     medicines = []
     seen = set()
@@ -389,15 +646,18 @@ def parse_prescription(raw_text):
         if SECTION_STOP_RE.match(line):
             break
 
-        if _is_header(line) or LETTERHEAD_RE.search(line):
+        if _is_header(line) or LETTERHEAD_RE.search(line) or ARABIC_LETTERHEAD_RE.search(line):
             continue
 
-        strength = _normalize_strength(line)
-        form = _find_form(line)
-        dose = _find_dose(line)
-        frequency = _find_frequency(line)
-        duration = _find_duration(line)
-        instructions = _find_instructions(line)
+        # The item number on a list line ("4- ...") is not a dose.
+        content = NUMBERED_LINE_RE.sub(" ", line).strip() or line
+
+        strength = _normalize_strength(content)
+        form = _find_form(content)
+        dose = _find_dose(content)
+        frequency = _find_frequency(content)
+        duration = _find_duration(content)
+        instructions = _find_instructions(content)
 
         # Timing-only instructions still imply a once-daily schedule.
         if not frequency and instructions in ("Before breakfast", "At bedtime"):
@@ -408,7 +668,7 @@ def parse_prescription(raw_text):
             continue
 
         # Name is whatever comes before the first dash/pipe separated block.
-        name = _clean_name(re.split(r"\s+[-\u2013\u2014|]\s+|\t+", line)[0])
+        name = _clean_name(re.split(r"\s+[-\u2013\u2014|]\s+|\t+", content)[0])
 
         if len(name) < 2 or not WORD_RE.search(name):
             continue

@@ -11,6 +11,8 @@ code the API calls.
 | `ocr_eval_heldout.jsonl.gz` | 20,000 cases, mangling seed 777001 |
 | `real_prescription_lines.jsonl` | the three lines from his own handwritten prescription |
 | `ocr_eval_sample.csv` | 300 cases as a spreadsheet, for eyeballing |
+| `arabic_eval_heldout.jsonl.gz` | 5,000 Arabic prescription lines, from `build_arabic_eval_set.py` |
+| `arabic_eval_sample.csv` | 150 of them as a spreadsheet |
 | `manifest.json` | counts, seeds, database fingerprint, Python version |
 | `results/` | what the last run produced |
 
@@ -202,3 +204,47 @@ about half the lines instead of three quarters.
 
 The three real prescription lines land on the right product, in the high band,
 with no review flag: `results/real_results.json`.
+
+## The Arabic slice
+
+The big set is Latin: its Arabic cases are 36 lines out of 20,000, one letter
+fold on a Latin-style line, which cannot say whether the Arabic path works.
+
+`arabic_eval_heldout.jsonl.gz` is 5,000 Arabic prescription lines built by
+`backend/tools/build_arabic_eval_set.py` from the 3,065 products that carry an
+Arabic name: the Arabic brand, an Arabic dosage form, the strength in
+Arabic-Indic digits with the Arabic unit, an Arabic frequency, and often a
+duration and an instruction, with the letter variants Arabic OCR gives
+(أ -> ا, ة -> ه, ى -> ي). Every case keeps the row it was built from, so it is
+scored the same way as the big set:
+
+```bash
+python3 backend/tools/evaluate_matcher.py --split arabic
+python3 backend/tools/evaluate_matcher.py --split arabic --sample 1000
+```
+
+Only the community tier has Arabic names. The official EDA tier has no Arabic
+name column at all, so an Arabic line can only reach a product that has one.
+
+| run | cases | right brand | right product | exact row |
+| --- | --- | --- | --- | --- |
+| before (main, fd52712) | 1,000 sampled | 96.0% | 92.6% | 46.5% |
+| after (this branch) | 1,000 sampled | 97.2% | 95.2% | 75.3% |
+| after, whole slice | 5,000 | 97.7% | 95.2% | 76.1% |
+
+The before run is the same 1,000 cases, sample seed 424242, judged by the code
+on main. Before, the normaliser could not read Arabic forms or Arabic-Indic
+digits, so the old judge could only compare the brand: the before number is the
+brand number. The after numbers are judged on brand, form and strength, and are
+higher anyway.
+
+The Latin set is unchanged by the Arabic work: 20,000 held-out cases, 76.6%
+right product, 56.7% exact row, high band 84.8% precision on 46.7% of lines,
+the same as before it.
+
+What the Arabic slice does not cover: real Arabic handwriting and real Arabic
+OCR output. The lines are typed Arabic with generated letter faults, not a photo
+read by Tesseract. The failure modes that remain are in
+`results/arabic_summary.md`: a name that is only in the official tier has no
+Arabic alias to match, and a line whose form word disagrees with every row of
+that brand can lose to a longer name that merely contains the span.

@@ -1728,6 +1728,13 @@ async function loadOcrEngines() {
         }
     }
 
+    /* If the engine in the box is not on this server, move to one that is. A
+       machine with no Tesseract should land on the bot, not stay on a dead
+       Tesseract choice and fail the first scan. */
+    if (engines.length && !engines.includes(elements.ocrEngine.value)) {
+        selectOcrModel(engines[0]);
+    }
+
     if (currentLang === "ar" && engines.includes("paddle-ar")) {
         selectOcrModel("paddle-ar");
     } else if (engines.includes("paddle-en") && currentLang !== "ar" && elements.ocrEngine.value !== "paddle-en") {

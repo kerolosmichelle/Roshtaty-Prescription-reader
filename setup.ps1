@@ -41,12 +41,6 @@ if (Test-Path $venvPython) {
         Fail 'Python 3.10 or newer is required. Install it from python.org, then run this again.'
     }
 
-    # numpy is pinned below 2.3 and numpy has no wheel for 3.14 in that range, so
-    # pip would try to build it from source and fail halfway through setup.
-    & $pyExe @pyArgs -c "import sys; sys.exit(0 if sys.version_info < (3, 14) else 1)" 2>$null
-    if ($LASTEXITCODE -ne 0) {
-        Fail 'This Python is newer than the project can install: the pinned numpy has no wheel for it yet. Install Python 3.13 from python.org (or run: py -3.13 -m venv .venv), then run this again.'
-    }
     $sysVersion = (& $pyExe @pyArgs -c "import sys; print('%d.%d.%d' % sys.version_info[:3])").Trim()
     Write-Host "Python: $sysVersion"
 

@@ -1,0 +1,285 @@
+{
+  "bands": {
+    "high": {
+      "cases": 4863,
+      "precision": 0.9776,
+      "right_product": 4754,
+      "share": 0.9726
+    },
+    "low": {
+      "cases": 0,
+      "precision": 0.0,
+      "right_product": 0,
+      "share": 0.0
+    },
+    "medium": {
+      "cases": 137,
+      "precision": 0.0292,
+      "right_product": 4,
+      "share": 0.0274
+    }
+  },
+  "by_form": {
+    "capsule": {
+      "accuracy": 0.9892,
+      "cases": 646
+    },
+    "cream": {
+      "accuracy": 0.9841,
+      "cases": 63
+    },
+    "drops": {
+      "accuracy": 0.9663,
+      "cases": 178
+    },
+    "effervescent": {
+      "accuracy": 1.0,
+      "cases": 8
+    },
+    "gel": {
+      "accuracy": 1.0,
+      "cases": 51
+    },
+    "infusion": {
+      "accuracy": 0.875,
+      "cases": 16
+    },
+    "inhaler": {
+      "accuracy": 0.0952,
+      "cases": 21
+    },
+    "injection": {
+      "accuracy": 0.8817,
+      "cases": 541
+    },
+    "lotion": {
+      "accuracy": 1.0,
+      "cases": 9
+    },
+    "ointment": {
+      "accuracy": 1.0,
+      "cases": 38
+    },
+    "other": {
+      "accuracy": 0.8235,
+      "cases": 34
+    },
+    "prefilled_syringe": {
+      "accuracy": 0.8,
+      "cases": 10
+    },
+    "sachet": {
+      "accuracy": 0.973,
+      "cases": 111
+    },
+    "spray": {
+      "accuracy": 1.0,
+      "cases": 17
+    },
+    "suppository": {
+      "accuracy": 1.0,
+      "cases": 137
+    },
+    "suspension": {
+      "accuracy": 0.9608,
+      "cases": 408
+    },
+    "syrup": {
+      "accuracy": 0.9505,
+      "cases": 202
+    },
+    "tablet": {
+      "accuracy": 0.9577,
+      "cases": 2481
+    },
+    "vaginal": {
+      "accuracy": 0.9655,
+      "cases": 29
+    }
+  },
+  "by_mode": {
+    "arabic": {
+      "accuracy": 0.9516,
+      "cases": 5000
+    }
+  },
+  "by_operator": {
+    "arabic_variant": {
+      "accuracy": 0.9524,
+      "cases": 987
+    }
+  },
+  "by_severity": {
+    "0": {
+      "accuracy": 0.9515,
+      "cases": 4020
+    },
+    "1": {
+      "accuracy": 0.9517,
+      "cases": 973
+    },
+    "2": {
+      "accuracy": 1.0,
+      "cases": 7
+    }
+  },
+  "by_tier": {
+    "community": {
+      "accuracy": 0.9516,
+      "cases": 5000
+    }
+  },
+  "cases": 5000,
+  "confident_subset": {
+    "cases": 4804,
+    "precision": 0.9815,
+    "share": 0.9608
+  },
+  "database": "data/roshtaty_medicines.db",
+  "exact_row": {
+    "accuracy": 0.8326,
+    "count": 4163
+  },
+  "failure_examples": {
+    "near_miss_brand": [
+      {
+        "expected": "Paracetamol",
+        "got": "Paracetamol-Cid",
+        "line": "\u0628\u0627\u0631\u0627\u0633\u064a\u062a\u0627\u0645\u0648\u0644 \u0623\u0642\u0631\u0627\u0635 \u0665\u0660\u0660 \u0645\u062c\u0645 \u0664 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Pyral Actifast",
+        "got": "Pyral",
+        "line": "\u0628\u064a\u0631\u0627\u0644 \u0642\u0631\u0635 \u0665\u0660\u0660 \u0645\u062c\u0645 \u0664 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Profinal Paediatric",
+        "got": "Profinal",
+        "line": "\u0628\u0631\u0648\u0641\u064a\u0646\u0627\u0644 \u0644\u0645\u062f\u0629 \u0665 \u0623\u064a\u0627\u0645"
+      },
+      {
+        "expected": "Voltaren Sr",
+        "got": "Voltaren",
+        "line": "\u0641\u0648\u0644\u062a\u0627\u0631\u064a\u0646 \u0642\u0631\u0635 \u0664 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627 \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645"
+      },
+      {
+        "expected": "Voltaren Sr",
+        "got": "Voltaren",
+        "line": "\u0641\u0648\u0644\u062a\u0627\u0631\u064a\u0646 \u0623\u0642\u0631\u0627\u0635 \u0645\u0631\u0629 \u064a\u0648\u0645\u064a\u0627 \u0644\u0645\u062f\u0629 \u0623\u0633\u0628\u0648\u0639\u064a\u0646"
+      }
+    ],
+    "wrong_drug": [
+      {
+        "expected": "Cefix",
+        "got": "Cefex",
+        "line": "\u0633\u064a\u0641\u064a\u0643\u0633 \u0642\u0631\u0635 \u0643\u0644 \u0668 \u0633\u0627\u0639\u0627\u062a \u0644\u0645\u062f\u0629 \u0667 \u0623\u064a\u0627\u0645"
+      },
+      {
+        "expected": "High Pure",
+        "got": "Purinol",
+        "line": "\u0628\u0648\u0631\u064a \u0623\u0642\u0631\u0627\u0635 \u0642\u0628\u0644 \u0627\u0644\u0646\u0648\u0645"
+      },
+      {
+        "expected": "Geo Pota-K",
+        "got": "Potafen",
+        "line": "\u0628\u0648\u062a\u0627-\u0643 \u0642\u0631\u0635 \u0643\u0644 \u0668 \u0633\u0627\u0639\u0627\u062a \u0644\u0645\u062f\u0629 \u0661\u0660 \u0623\u064a\u0627\u0645"
+      },
+      {
+        "expected": "Fusi",
+        "got": "Fuci-Top",
+        "line": "\u0641\u0648\u0633\u064a \u0662 % \u0663 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Cefix",
+        "got": "Cefex",
+        "line": "\u0633\u064a\u0641\u064a\u0643\u0633 \u0642\u0631\u0635 \u0643\u0644 \u0666 \u0633\u0627\u0639\u0627\u062a"
+      }
+    ],
+    "wrong_form": [
+      {
+        "expected": "Aerolin",
+        "got": "Aerolin",
+        "line": "\u0623\u064a\u0631\u0648\u0644\u064a\u0646 \u0628\u062e\u0627\u062e \u0661\u0660\u0660 \u0645\u064a\u0643\u0631\u0648\u062c\u0631\u0627\u0645 \u0663 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Vental Inhaler",
+        "got": "Vental",
+        "line": "\u0641\u064a\u0646\u062a\u0627\u0644 \u0628\u062e\u0627\u062e \u0661\u0660\u0660 \u0645\u064a\u0643\u0631\u0648\u062c\u0631\u0627\u0645 \u0663 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Viasalmol",
+        "got": "Viasalmol",
+        "line": "\u0641\u064a\u0627\u0633\u0627\u0644\u0645\u0648\u0644 \u0628\u062e\u0627\u062e \u0661\u0660\u0660 \u0645\u064a\u0643\u0631\u0648\u062c\u0631\u0627\u0645 \u0645\u0631\u062a\u064a\u0646 \u064a\u0648\u0645\u064a\u0627 \u0639\u0644\u0649 \u0627\u0644\u0631\u064a\u0642"
+      },
+      {
+        "expected": "Budecort",
+        "got": "Budecort",
+        "line": "\u0628\u0648\u062f\u064a\u0643\u0648\u0631\u062a \u0628\u062e\u0627\u062e \u0662\u0660\u0660 \u0645\u064a\u0643\u0631\u0648\u062c\u0631\u0627\u0645 \u0664 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Budecort",
+        "got": "Budecort",
+        "line": "\u0628\u0648\u062f\u064a\u0643\u0648\u0631\u062a \u0628\u062e\u0627\u062e \u0644\u0645\u062f\u0629 \u0665 \u0623\u064a\u0627\u0645"
+      }
+    ],
+    "wrong_strength": [
+      {
+        "expected": "Acetalgan",
+        "got": "Acetalgan",
+        "line": "\u0623\u0633\u064a\u062a\u0627\u0644\u062c\u0627\u0646 \u0641\u064a\u0627\u0644 \u0661 \u062c\u0645 \u0664 \u0645\u0631\u0627\u062a \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Doliprane",
+        "got": "Doliprane",
+        "line": "\u062f\u0648\u0644\u064a\u0628\u0631\u0627\u0646\u064a \u0642\u0631\u0635 \u0661 \u062c\u0645 \u0645\u0631\u062a\u064a\u0646 \u064a\u0648\u0645\u064a\u0627"
+      },
+      {
+        "expected": "Doliprane",
+        "got": "Doliprane",
+        "line": "\u062f\u0648\u0644\u064a\u0628\u0631\u0627\u0646\u064a \u0623\u0643\u064a\u0627\u0633 \u0661 \u062c\u0645 \u0643\u0644 \u0666 \u0633\u0627\u0639\u0627\u062a"
+      },
+      {
+        "expected": "Doliprane",
+        "got": "Doliprane",
+        "line": "\u062f\u0648\u0644\u064a\u0628\u0631\u0627\u0646\u064a \u0661 \u062c\u0645"
+      },
+      {
+        "expected": "Eupifalgan",
+        "got": "Eupifalgan",
+        "line": "\u0627\u0648\u0628\u064a\u0641\u0627\u0644\u062c\u0627\u0646 \u0641\u064a\u0627\u0644 \u0661 \u062c\u0645 \u0643\u0644 \u0668 \u0633\u0627\u0639\u0627\u062a \u0642\u0628\u0644 \u0627\u0644\u0623\u0643\u0644"
+      }
+    ]
+  },
+  "failures": {
+    "near_miss_brand": 112,
+    "wrong_drug": 5,
+    "wrong_form": 11,
+    "wrong_strength": 114
+  },
+  "high_band_subset": {
+    "cases": 4863,
+    "precision": 0.9776,
+    "share": 0.9726
+  },
+  "needs_review": {
+    "count": 196,
+    "share": 0.0392
+  },
+  "no_candidate": 0,
+  "picks": 5000,
+  "precision_overall": 0.9516,
+  "python": "3.10.12",
+  "right_brand": {
+    "accuracy": 0.9766,
+    "count": 4883
+  },
+  "right_product": {
+    "accuracy": 0.9516,
+    "count": 4758
+  },
+  "sample_seed": 424242,
+  "sample_size": 0,
+  "sampled": false,
+  "source_file": "arabic_eval_heldout.jsonl.gz",
+  "split": "arabic"
+}

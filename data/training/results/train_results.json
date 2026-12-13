@@ -1,0 +1,373 @@
+{
+  "bands": {
+    "high": {
+      "cases": 4781,
+      "precision": 0.8544,
+      "right_product": 4085,
+      "share": 0.4781
+    },
+    "low": {
+      "cases": 198,
+      "precision": 0.399,
+      "right_product": 79,
+      "share": 0.0198
+    },
+    "medium": {
+      "cases": 5021,
+      "precision": 0.6933,
+      "right_product": 3481,
+      "share": 0.5021
+    }
+  },
+  "by_form": {
+    "capsule": {
+      "accuracy": 0.7869,
+      "cases": 1159
+    },
+    "cream": {
+      "accuracy": 0.8717,
+      "cases": 226
+    },
+    "dialysis_solution": {
+      "accuracy": 1.0,
+      "cases": 1
+    },
+    "drops": {
+      "accuracy": 0.8585,
+      "cases": 410
+    },
+    "effervescent": {
+      "accuracy": 0.1957,
+      "cases": 46
+    },
+    "enema": {
+      "accuracy": 1.0,
+      "cases": 3
+    },
+    "gel": {
+      "accuracy": 0.8725,
+      "cases": 102
+    },
+    "infusion": {
+      "accuracy": 0.7641,
+      "cases": 674
+    },
+    "inhaler": {
+      "accuracy": 0.7754,
+      "cases": 138
+    },
+    "injection": {
+      "accuracy": 0.4407,
+      "cases": 717
+    },
+    "irrigation": {
+      "accuracy": 0.5,
+      "cases": 2
+    },
+    "lotion": {
+      "accuracy": 0.8889,
+      "cases": 45
+    },
+    "mouthwash": {
+      "accuracy": 0.8333,
+      "cases": 6
+    },
+    "nasal_drops": {
+      "accuracy": 0.5,
+      "cases": 8
+    },
+    "nasal_spray": {
+      "accuracy": 0.766,
+      "cases": 47
+    },
+    "ointment": {
+      "accuracy": 0.8636,
+      "cases": 110
+    },
+    "oral_film": {
+      "accuracy": 0.9474,
+      "cases": 19
+    },
+    "other": {
+      "accuracy": 0.6667,
+      "cases": 42
+    },
+    "patch": {
+      "accuracy": 0.7059,
+      "cases": 17
+    },
+    "prefilled_syringe": {
+      "accuracy": 0.7727,
+      "cases": 22
+    },
+    "sachet": {
+      "accuracy": 0.8696,
+      "cases": 92
+    },
+    "spray": {
+      "accuracy": 0.95,
+      "cases": 20
+    },
+    "suppository": {
+      "accuracy": 0.8545,
+      "cases": 110
+    },
+    "suspension": {
+      "accuracy": 0.8293,
+      "cases": 457
+    },
+    "syrup": {
+      "accuracy": 0.8764,
+      "cases": 453
+    },
+    "tablet": {
+      "accuracy": 0.7721,
+      "cases": 5007
+    },
+    "vaginal": {
+      "accuracy": 0.791,
+      "cases": 67
+    }
+  },
+  "by_mode": {
+    "arabic": {
+      "accuracy": 0.8696,
+      "cases": 23
+    },
+    "latin": {
+      "accuracy": 0.7643,
+      "cases": 9977
+    }
+  },
+  "by_operator": {
+    "arabic_variant": {
+      "accuracy": 0.84,
+      "cases": 25
+    },
+    "case_mix": {
+      "accuracy": 0.7895,
+      "cases": 1929
+    },
+    "char_to_digit": {
+      "accuracy": 0.8051,
+      "cases": 1893
+    },
+    "delete_char": {
+      "accuracy": 0.6838,
+      "cases": 1964
+    },
+    "digit_to_letter": {
+      "accuracy": 0.6301,
+      "cases": 911
+    },
+    "dot_noise": {
+      "accuracy": 0.7972,
+      "cases": 1859
+    },
+    "duplicate_char": {
+      "accuracy": 0.7445,
+      "cases": 1894
+    },
+    "merge_words": {
+      "accuracy": 0.75,
+      "cases": 1124
+    },
+    "pair_swap": {
+      "accuracy": 0.6901,
+      "cases": 1946
+    },
+    "split_word": {
+      "accuracy": 0.7562,
+      "cases": 1883
+    },
+    "swap_adjacent": {
+      "accuracy": 0.6632,
+      "cases": 1844
+    },
+    "truncate_tail": {
+      "accuracy": 0.7844,
+      "cases": 1800
+    }
+  },
+  "by_severity": {
+    "1": {
+      "accuracy": 0.8223,
+      "cases": 3770
+    },
+    "2": {
+      "accuracy": 0.7577,
+      "cases": 3916
+    },
+    "3": {
+      "accuracy": 0.6853,
+      "cases": 1786
+    },
+    "4": {
+      "accuracy": 0.6705,
+      "cases": 528
+    }
+  },
+  "by_tier": {
+    "community": {
+      "accuracy": 0.7116,
+      "cases": 2049
+    },
+    "official_eda": {
+      "accuracy": 0.7781,
+      "cases": 7951
+    }
+  },
+  "cases": 10000,
+  "confident_subset": {
+    "cases": 4336,
+    "precision": 0.9165,
+    "share": 0.4336
+  },
+  "database": "data/roshtaty_medicines.db",
+  "exact_row": {
+    "accuracy": 0.5695,
+    "count": 5695
+  },
+  "failure_examples": {
+    "near_miss_brand": [
+      {
+        "expected": "Cerebrine 40mg",
+        "got": "CEREBROMAP",
+        "line": "CERREBRIEN 40MGCAPS 1X3"
+      },
+      {
+        "expected": "Empacombomet10/1000mg",
+        "got": "Empacombomet 5/1000mg",
+        "line": "Empacombomet1O/1000Mg"
+      },
+      {
+        "expected": "Alex-Panthen",
+        "got": "Alextol",
+        "line": "Alex-Pan7hericream 21"
+      },
+      {
+        "expected": "Tramadol",
+        "got": "Amadol",
+        "line": "TRAMADO"
+      },
+      {
+        "expected": "VELCADE\u00ae 3.5 mg",
+        "got": "Velconazole",
+        "line": "velcda\u00ae e.5 mg amp"
+      }
+    ],
+    "wrong_drug": [
+      {
+        "expected": "Levoflox",
+        "got": "LEE-FLOX 250mg",
+        "line": "LEVOF L0 TAB 250MG"
+      },
+      {
+        "expected": "Ibuprofen",
+        "got": "Alphafen",
+        "line": "ibupr0f"
+      },
+      {
+        "expected": "Olfen",
+        "got": "Gestrolette",
+        "line": "Oletn Gel X2"
+      },
+      {
+        "expected": "CANDEBLOCK 8 mg",
+        "got": "BACLOFEN 25mg tablets BP 2011",
+        "line": "CANDEBB1OCK 8 MGTAB 2 X 2"
+      },
+      {
+        "expected": "X-Tension",
+        "got": "Dipotensive",
+        "line": "X-TENSI ON 2X1 30"
+      }
+    ],
+    "wrong_form": [
+      {
+        "expected": "Uricol-N",
+        "got": "URICOL",
+        "line": "URIEOL-N TAB"
+      },
+      {
+        "expected": "VINRACINE 1mg/ml vial",
+        "got": "VINRACINE 1mg/ml vial",
+        "line": "VINRACINE 1mg/ml viaa amp 1*2 15"
+      },
+      {
+        "expected": "Mirage 1 g",
+        "got": "Mirage 1 g",
+        "line": "MIRAGE 6 AMP 2X1"
+      },
+      {
+        "expected": "PHAROCOLA",
+        "got": "PHAROCOLA",
+        "line": "PHAAROC OLA.TAB .."
+      },
+      {
+        "expected": "Lafurex",
+        "got": "Lafurex",
+        "line": "Lafurex, amp 10"
+      }
+    ],
+    "wrong_strength": [
+      {
+        "expected": "Virustat",
+        "got": "Virustat",
+        "line": "VIRUST AT TABS4O0MG"
+      },
+      {
+        "expected": "Candistan",
+        "got": "Candistan",
+        "line": "Can istan tab 200mg 1/2"
+      },
+      {
+        "expected": "TRENCEDIA 200 mg",
+        "got": "Trencedia 550",
+        "line": "TRENCEDIA Z00 MG, TABS 1/2"
+      },
+      {
+        "expected": "X-Tension",
+        "got": "X-Tension",
+        "line": "X-Tncsio Tab. 3O0Mg"
+      },
+      {
+        "expected": "EPICOPENTIN 600 MG",
+        "got": "Epicopentin",
+        "line": "EPICOPENTIIN 6O0 MG"
+      }
+    ]
+  },
+  "failures": {
+    "near_miss_brand": 599,
+    "wrong_drug": 746,
+    "wrong_form": 378,
+    "wrong_strength": 632
+  },
+  "high_band_subset": {
+    "cases": 4781,
+    "precision": 0.8544,
+    "share": 0.4781
+  },
+  "needs_review": {
+    "count": 5664,
+    "share": 0.5664
+  },
+  "no_candidate": 0,
+  "picks": 10000,
+  "precision_overall": 0.7645,
+  "python": "3.10.12",
+  "right_brand": {
+    "accuracy": 0.8655,
+    "count": 8655
+  },
+  "right_product": {
+    "accuracy": 0.7645,
+    "count": 7645
+  },
+  "sample_seed": 424242,
+  "sample_size": 10000,
+  "sampled": true,
+  "source_file": "ocr_eval_train.jsonl.gz",
+  "split": "train"
+}

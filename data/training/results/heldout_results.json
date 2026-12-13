@@ -1,0 +1,397 @@
+{
+  "bands": {
+    "high": {
+      "cases": 9338,
+      "precision": 0.8474,
+      "right_product": 7913,
+      "share": 0.4669
+    },
+    "low": {
+      "cases": 365,
+      "precision": 0.2603,
+      "right_product": 95,
+      "share": 0.0182
+    },
+    "medium": {
+      "cases": 10291,
+      "precision": 0.7081,
+      "right_product": 7287,
+      "share": 0.5145
+    }
+  },
+  "by_form": {
+    "capsule": {
+      "accuracy": 0.7898,
+      "cases": 2279
+    },
+    "cream": {
+      "accuracy": 0.8542,
+      "cases": 480
+    },
+    "dialysis_solution": {
+      "accuracy": 0.0,
+      "cases": 2
+    },
+    "drops": {
+      "accuracy": 0.8718,
+      "cases": 811
+    },
+    "effervescent": {
+      "accuracy": 0.3333,
+      "cases": 81
+    },
+    "enema": {
+      "accuracy": 0.625,
+      "cases": 8
+    },
+    "gel": {
+      "accuracy": 0.8889,
+      "cases": 225
+    },
+    "implant": {
+      "accuracy": 1.0,
+      "cases": 1
+    },
+    "infusion": {
+      "accuracy": 0.7453,
+      "cases": 1323
+    },
+    "inhaler": {
+      "accuracy": 0.7786,
+      "cases": 280
+    },
+    "injection": {
+      "accuracy": 0.4528,
+      "cases": 1471
+    },
+    "irrigation": {
+      "accuracy": 1.0,
+      "cases": 3
+    },
+    "lotion": {
+      "accuracy": 0.8902,
+      "cases": 82
+    },
+    "mouthwash": {
+      "accuracy": 0.5,
+      "cases": 8
+    },
+    "ointment": {
+      "accuracy": 0.8592,
+      "cases": 213
+    },
+    "oral_film": {
+      "accuracy": 0.7917,
+      "cases": 24
+    },
+    "other": {
+      "accuracy": 0.7195,
+      "cases": 82
+    },
+    "patch": {
+      "accuracy": 0.8125,
+      "cases": 32
+    },
+    "prefilled_syringe": {
+      "accuracy": 0.8,
+      "cases": 40
+    },
+    "sachet": {
+      "accuracy": 0.7898,
+      "cases": 176
+    },
+    "spray": {
+      "accuracy": 0.8652,
+      "cases": 141
+    },
+    "suppository": {
+      "accuracy": 0.8502,
+      "cases": 247
+    },
+    "suspension": {
+      "accuracy": 0.8238,
+      "cases": 908
+    },
+    "syrup": {
+      "accuracy": 0.862,
+      "cases": 942
+    },
+    "tablet": {
+      "accuracy": 0.7737,
+      "cases": 10025
+    },
+    "vaginal": {
+      "accuracy": 0.7672,
+      "cases": 116
+    }
+  },
+  "by_mode": {
+    "arabic": {
+      "accuracy": 0.9444,
+      "cases": 36
+    },
+    "latin": {
+      "accuracy": 0.7644,
+      "cases": 19964
+    }
+  },
+  "by_operator": {
+    "arabic_variant": {
+      "accuracy": 0.9459,
+      "cases": 37
+    },
+    "case_mix": {
+      "accuracy": 0.8059,
+      "cases": 3839
+    },
+    "char_to_digit": {
+      "accuracy": 0.7915,
+      "cases": 3832
+    },
+    "delete_char": {
+      "accuracy": 0.6928,
+      "cases": 3750
+    },
+    "digit_to_letter": {
+      "accuracy": 0.6403,
+      "cases": 1849
+    },
+    "dot_noise": {
+      "accuracy": 0.8016,
+      "cases": 3760
+    },
+    "duplicate_char": {
+      "accuracy": 0.745,
+      "cases": 3882
+    },
+    "merge_words": {
+      "accuracy": 0.7656,
+      "cases": 2103
+    },
+    "pair_swap": {
+      "accuracy": 0.6888,
+      "cases": 3846
+    },
+    "split_word": {
+      "accuracy": 0.7557,
+      "cases": 3659
+    },
+    "swap_adjacent": {
+      "accuracy": 0.6492,
+      "cases": 3880
+    },
+    "truncate_tail": {
+      "accuracy": 0.7871,
+      "cases": 3743
+    }
+  },
+  "by_severity": {
+    "1": {
+      "accuracy": 0.8221,
+      "cases": 7573
+    },
+    "2": {
+      "accuracy": 0.7486,
+      "cases": 7718
+    },
+    "3": {
+      "accuracy": 0.7113,
+      "cases": 3665
+    },
+    "4": {
+      "accuracy": 0.6552,
+      "cases": 1044
+    }
+  },
+  "by_tier": {
+    "community": {
+      "accuracy": 0.7209,
+      "cases": 4145
+    },
+    "official_eda": {
+      "accuracy": 0.7762,
+      "cases": 15855
+    }
+  },
+  "cases": 20000,
+  "confident_subset": {
+    "cases": 8456,
+    "precision": 0.9119,
+    "share": 0.4228
+  },
+  "database": "data/roshtaty_medicines.db",
+  "exact_row": {
+    "accuracy": 0.6298,
+    "count": 12596
+  },
+  "failure_examples": {
+    "near_miss_brand": [
+      {
+        "expected": "Erectamax",
+        "got": "Erec",
+        "line": "erectamxa tab 1*2"
+      },
+      {
+        "expected": "DICLAC 150mg ID",
+        "got": "Diclac",
+        "line": "DI CLAC 150M ID TABS 1/2"
+      },
+      {
+        "expected": "Vitamin E Acetate- Safe pharma",
+        "got": "Vitamin A&E",
+        "line": "VITAM1N E ACETATE- SAFE PHAR CAP 1 X 2"
+      },
+      {
+        "expected": "Sodium Chloride Injection USP 2024",
+        "got": "SODIUM CHLORIDE 2.7%",
+        "line": "SODIUM CHLORIDE INJECTON USP202A"
+      },
+      {
+        "expected": "Baby Rest",
+        "got": "Baby Care",
+        "line": "BabY rEsdrops"
+      }
+    ],
+    "no_candidate": [
+      {
+        "expected": "Normix",
+        "got": null,
+        "line": "No Mr Tab. Z.A4.S"
+      },
+      {
+        "expected": "No-Uric",
+        "got": null,
+        "line": "NO-UR 2 X 2"
+      },
+      {
+        "expected": "Brevy",
+        "got": null,
+        "line": "BR 3V 5MG"
+      },
+      {
+        "expected": "Lasix \u00ae",
+        "got": null,
+        "line": "la six \u00ae 1*2"
+      },
+      {
+        "expected": "Curam",
+        "got": null,
+        "line": "Cu R Vial 1.2G 1 X 2"
+      }
+    ],
+    "wrong_drug": [
+      {
+        "expected": "Metronidazole-Makka Pharma",
+        "got": "Pharma-Flam",
+        "line": "METORNIDAZOLE-MAKKA PHA RMA"
+      },
+      {
+        "expected": "CANDESAR COMP",
+        "got": "ComPlavin\u00ae",
+        "line": "CANDSAR COMP 1/2"
+      },
+      {
+        "expected": "Levofloxacin 500 -EGPI",
+        "got": "Alfacef",
+        "line": "levofloxacin 50o -egpi tab."
+      },
+      {
+        "expected": "Cough Rest N",
+        "got": "Restolam",
+        "line": "CO6H REST N 1/2"
+      },
+      {
+        "expected": "Cefadroxil",
+        "got": "Biodroxil",
+        "line": "Cefadroxtab. 1 X 3"
+      }
+    ],
+    "wrong_form": [
+      {
+        "expected": "Buvidal 128mg",
+        "got": "Buvidal 8 mg",
+        "line": "BUVDIAL 12BMG AMP 1*2"
+      },
+      {
+        "expected": "NEW-CLAV 457mg/5ml",
+        "got": "New-Clav",
+        "line": "NEW-D4V 457MG/5. SUSP"
+      },
+      {
+        "expected": "Hydroferrin 100mg/2ml",
+        "got": "Hydroferrin",
+        "line": "Hydroferrin100mg/2ml inj"
+      },
+      {
+        "expected": "Ceftriaxone-Eva",
+        "got": "Ceftriaxone-Eva",
+        "line": "Ceftriaoxne-Eva, vial x2"
+      },
+      {
+        "expected": "Megaprazole",
+        "got": "Megaprazole",
+        "line": "MEGAPRAZOL. VIAL 2O"
+      }
+    ],
+    "wrong_strength": [
+      {
+        "expected": "Futatreat 1000 mg",
+        "got": "Futatreat",
+        "line": "Futatreat 1O00 mg. tab"
+      },
+      {
+        "expected": "ALBUSTIX D 32/12.5 mg",
+        "got": "Albustix 4mg",
+        "line": "ALBUSSTIX D 32/1Z.5 MG."
+      },
+      {
+        "expected": "DECLOPHEN 50 mg",
+        "got": "Declophen",
+        "line": "De Cllophen 50 Mg Tab"
+      },
+      {
+        "expected": "Allerfen\u00ae 60 mg",
+        "got": "Allerfen\u00ae 60 mg",
+        "line": "AlLerFEN\u00ae G0 Mg tabs x2"
+      },
+      {
+        "expected": "Lipitor",
+        "got": "Lipitor",
+        "line": "Lipiitor, Tab. 20Mg"
+      }
+    ]
+  },
+  "failures": {
+    "near_miss_brand": 1183,
+    "no_candidate": 6,
+    "wrong_drug": 1499,
+    "wrong_form": 702,
+    "wrong_strength": 1315
+  },
+  "high_band_subset": {
+    "cases": 9338,
+    "precision": 0.8474,
+    "share": 0.4669
+  },
+  "needs_review": {
+    "count": 11544,
+    "share": 0.5772
+  },
+  "no_candidate": 6,
+  "picks": 19994,
+  "precision_overall": 0.765,
+  "python": "3.10.12",
+  "right_brand": {
+    "accuracy": 0.8656,
+    "count": 17312
+  },
+  "right_product": {
+    "accuracy": 0.7648,
+    "count": 15295
+  },
+  "sample_seed": 424242,
+  "sample_size": 0,
+  "sampled": false,
+  "source_file": "ocr_eval_heldout.jsonl.gz",
+  "split": "heldout"
+}

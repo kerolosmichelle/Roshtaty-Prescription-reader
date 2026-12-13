@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "app.py": {
+      "includeFiles": "{backend/**,data/**,frontend/**,bridge/web/**}",
+      "excludeFiles": "{screenshots/**,tools/**,**/__pycache__/**}"
+    }
+  }
+}

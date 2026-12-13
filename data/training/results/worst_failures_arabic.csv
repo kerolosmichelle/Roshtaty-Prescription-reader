@@ -1,0 +1,61 @@
+id,band,confidence,failure,line,expected_brand,expected_form,expected_strength,got_brand,got_form,got_strength,ops,context
+arabic-000346,high,1.0,near_miss_brand,اسبو أقراص ٣٠٠ مجم,Aspo Nasr,tablet,300MG,Aspocid,Tablet,300MG,arabic_variant,form:أقراص strength
+arabic-000351,high,1.0,near_miss_brand,اسبوسيد أقراص ٧٥ مجم كل ٦ ساعات,Aspocid Paediatric,tablet,75MG,Aspocid,Tablet,75MG,arabic_variant,form:أقراص strength frequency:كل ٦ ساعات
+arabic-000376,high,1.0,near_miss_brand,اموكسيل معلق كل ١٢ ساعة لمدة شهر,Amoxil Fort,suspension,250MG/5ML,Amoxil,Suspension,125MG/5ML,arabic_variant,form:معلق frequency:كل ١٢ ساعة duration:لمدة شهر
+arabic-000379,high,1.0,near_miss_brand,اموكسيسيللين كبسولة لمدة ١٠ أيام,Amoxycillin,capsule,250MG,Amoxicillin,Capsule,500MG,arabic_variant,form:كبسولة duration:لمدة ١٠ أيام
+arabic-000380,high,1.0,near_miss_brand,اموكسيسيللين ٥٠٠ مجم كل ٦ ساعات قبل الأكل,Amoxycillin,capsule,500MG,Amoxicillin,Capsule,500MG,arabic_variant,strength frequency:كل ٦ ساعات instruction:قبل الأكل
+arabic-000381,high,1.0,near_miss_brand,اموكسيسيللين كبسولات ٤ مرات يوميا,Amoxycillin,capsule,500MG,Amoxicillin,Capsule,500MG,arabic_variant,form:كبسولات frequency:٤ مرات يوميا
+arabic-000396,high,1.0,near_miss_brand,ا-موكس فيال ٥٠٠ مجم لمدة ٧ أيام,E-Mox,injection,500MG,Moxynil,Vial,500MG,arabic_variant,form:فيال strength duration:لمدة ٧ أيام
+arabic-000440,high,1.0,near_miss_brand,اوجمينتين معلق ٤ مرات يوميا لمدة شهر,Augmentin Duo,suspension,228MG/5ML,Augmentin,Suspension,156MG/5ML,arabic_variant,form:معلق frequency:٤ مرات يوميا duration:لمدة شهر
+arabic-000441,high,1.0,near_miss_brand,اوجمينتين معلق كل ١٢ ساعة,Augmentin Es-600 Pd. For Oral Susp.,suspension,,Augmentin,Suspension,156MG/5ML,arabic_variant,form:معلق frequency:كل ١٢ ساعة
+arabic-001544,high,1.0,near_miss_brand,اباساجلار كل ٨ ساعات لمدة أسبوع قبل الأكل,Abasaglar Kwikpen,prefilled_syringe,,Abasaglar,Vial,,arabic_variant,frequency:كل ٨ ساعات duration:لمدة أسبوع instruction:قبل الأكل
+arabic-001866,high,1.0,near_miss_brand,فوروسيميدي-اليكس أمبولة ٤٠ مجم كل ٨ ساعات,Furosemide-Alex,injection,40MG,Furosemide,Ampoule,40MG/4ML,arabic_variant,form:أمبولة strength frequency:كل ٨ ساعات
+arabic-002275,high,1.0,near_miss_brand,بريدنيسولوني-افا أقراص ٥ مجم,Prednisolone-Eva,tablet,5MG,Prednisolone,Tablet,5MG,arabic_variant,form:أقراص strength
+arabic-002285,high,1.0,near_miss_brand,اونيبريدول شراب كل ٨ ساعات لمدة ٥ أيام,Unipridol Forte,syrup,15MG/5ML,Unipridol,Syrup,5MG/5ML,arabic_variant,form:شراب frequency:كل ٨ ساعات duration:لمدة ٥ أيام
+arabic-002944,high,1.0,near_miss_brand,اوتريفين نقط ٠.١ % مرة يوميا,Otrivin Menthol,drops,0.1%,Otrivin,Nasal drops,0.1%,arabic_variant,form:نقط strength frequency:مرة يوميا
+arabic-003409,high,1.0,near_miss_brand,اسبيرين أقراص ٤ مرات يوميا,Aspirin Protect,tablet,100MG + 30G,Aspirin-Chemipharm,Tablet,75MG,arabic_variant,form:أقراص frequency:٤ مرات يوميا
+arabic-003411,high,1.0,near_miss_brand,اسبو قرص كل ٨ ساعات لمدة أسبوع قبل الأكل,Aspo Nasr,tablet,300MG,Aspocid,Tablet,300MG,arabic_variant,form:قرص frequency:كل ٨ ساعات duration:لمدة أسبوع instruction:قبل الأكل
+arabic-003416,high,1.0,near_miss_brand,اسبوسيد أقراص ٧٥ مجم لمدة شهر,Aspocid Paediatric,tablet,75MG,Aspocid,Tablet,75MG,arabic_variant,form:أقراص strength duration:لمدة شهر
+arabic-003445,high,1.0,near_miss_brand,اموكسيسيللين كبسولة ٥٠٠ مجم كل ١٢ ساعة لمدة أسبوعين,Amoxycillin,capsule,500MG,Amoxicillin,Capsule,500MG,arabic_variant,form:كبسولة strength frequency:كل ١٢ ساعة duration:لمدة أسبوعين
+arabic-003446,high,1.0,near_miss_brand,اموكسيسيللين ٥٠٠ مجم ٣ مرات يوميا,Amoxycillin,capsule,500MG,Amoxicillin,Capsule,500MG,arabic_variant,strength frequency:٣ مرات يوميا
+arabic-003458,high,1.0,near_miss_brand,ا-موكس فيال ٢٥٠ مجم كل ٦ ساعات,E-Mox,injection,250MG,Moxynil,Vial,250MG,arabic_variant,form:فيال strength frequency:كل ٦ ساعات
+arabic-003506,high,1.0,near_miss_brand,اوجمينتين معلق,Augmentin Es-600 Pd. For Oral Susp.,suspension,,Augmentin,Suspension,156MG/5ML,arabic_variant,form:معلق
+arabic-000046,high,1.0,near_miss_brand,باراسيتامول أقراص ٥٠٠ مجم ٤ مرات يوميا,Paracetamol,tablet,500MG,Paracetamol-Cid,Tablet,500MG,,form:أقراص strength frequency:٤ مرات يوميا
+arabic-000074,high,1.0,near_miss_brand,بيرال قرص ٥٠٠ مجم ٤ مرات يوميا,Pyral Actifast,tablet,500MG,Pyral,Tablet,500MG,,form:قرص strength frequency:٤ مرات يوميا
+arabic-000155,high,1.0,near_miss_brand,بروفينال لمدة ٥ أيام,Profinal Paediatric,suspension,20MG/ML,Profinal,Tablet,200MG,,duration:لمدة ٥ أيام
+arabic-000328,high,1.0,near_miss_brand,فولتارين قرص ٤ مرات يوميا لمدة ٧ أيام,Voltaren Sr,tablet,100MG,Voltaren,Tablet,50MG,,form:قرص frequency:٤ مرات يوميا duration:لمدة ٧ أيام
+arabic-000329,high,1.0,near_miss_brand,فولتارين أقراص مرة يوميا لمدة أسبوعين,Voltaren Sr,tablet,75MG,Voltaren,Tablet,50MG,,form:أقراص frequency:مرة يوميا duration:لمدة أسبوعين
+arabic-000363,high,1.0,near_miss_brand,ريفو قرص ٣٢٠ مجم,Rivo Micro,tablet,320MG,Rivo,Tablet,320MG,,form:قرص strength
+arabic-000375,high,1.0,near_miss_brand,أموكسيل معلق مرة يوميا على الريق,Amoxil Fort,suspension,250MG/5ML,Amoxil,Suspension,125MG/5ML,,form:معلق frequency:مرة يوميا instruction:على الريق
+arabic-000393,high,1.0,near_miss_brand,إ-موكس فيال كل ٦ ساعات قبل الأكل,E-Mox,injection,250MG,Moxynil,Vial,250MG,,form:فيال frequency:كل ٦ ساعات instruction:قبل الأكل
+arabic-000595,high,1.0,near_miss_brand,كسيثروبيوتيك قطرة لمدة شهر,Xithrobiotic Ophthalmic Sol.,drops,,Xithrobiotic,Ear drops,500MG,,form:قطرة duration:لمدة شهر
+arabic-000650,high,1.0,near_miss_brand,كلاسيد أقراص ٥٠٠ مجم ٤ مرات يوميا,Klacid Xl,tablet,500MG,Klacid,Tablet,500MG,,form:أقراص strength frequency:٤ مرات يوميا
+arabic-000838,high,1.0,near_miss_brand,سيفترياكسوني فيال مرتين يوميا لمدة شهر,Ceftriaxone Sodium,injection,1GM,Ceftriaxone-Eva,Vial,1GM,,form:فيال frequency:مرتين يوميا duration:لمدة شهر
+arabic-000873,high,1.0,wrong_drug,سيفيكس قرص كل ٨ ساعات لمدة ٧ أيام,Cefix,tablet,1000MG,Cefex,Tablet,1GM,,form:قرص frequency:كل ٨ ساعات duration:لمدة ٧ أيام
+arabic-000920,high,1.0,near_miss_brand,فلاجيكوري أقراص ٥٠٠ مجم كل ٦ ساعات لمدة ٥ أيام,Flagicure Forte,tablet,500MG,Flagicure,Tablet,500MG,,form:أقراص strength frequency:كل ٦ ساعات duration:لمدة ٥ أيام
+arabic-000931,high,1.0,near_miss_brand,ميترونيدازولي كل ١٢ ساعة,Metronidazole,infusion,500MG/100ML,Metronidazole-Otsuka,Vial,500MG/100ML,,frequency:كل ١٢ ساعة
+arabic-000940,high,1.0,near_miss_brand,تريتشوجيل لمدة أسبوعين,Trichogel,vaginal,0.75% + 30GM,Trichogyl,Tablet,250MG,,duration:لمدة أسبوعين
+arabic-000968,high,1.0,near_miss_brand,كلينداسين ١ %,Clindacin Kahira,other,1%,Clindacine Rameda,Gel,1% + 20GM,,strength
+arabic-001253,high,1.0,near_miss_brand,رانيتيديني أقراص,Ranitidine,tablet,150MG,Ranitidine-Mup,Tablet,150MG,,form:أقراص
+arabic-001259,high,1.0,near_miss_brand,رانيتيديني-موب أمبولة ٥٠ مجم,Ranitidine-Mup,injection,50MG/2ML,Ranitidine,Ampoule,50MG/5ML,,form:أمبولة strength
+arabic-001406,high,1.0,near_miss_brand,دياكس معلق ٢٢٠ مجم كل ١٢ ساعة,Diax,suspension,220MG/5ML,Diaxnol,Suspension,220MG/5ML,,form:معلق strength frequency:كل ١٢ ساعة
+arabic-001446,high,1.0,near_miss_brand,جلوكوفاجي أقراص ١٠٠٠ مجم بعد الأكل,Glucophage Xr,tablet,1000MG,Glucophage,Tablet,1000MG,,form:أقراص strength instruction:بعد الأكل
+arabic-001447,high,1.0,near_miss_brand,جلوكوفاجي أقراص ٥٠٠ مجم مرتين يوميا لمدة ٧ أيام,Glucophage Xr,tablet,500MG,Glucophage,Tablet,500MG,,form:أقراص strength frequency:مرتين يوميا duration:لمدة ٧ أيام
+arabic-001455,high,1.0,near_miss_brand,ميبافاجي أقراص ٤ مرات يوميا قبل الأكل,Mepaphage Xr,tablet,850MG,Mepaphage,Tablet,500MG,,form:أقراص frequency:٤ مرات يوميا instruction:قبل الأكل
+arabic-001511,high,1.0,near_miss_brand,دياميكرون أقراص,Diamicron Mr,tablet,30MG,Diamicron,Tablet,80MG,,form:أقراص
+arabic-001512,high,1.0,near_miss_brand,دياميكرون أقراص لمدة ١٠ أيام,Diamicron Mr,tablet,60MG,Diamicron,Tablet,80MG,,form:أقراص duration:لمدة ١٠ أيام
+arabic-001547,high,1.0,near_miss_brand,لانتوس فيال قبل النوم,Lantus Solostar,injection,,Lantus,Vial,,,form:فيال instruction:قبل النوم
+arabic-001669,high,1.0,near_miss_brand,كونكور,Concor Cor,tablet,2.5MG,Concor,Tablet,10MG,,
+arabic-001798,high,1.0,near_miss_brand,لوسارتان أقراص ١٠٠ مجم,Losartan Bluepharma,tablet,100MG,Losartan,Tablet,100MG,,form:أقراص strength
+arabic-001982,high,1.0,near_miss_brand,ميتاكارديا قرص مرتين يوميا لمدة ٧ أيام,Metacardia Mr,tablet,35MG,Metacardia,Tablet,20MG,,form:قرص frequency:مرتين يوميا duration:لمدة ٧ أيام
+arabic-002187,high,1.0,near_miss_brand,فاركولين ٣ مرات يوميا قبل الأكل,Farcolin Respirator,other,0.5%,Farcolin,Tablet,2MG,,frequency:٣ مرات يوميا instruction:قبل الأكل
+arabic-002197,high,1.0,near_miss_brand,سالبوفينت كل ٦ ساعات على الريق,Salbovent Respirator,other,5MG/ML,Salbovent,Tablet,2MG,,frequency:كل ٦ ساعات instruction:على الريق
+arabic-002244,high,1.0,near_miss_brand,فليكسوتيدي ٢٥٠ ميكروجرام ٣ مرات يوميا,Flixotide Diskus,other,250MCG/DOSE,Flixotide Evohaler,Inhaler,250MCG,,strength frequency:٣ مرات يوميا
+arabic-002245,high,1.0,near_miss_brand,فليكسوتيدي بخاخ ٥٠ ميكروجرام,Flixotide Diskus,inhaler,50MCG/DOSE,Flix Nasal Spray,Nasal spray,50MCG,,form:بخاخ strength
+arabic-002267,high,1.0,near_miss_brand,بيديكورت شراب مرة يوميا لمدة أسبوعين قبل النوم,Pedicort Forte,syrup,15MG/5ML,Pedicort,Syrup,5MG/5ML,,form:شراب frequency:مرة يوميا duration:لمدة أسبوعين instruction:قبل النوم
+arabic-002307,high,1.0,near_miss_brand,أورباسون ٤ مجم ٤ مرات يوميا,Urbason Retard,tablet,4MG,Urbason,Tablet,4MG,,strength frequency:٤ مرات يوميا
+arabic-002392,high,1.0,near_miss_brand,ت4-ثيرو أقراص ٣ مرات يوميا,T4-Thyro,tablet,100MCG,Thyroxine,Tablet,100MCG,,form:أقراص frequency:٣ مرات يوميا
+arabic-002393,high,1.0,near_miss_brand,ت4-ثيرو أقراص ٥٠ ميكروجرام ٤ مرات يوميا,T4-Thyro,tablet,50MCG,Thyroxine,Tablet,50MCG,,form:أقراص strength frequency:٤ مرات يوميا
+arabic-002418,high,1.0,near_miss_brand,كساناكس أقراص ٠.٥ مجم كل ٨ ساعات,Xanax Xr,tablet,0.5MG,Xanax,Tablet,0.5MG,,form:أقراص strength frequency:كل ٨ ساعات
+arabic-002427,high,1.0,near_miss_brand,زولابار أقراص,Zolapar Xr,tablet,0.5MG,Zolapar,Tablet,0.25MG,,form:أقراص
+arabic-002429,high,1.0,near_miss_brand,زولابار أقراص مرة يوميا,Zolapar Xr,tablet,3MG,Zolapar,Tablet,0.25MG,,form:أقراص frequency:مرة يوميا

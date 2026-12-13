@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
@@ -12,9 +12,10 @@
     <meta
         name="description"
         content="Roshtaty turns a photo of any prescription into a clean, structured list of medicines, doses, frequency and duration."
+        data-i18n-attr="content:metaDescription"
     >
 
-    <meta name="theme-color" content="#f2eee3">
+    <meta name="theme-color" content="#f4f6f9">
 
     <title>Roshtaty — Prescription Reader</title>
 
@@ -29,28 +30,28 @@
         <div class="welcome-card">
             <p class="welcome-kicker">
                 <span class="brand-mark brand-mark-sm" aria-hidden="true">Rx</span>
-                Roshtaty
+                <span data-i18n="brandName">Roshtaty</span>
             </p>
 
-            <h2 id="welcomeTitle">Welcome to Roshtaty</h2>
+            <h2 id="welcomeTitle" data-i18n="welcomeTitle">Welcome to Roshtaty</h2>
 
-            <p class="welcome-lede">We're in the early stages of development.</p>
+            <p class="welcome-lede" data-i18n="welcomeLede">We're in the early stages of development.</p>
 
-            <p>
+            <p data-i18n="welcomeBody">
                 Our prescription recognition system is still being improved, and its reading accuracy is
                 currently limited. We're working to make it more accurate, reliable and useful.
             </p>
 
-            <p class="welcome-warning">
+            <p class="welcome-warning" data-i18n="welcomeWarning">
                 Results may contain errors. Do not use them to make medication or treatment decisions
                 without verification by a qualified pharmacist or healthcare professional.
             </p>
 
-            <p>Thank you for your patience, and for being part of the journey.</p>
+            <p data-i18n="welcomeThanks">Thank you for your patience, and for being part of the journey.</p>
 
-            <p class="welcome-sign">The Roshtaty Team</p>
+            <p class="welcome-sign" data-i18n="welcomeSign">The Roshtaty Team</p>
 
-            <button class="button button-primary welcome-action" id="welcomeContinue" type="button">
+            <button class="button button-primary welcome-action" id="welcomeContinue" type="button" data-i18n="welcomeButton">
                 I understand, continue
             </button>
         </div>
@@ -60,18 +61,24 @@
     <header class="site-header">
         <div class="shell header-inner">
 
-            <a class="brand" href="/" aria-label="Roshtaty home">
+            <a class="brand" href="/" aria-label="Roshtaty home" data-i18n-attr="aria-label:homeLabel">
                 <span class="brand-mark" aria-hidden="true">Rx</span>
                 <span class="brand-text">
-                    <strong>Roshtaty</strong>
-                    <span>Prescription reader</span>
+                    <strong data-i18n="brandName">Roshtaty</strong>
+                    <span data-i18n="brandTagline">Prescription reader</span>
                 </span>
             </a>
 
-            <nav class="header-nav" aria-label="Main">
-                <a href="#how-it-works">How it works</a>
-                <a href="#history">History</a>
-                <button class="button button-primary button-small" id="headerNewScan" type="button">
+            <nav class="header-nav" aria-label="Main" data-i18n-attr="aria-label:mainNavLabel">
+                <a href="#how-it-works" data-i18n="navHow">How it works</a>
+                <a href="#history" data-i18n="navHistory">History</a>
+
+                <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:langLabel">
+                    <button class="lang-button" type="button" data-lang="ar" aria-pressed="false">ع</button>
+                    <button class="lang-button" type="button" data-lang="en" aria-pressed="true">EN</button>
+                </div>
+
+                <button class="button button-primary button-small" id="headerNewScan" type="button" data-i18n="newScan">
                     New scan
                 </button>
             </nav>
@@ -85,12 +92,12 @@
             <div class="hero-main">
                 <p class="eyebrow">
                     <span class="eyebrow-dot" aria-hidden="true"></span>
-                    Early build
+                    <span data-i18n="eyebrow">Early build</span>
                 </p>
 
-                <h1>A prescription,<br><em>read back clearly.</em></h1>
+                <h1 data-i18n-html="heroTitle">A prescription,<br><em>read back clearly.</em></h1>
 
-                <p class="hero-copy">
+                <p class="hero-copy" data-i18n="heroCopy">
                     Photograph a printed or handwritten prescription. Roshtaty reads the page with OCR and
                     lays out every medicine, strength, dose, frequency and course length in one list you
                     can check against the paper.
@@ -99,38 +106,38 @@
 
             <ul class="hero-points">
                 <li>
-                    <span class="point-key">Private</span>
-                    <span class="point-value">Images are deleted straight after reading.</span>
+                    <span class="point-key" data-i18n="pointPrivateKey">Private</span>
+                    <span class="point-value" data-i18n="pointPrivateValue">Images are deleted straight after reading.</span>
                 </li>
                 <li>
-                    <span class="point-key">Structured</span>
-                    <span class="point-value">Name, strength, dose, frequency, duration.</span>
+                    <span class="point-key" data-i18n="pointStructuredKey">Structured</span>
+                    <span class="point-value" data-i18n="pointStructuredValue">Name, strength, dose, frequency, duration.</span>
                 </li>
                 <li>
-                    <span class="point-key">Checkable</span>
-                    <span class="point-value">The raw OCR text stays next to the summary.</span>
+                    <span class="point-key" data-i18n="pointCheckableKey">Checkable</span>
+                    <span class="point-value" data-i18n="pointCheckableValue">The raw OCR text stays next to the summary.</span>
                 </li>
             </ul>
         </section>
 
-        <section class="safety-strip" aria-label="Safety notice">
+        <section class="safety-strip" aria-label="Safety notice" data-i18n-attr="aria-label:safetyLabel">
             <span class="safety-mark" aria-hidden="true">!</span>
-            <p>
+            <p data-i18n-html="safetyCopy">
                 <strong>A reading aid, not a prescription.</strong>
                 Roshtaty misreads handwriting and photos often. Check every line against the paper
                 prescription, and have a pharmacist confirm it, before any medicine is taken.
             </p>
         </section>
 
-        <section class="workspace" aria-label="Prescription scanner">
+        <section class="workspace" aria-label="Prescription scanner" data-i18n-attr="aria-label:scannerLabel">
 
             <!-- Upload -->
             <div class="panel upload-panel">
 
                 <div class="panel-head">
                     <div>
-                        <p class="panel-kicker">Step 01</p>
-                        <h2>Upload a prescription</h2>
+                        <p class="panel-kicker" data-i18n="stepOne">Step 01</p>
+                        <h2 data-i18n="uploadTitle">Upload a prescription</h2>
                     </div>
                     <span class="format-pill">JPG · PNG · WEBP</span>
                 </div>
@@ -141,31 +148,32 @@
                     role="button"
                     tabindex="0"
                     aria-label="Choose a prescription image or drop it here"
+                    data-i18n-attr="aria-label:dropzoneLabel"
                 >
                     <span class="dropzone-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                     </span>
 
-                    <p class="dropzone-title">Drop a photo here</p>
-                    <p class="dropzone-sub">or <span class="link-look">browse your files</span></p>
-                    <p class="dropzone-hint">Up to 10 MB · sharp, well-lit photos work best</p>
+                    <p class="dropzone-title" data-i18n="dropTitle">Drop a photo here</p>
+                    <p class="dropzone-sub" data-i18n-html="dropSub">or <span class="link-look">browse your files</span></p>
+                    <p class="dropzone-hint" data-i18n="dropHint">Up to 10 MB · sharp, well-lit photos work best</p>
 
                     <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff" hidden>
                 </div>
 
                 <div class="preview" id="preview" hidden>
-                    <img id="previewImage" alt="Selected prescription preview">
+                    <img id="previewImage" alt="Selected prescription preview" data-i18n-attr="alt:previewAlt">
                     <div class="preview-meta">
                         <strong id="fileName">prescription.png</strong>
                         <span id="fileSize">1.2 MB</span>
                     </div>
-                    <button class="icon-button" id="removeFile" type="button" title="Remove image" aria-label="Remove image">
+                    <button class="icon-button" id="removeFile" type="button" title="Remove image" aria-label="Remove image" data-i18n-attr="title:removeTitle;aria-label:removeTitle">
                         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                     </button>
                 </div>
 
                 <div class="ocr-engine">
-                    <span class="ocr-engine-label" id="ocrEngineLabel">OCR engine</span>
+                    <span class="ocr-engine-label" id="ocrEngineLabel" data-i18n="ocrEngine">OCR engine</span>
 
                     <div class="ocr-engine-select">
                         <button
@@ -186,11 +194,11 @@
                                 <span class="ocr-engine-option-tag" hidden></span>
                             </li>
                             <li class="ocr-engine-option" role="option" tabindex="-1" data-value="paddle-en" aria-selected="false">
-                                <span class="ocr-engine-option-name">PaddleOCR (English)</span>
+                                <span class="ocr-engine-option-name" data-i18n="enginePaddleEn">PaddleOCR (English)</span>
                                 <span class="ocr-engine-option-tag" hidden></span>
                             </li>
                             <li class="ocr-engine-option" role="option" tabindex="-1" data-value="paddle-ar" aria-selected="false">
-                                <span class="ocr-engine-option-name">PaddleOCR (Arabic)</span>
+                                <span class="ocr-engine-option-name" data-i18n="enginePaddleAr">PaddleOCR (Arabic)</span>
                                 <span class="ocr-engine-option-tag" hidden></span>
                             </li>
                         </ul>
@@ -203,19 +211,19 @@
 
                 <button class="button button-primary button-block" id="extractButton" type="button" disabled>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Read this prescription
+                    <span data-i18n="extractButton">Read this prescription</span>
                 </button>
 
-                <div class="upload-divider"><span>or</span></div>
+                <div class="upload-divider"><span data-i18n="orWord">or</span></div>
 
                 <button class="button button-secondary button-block" id="sampleButton" type="button">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7.5L19 8v12.5H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 3.5V8H19M10 13.5h5M10 16.5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                    Try a sample prescription
+                    <span data-i18n="sampleButton">Try a sample prescription</span>
                 </button>
 
                 <p class="privacy-note">
                     <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8.5" width="12" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6.7a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-                    Images are processed once and deleted immediately. Nothing is stored on the server.
+                    <span data-i18n="privacyNote">Images are processed once and deleted immediately. Nothing is stored on the server.</span>
                 </p>
 
             </div>
@@ -225,12 +233,12 @@
 
                 <div class="panel-head">
                     <div>
-                        <p class="panel-kicker">Step 02</p>
-                        <h2>What the page says</h2>
+                        <p class="panel-kicker" data-i18n="stepTwo">Step 02</p>
+                        <h2 data-i18n="resultsTitle">What the page says</h2>
                     </div>
                     <span class="status-pill" id="statusPill" data-state="idle">
                         <span class="status-dot" aria-hidden="true"></span>
-                        <span id="statusText">Waiting for image</span>
+                        <span id="statusText" data-i18n="statusIdle">Waiting for image</span>
                     </span>
                 </div>
 
@@ -247,8 +255,8 @@
                         </div>
                         <span class="scan-beam"></span>
                     </div>
-                    <h3>Nothing read yet</h3>
-                    <p>The medicine list, the dosing lines and the raw OCR text all appear here.</p>
+                    <h3 data-i18n="emptyTitle">Nothing read yet</h3>
+                    <p data-i18n="emptyCopy">The medicine list, the dosing lines and the raw OCR text all appear here.</p>
                 </div>
 
                 <!-- Loading -->
@@ -260,8 +268,8 @@
                         <span class="loading-line"></span>
                         <span class="loading-beam"></span>
                     </div>
-                    <h3>Reading the page</h3>
-                    <p>Straightening the image, then pulling out every line of text.</p>
+                    <h3 data-i18n="loadingTitle">Reading the page</h3>
+                    <p data-i18n="loadingCopy">Straightening the image, then pulling out every line of text.</p>
                 </div>
 
                 <!-- Result -->
@@ -277,7 +285,7 @@
                     <div class="result-actions">
                         <button class="button button-small button-secondary" id="copyButton" type="button">
                             <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.5" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12.5 4.5v-.3c0-.7-.6-1.2-1.2-1.2H6.2C5.5 3 5 3.5 5 4.2v8.1c0 .7.5 1.2 1.2 1.2h.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-                            Copy
+                            <span data-i18n="copyButton">Copy</span>
                         </button>
                         <button class="button button-small button-secondary" id="downloadTxt" type="button">
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5v.5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -287,14 +295,14 @@
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5v.5a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             .csv
                         </button>
-                        <button class="button button-small button-primary push-right" id="newScanButton" type="button">
+                        <button class="button button-small button-primary push-right" id="newScanButton" type="button" data-i18n="newScan">
                             New scan
                         </button>
                     </div>
 
                     <details class="raw-text">
                         <summary>
-                            <span>Raw OCR text</span>
+                            <span data-i18n="rawTextTitle">Raw OCR text</span>
                             <span class="raw-meta" id="rawMeta"></span>
                         </summary>
                         <pre id="rawText"></pre>
@@ -309,10 +317,12 @@
         <section class="history" id="history" hidden>
             <div class="section-head">
                 <div>
-                    <p class="section-kicker">On this device</p>
-                    <h2>Recent scans</h2>
+                    <p class="section-kicker" data-i18n="historyKicker">On this device</p>
+                    <h2 data-i18n="historyTitle">Recent scans</h2>
                 </div>
-                <button class="button button-ghost button-small" id="clearHistory" type="button">Clear history</button>
+                <button class="button button-ghost button-small" id="clearHistory" type="button" data-i18n="clearHistory">
+                    Clear history
+                </button>
             </div>
             <div class="history-grid" id="historyGrid"></div>
         </section>
@@ -321,26 +331,26 @@
         <section class="how" id="how-it-works">
             <div class="section-head">
                 <div>
-                    <p class="section-kicker">How it works</p>
-                    <h2>From photo to medicine list</h2>
+                    <p class="section-kicker" data-i18n="howKicker">How it works</p>
+                    <h2 data-i18n="howTitle">From photo to medicine list</h2>
                 </div>
             </div>
 
             <div class="steps">
                 <article class="step">
                     <span class="step-number">01</span>
-                    <h3>Upload or drop</h3>
-                    <p>Take a photo with your phone or drag in a scan. JPG, PNG, WEBP, BMP and TIFF are supported.</p>
+                    <h3 data-i18n="step1Title">Upload or drop</h3>
+                    <p data-i18n="step1Copy">Take a photo with your phone or drag in a scan. JPG, PNG, WEBP, BMP and TIFF are supported.</p>
                 </article>
                 <article class="step">
                     <span class="step-number">02</span>
-                    <h3>OCR reads the page</h3>
-                    <p>The image is straightened, cleaned and upscaled, then Tesseract extracts every line of text.</p>
+                    <h3 data-i18n="step2Title">OCR reads the page</h3>
+                    <p data-i18n="step2Copy">The image is straightened, cleaned and upscaled, then Tesseract extracts every line of text.</p>
                 </article>
                 <article class="step">
                     <span class="step-number">03</span>
-                    <h3>Details are organized</h3>
-                    <p>Medicine names, strengths, doses, frequency and course length are pulled into a structured summary.</p>
+                    <h3 data-i18n="step3Title">Details are organized</h3>
+                    <p data-i18n="step3Copy">Medicine names, strengths, doses, frequency and course length are pulled into a structured summary.</p>
                 </article>
             </div>
         </section>
@@ -352,11 +362,11 @@
             <div class="brand brand-small">
                 <span class="brand-mark brand-mark-sm" aria-hidden="true">Rx</span>
                 <span class="brand-text">
-                    <strong>Roshtaty</strong>
-                    <span>Prescription reader</span>
+                    <strong data-i18n="brandName">Roshtaty</strong>
+                    <span data-i18n="brandTagline">Prescription reader</span>
                 </span>
             </div>
-            <p>Built with Flask, OpenCV and Tesseract OCR. For informational use — always follow your doctor's advice.</p>
+            <p data-i18n="footerNote">Built with Flask, OpenCV and Tesseract OCR. For informational use — always follow your doctor's advice.</p>
         </div>
     </footer>
 

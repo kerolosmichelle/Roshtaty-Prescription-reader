@@ -17,21 +17,41 @@ The goal is to reduce the time spent reading prescription details and make the e
 
 ## Screenshots
 
-The screenshots below show the application and some of its main features.
+The interface is Arabic first, with an English switch in the header. Both are shown below.
 
-### Main Results Workspace
+### العربية (default)
 
-![Prescription results workspace](screenshots/03b-results-workspace.png)
+Empty state, then a finished scan with the prescription check:
 
-### Uploading a Prescription
+![Arabic empty state](screenshots/ar-01-empty.png)
 
-![Prescription upload screen](screenshots/02-upload-selected.png)
+![Arabic scan result](screenshots/ar-03-result.png)
 
-### Scan History
+The prescription check, in Arabic, with the label quote and the review list:
 
-![Prescription scan history](screenshots/05-history.png)
+![Arabic prescription check](screenshots/ar-05-rx-check.png)
 
-More screenshots are available in the [`screenshots`](screenshots/) folder.
+Reading a page, and the error state when nothing readable is found:
+
+![Arabic reading state](screenshots/ar-02-scanning.png)
+
+![Arabic error state](screenshots/ar-06-error.png)
+
+### English
+
+![English empty state](screenshots/en-01-empty.png)
+
+![English scan result](screenshots/en-03-result.png)
+
+![English prescription check](screenshots/en-05-rx-check.png)
+
+### Mobile
+
+![Arabic result on a phone](screenshots/ar-07-mobile-result.png)
+
+![English result on a phone](screenshots/en-07-mobile-result.png)
+
+Full page captures are in the [`screenshots`](screenshots/) folder (`*-04-result-full.png`).
 
 ## Technologies Used
 

@@ -60,6 +60,7 @@ const I18N = {
         ocrEngine: "OCR engine",
         enginePaddleEn: "PaddleOCR (English)",
         enginePaddleAr: "PaddleOCR (Arabic)",
+        engineTelegram: "Telegram bot",
         extractButton: "Read this prescription",
         orWord: "or",
         sampleButton: "Try a sample prescription",
@@ -213,6 +214,7 @@ const I18N = {
         ocrEngine: "محرّك القراءة",
         enginePaddleEn: "PaddleOCR (إنجليزي)",
         enginePaddleAr: "PaddleOCR (عربي)",
+        engineTelegram: "بوت تليجرام",
         extractButton: "اقرا الروشتة",
         orWord: "أو",
         sampleButton: "جرّب روشتة نموذج",
@@ -419,6 +421,7 @@ const elements = {
     confidenceNote: document.getElementById("confidenceNote"),
     rxAnalysis: document.getElementById("rxAnalysis"),
     medicineList: document.getElementById("medicineList"),
+    botResult: document.getElementById("botResult"),
     rawText: document.getElementById("rawText"),
     rawMeta: document.getElementById("rawMeta"),
     statusPill: document.getElementById("statusPill"),
@@ -681,9 +684,65 @@ function renderConfidenceNote(low) {
     box.hidden = false;
 }
 
+/* One bot answer: the table when it is in the RX shape, the raw reply when
+   it is not. RxRender never throws, and this fallback covers the case where
+   the script did not load at all. */
+function renderBotResult(result) {
+    const rx = result.rx || {};
+
+    elements.resultMeta.innerHTML = [
+        result.filename ? metaChip(ICON_FILE, t("chipSource"), result.filename) : "",
+        metaChip(ICON_FILE, t("chipEngine"), ocrModelLabel("telegram")),
+    ].join("");
+    elements.statRow.innerHTML = "";
+    elements.resultsContent.dataset.confidence = "high";
+
+    if (elements.confidenceNote) {
+        elements.confidenceNote.hidden = true;
+        elements.confidenceNote.innerHTML = "";
+    }
+    if (elements.rxAnalysis) {
+        elements.rxAnalysis.hidden = true;
+        elements.rxAnalysis.innerHTML = "";
+    }
+    elements.medicineList.innerHTML = "";
+
+    const box = elements.botResult;
+    if (box) {
+        box.hidden = false;
+        box.innerHTML = "";
+        if (window.RxRender) {
+            window.RxRender.render(box, rx);
+        } else {
+            const pre = document.createElement("pre");
+            pre.className = "rx-raw-text";
+            pre.textContent = rx.raw || result.raw_text || "";
+            box.appendChild(pre);
+        }
+    }
+
+    elements.rawText.textContent = result.raw_text || "";
+    elements.rawText.dir = "auto";
+    elements.rawMeta.textContent = result.word_count ? t("wordsRead", { count: result.word_count }) : "";
+
+    resultActionsState(true);
+    showResults();
+}
+
 function renderResult(result) {
     state.result = result;
     elements.resultsContent.dataset.state = "ok";
+
+    /* The Telegram bot answers in its own shape: the six-column table from
+       rx_render.js, or the bot's own words when the answer is not that shape. */
+    if (result.rx) {
+        renderBotResult(result);
+        return;
+    }
+    if (elements.botResult) {
+        elements.botResult.hidden = true;
+        elements.botResult.innerHTML = "";
+    }
 
     const patient = result.patient || {};
     const medicines = Array.isArray(result.medicines) ? result.medicines : [];
@@ -831,6 +890,9 @@ function rxMedicineLine(medicine) {
 async function loadRxAnalysis(result) {
     const box = elements.rxAnalysis;
     if (!box) return;
+
+    /* A bot answer is already structured; there is no OCR text to check. */
+    if (result && result.rx) return;
 
     box.hidden = true;
     box.innerHTML = "";
@@ -1166,6 +1228,8 @@ async function saveToHistory(result) {
         word_count: result.word_count || 0,
         processing_ms: result.processing_ms || 0,
         medicines: result.medicines || [],
+        ocr_engine: result.ocr_engine || "",
+        rx: result.rx || null,
     };
 
     const entries = [entry, ...readHistory()].slice(0, HISTORY_LIMIT);
@@ -1533,6 +1597,13 @@ function updateOcrNote() {
     if (!ocrModelsAvailable.includes(value)) {
         note.hidden = false;
         note.textContent = t("noteEngineMissing", { name: ocrModelLabel(value) });
+        return;
+    }
+
+    /* The bot reads Arabic and English alike, so the Arabic warning does not apply. */
+    if (value === "telegram") {
+        note.hidden = true;
+        note.textContent = "";
         return;
     }
 

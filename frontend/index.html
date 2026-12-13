@@ -21,6 +21,7 @@
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/bridge/rx_render.css">
 </head>
 
 <body>
@@ -212,6 +213,10 @@
                                 <span class="ocr-engine-option-name" data-i18n="enginePaddleAr">PaddleOCR (Arabic)</span>
                                 <span class="ocr-engine-option-tag" hidden></span>
                             </li>
+                            <li class="ocr-engine-option" role="option" tabindex="-1" data-value="telegram" aria-selected="false">
+                                <span class="ocr-engine-option-name" data-i18n="engineTelegram">Telegram bot</span>
+                                <span class="ocr-engine-option-tag" hidden></span>
+                            </li>
                         </ul>
                     </div>
 
@@ -294,6 +299,8 @@
                     <div class="rx-analysis" id="rxAnalysis" hidden></div>
 
                     <div class="medicine-list" id="medicineList"></div>
+
+                    <div class="bot-result" id="botResult" hidden></div>
 
                     <div class="result-actions">
                         <button class="button button-small button-secondary" id="copyButton" type="button">
@@ -385,6 +392,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <script src="/bridge/rx_render.js"></script>
     <script src="script.js"></script>
 
 </body>

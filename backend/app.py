@@ -21,6 +21,7 @@ from ocr import LANGUAGE, available_languages, read_prescription, resolve_langua
 from paddle_reader import RECOGNIZERS, paddle_available, read_paddle_prescription
 from parser import parse_prescription
 from medicines_lookup import lookup, normalize
+import rx_bot
 try:
     from services.medicine_matcher import MedicineMatcher
 except Exception as e:
@@ -83,6 +84,8 @@ def health():
     engines = ["tesseract"] if tesseract_available() else []
     if paddle_available():
         engines.extend(RECOGNIZERS)
+    if rx_bot.available():
+        engines.append("telegram")
     return jsonify(
         {
             "success": True,
@@ -120,6 +123,12 @@ def _apply_confirmed_candidates(medicines, candidates_by_line):
     return fallback
 
 
+@app.route("/bridge/<path:name>", methods=["GET"])
+def bridge_asset(name):
+    """rx_render.js and rx_render.css, served from the bridge folder as they are."""
+    return send_from_directory(os.path.join(BASE_DIR, "..", "bridge", "web"), name)
+
+
 @app.route("/medicine-lookup", methods=["GET"])
 def lookup_page():
     return send_from_directory(FRONTEND_DIR, "medicine-lookup.html")
@@ -137,6 +146,56 @@ def lookup_medicines_api():
     except (OSError, ValueError, sqlite3.Error):
         app.logger.exception("Medicine lookup unavailable")
         return _error("Medicine lookup is temporarily unavailable.", 503, "lookup_unavailable")
+
+
+def _extract_with_bot(file, extension, started):
+    """Send the photo to the Instinct bot over Telegram and use its answer.
+
+    Same envelope as the OCR path, so the page, the history and the exports
+    keep working, plus `rx`: the parsed answer the six-column table draws. When
+    the answer is not in the agreed shape, rx["ok"] is False and raw_text holds
+    the bot's own words, which is what the page shows instead.
+    """
+    if not rx_bot.available():
+        return _error(rx_bot.unavailable_reason(), 503, "ocr_engine_unavailable")
+
+    filename = f"{uuid.uuid4().hex}.{extension}"
+    image_path = os.path.join(UPLOAD_FOLDER, filename)
+    file.save(image_path)
+    try:
+        answer = rx_bot.ask(image_path)
+    except rx_bot.BotBusy as exc:
+        return _error(str(exc), 429, "bot_busy")
+    except rx_bot.BotTimeout as exc:
+        return _error(str(exc), 504, "bot_timeout")
+    except rx_bot.BotUnavailable as exc:
+        return _error(str(exc), 503, "ocr_engine_unavailable")
+    except rx_bot.BotError as exc:
+        return _error(str(exc), 502, "bot_error")
+    finally:
+        if os.path.exists(image_path):
+            try:
+                os.remove(image_path)
+            except OSError:
+                pass
+
+    return jsonify(
+        {
+            "success": True,
+            "filename": file.filename,
+            "raw_text": answer["raw"],
+            "ocr_engine": "telegram",
+            "confidence": 0,
+            "word_count": len(answer["raw"].split()),
+            "language": "auto",
+            "page_confidence": "high",
+            "low_confidence": False,
+            "medicines": answer["medicines"],
+            "patient": {},
+            "rx": answer["rx"],
+            "processing_ms": round((time.perf_counter() - started) * 1000),
+        }
+    )
 
 
 @app.route("/extract-text", methods=["POST"])
@@ -158,6 +217,8 @@ def extract_text_api():
         return _error(f"Unsupported file type. Allowed: {allowed}.", 415, "unsupported_type")
 
     engine = request.form.get("ocr_engine", "tesseract")
+    if engine == "telegram":
+        return _extract_with_bot(file, extension, started)
     if engine != "tesseract" and engine not in RECOGNIZERS:
         return _error("Choose a supported OCR engine.", 400, "unsupported_ocr_engine")
     if engine in RECOGNIZERS and not paddle_available():

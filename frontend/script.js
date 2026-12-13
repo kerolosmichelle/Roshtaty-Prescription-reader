@@ -63,6 +63,9 @@ const I18N = {
         extractButton: "Read this prescription",
         orWord: "or",
         sampleButton: "Try a sample prescription",
+        cameraButton: "Take a photo",
+        pasteHint: "or paste a screenshot with Ctrl + V",
+        toastPasted: "Image pasted from the clipboard.",
         privacyNote: "Images are processed once and deleted immediately. Nothing is stored on the server.",
         emptyTitle: "Nothing read yet",
         emptyCopy: "The medicine list, the dosing lines and the raw OCR text all appear here.",
@@ -205,6 +208,9 @@ const I18N = {
         extractButton: "اقرا الروشتة",
         orWord: "أو",
         sampleButton: "جرّب روشتة نموذج",
+        cameraButton: "صوّر بالكاميرا",
+        pasteHint: "أو الصق صورة بـ Ctrl + V",
+        toastPasted: "الصورة اتلصقت من الكليبورد.",
         privacyNote: "الصور بتتعالج مرة واحدة وتتمسح فورًا. مفيش حاجة بتتخزن على السيرفر.",
         emptyTitle: "لسه مفيش حاجة اتقرأت",
         emptyCopy: "قايمة الأدوية وسطور الجرعات والنص اللي اتقرأ هيظهروا هنا.",
@@ -386,6 +392,8 @@ const elements = {
     ocrEngineNote: document.getElementById("ocrEngineNote"),
     extractButton: document.getElementById("extractButton"),
     sampleButton: document.getElementById("sampleButton"),
+    cameraButton: document.getElementById("cameraButton"),
+    cameraInput: document.getElementById("cameraInput"),
     resultsPanel: document.getElementById("resultsPanel"),
     resultsEmpty: document.getElementById("resultsEmpty"),
     resultsLoading: document.getElementById("resultsLoading"),
@@ -1302,6 +1310,30 @@ elements.removeFile.addEventListener("click", () => clearFile());
 elements.extractButton.addEventListener("click", runExtraction);
 
 elements.sampleButton.addEventListener("click", () => loadSample(0));
+
+elements.cameraButton.addEventListener("click", () => elements.cameraInput.click());
+
+elements.cameraInput.addEventListener("change", () => {
+    const file = elements.cameraInput.files[0];
+    if (file) setFile(file);
+    elements.cameraInput.value = "";
+});
+
+/* A screenshot on the clipboard is how a lot of people bring a prescription in. */
+document.addEventListener("paste", (event) => {
+    const items = event.clipboardData ? Array.from(event.clipboardData.items || []) : [];
+    const imageItem = items.find((item) => item.kind === "file" && /^image\//i.test(item.type));
+    if (!imageItem) return;
+
+    const file = imageItem.getAsFile();
+    if (!file) return;
+
+    event.preventDefault();
+    if (state.busy) return;
+
+    const named = new File([file], file.name || `pasted-${Date.now()}.png`, { type: file.type });
+    if (setFile(named)) showToast(t("toastPasted"));
+});
 
 elements.copyButton.addEventListener("click", copyReport);
 

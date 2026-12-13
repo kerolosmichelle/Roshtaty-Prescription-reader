@@ -1,9 +1,7 @@
-Flask
-flask-cors
-opencv-contrib-python-headless==4.10.0.84
-pytesseract
-SQLAlchemy
-pydantic-settings
-Pillow
-numpy<2.3
-gunicorn
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pillow==11.1.0
+httpx==0.28.1
+python-dotenv==1.0.1
+pytest==8.3.4

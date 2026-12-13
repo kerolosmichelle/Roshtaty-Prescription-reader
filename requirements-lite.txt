@@ -1,8 +1,0 @@
-# Roshtaty without PaddleOCR: Tesseract OCR only.
-#
-# This is the set the setup scripts install. It is the same list as
-# backend/requirements.txt, kept in one place by including it.
-#
-# PaddleOCR is optional and separate (backend/requirements-paddle.txt). It has
-# no paddlepaddle wheel for Python 3.14 yet, so on 3.14 it cannot be installed.
--r backend/requirements.txt

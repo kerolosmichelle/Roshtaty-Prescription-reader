@@ -1,247 +1,233 @@
-# Roshtaty - Prescription Reader
+# روشتي v3 — قارئ روشتات (base نضيف)
 
-Roshtaty reads a photo of a prescription and turns it into text plus a medicine list you can check. OpenCV cleans up the image, Tesseract reads the text, and a rule-based parser picks out medicine names, strengths, doses and durations. It is a small Flask app with a browser front end.
+> **الفرع ده (`rx-v3-base`) هو الـ base الجديد النضيف.**
+> التطبيق القديم والـ bridge لسه زي ما هما على `main` في نفس الريبو، ومحدش فيهم اتغير ولا اتمسح.
+> المشروع هنا مستقل بذاته: مجلداته كلها في جذر الريبو على الفرع ده بس، ومش بيتشارك أي كود مع `main`.
 
-**Roshtaty is a reading aid, not a prescription.** It does not diagnose, prescribe or confirm a dose. Always read the original prescription, and ask the pharmacist or doctor about anything that looks wrong or unclear.
 
-## What it does
+باك اند واحد بـ FastAPI، صفحة واحدة، وقاعدة SQLite. بياخد صورة روشتة واحدة
+ويرجّع جدول أدوية، وصندوق «مش مقروء» لكل حاجة مش واضحة، وحالة تحقق لكل اسم
+على قاعدة الأدوية المصرية.
 
-- **Upload prescriptions:** Choose a file, drag and drop it, take a photo with the phone camera, or paste a screenshot with Ctrl + V. Supported formats include JPG, PNG, WEBP, BMP, and TIFF, with a maximum file size of 10 MB.
-- **Extract text from images:** a phone photo is straightened, its lighting flattened, deskewed and enlarged before Tesseract reads it, more than once if the first pass is unsure; the best reading of each line is kept. How that was measured is in [`data/training/README.md`](data/training/README.md).
-- **Organize medicine details:** The parser identifies available information such as medicine name, strength, dosage form, dose, frequency, duration, and additional instructions.
-- **Read patient information:** When available and readable, the application can extract details such as the patient's name, age, prescription date, and doctor's name.
-- **Review scan results:** Each scan includes information such as OCR confidence, word count, number of medicines, and processing time.
-- **Export results:** Copy the extracted summary or download it as a text file or CSV spreadsheet.
-- **View recent scans:** The browser keeps a history of the last six scans, including thumbnails.
-- **Try sample prescriptions:** Two sample prescriptions are included to help users explore the application without uploading their own images.
+النظام ده أداة قراءة ونقل. مش بيعالج، ومش بينصح، ومش بيكمل خانة الورقة مش
+كاتباها. أي شك في أي خانة بينتهي بـ unclear.
 
-## Screenshots
+---
 
-The interface is Arabic first, with an English switch in the header. Both are shown below.
+## ١. اللي بيشتغل النهارده
 
-### العربية (default)
+- `POST /api/v1/read`: صورة داخلة، `RX_BEGIN/RX_END` JSON خارج، ومقارنة بين ٣ قراءات، وتحقّق من القاعدة، وصندوق unclear.
+- `POST /api/v1/corrections` + `GET /api/v1/examples/stats`: مكتبة تصحيحات بتخزن كل تصحيح مع الفرق (diff) وخصايص الصورة.
+- `GET /api/v1/health`: حالة كل provider، والقاعدة، والمكتبة.
+- صفحة واحدة: رفع، تجهيز الصورة في المتصفح (تصغير + مسح EXIF)، فحص وضوء، جدول، صندوق unclear، الرد الخام، وزرار «صحّح».
+- ٤٧ اختبار بيعدّوا بالـ mock provider، منهم مسار الاختلاف ومسار الصورة غير المقروءة.
+- **بدون أي مفتاح**: `MOCK_MODE=auto` بيشغّل ٣ providers وهميين، فالمسار كله بيشتغل من غير شبكة ولا فلوس.
 
-Empty state, then a finished scan with the prescription check:
+اللي **مش** شغال من غير مفتاح: قراءة صورة حقيقية بـ Gemini أو OpenRouter أو Cloudflare.
 
-![Arabic empty state](screenshots/ar-01-empty.png)
+---
 
-![Arabic scan result](screenshots/ar-03-result.png)
-
-The prescription check, in Arabic, with the label quote and the review list:
-
-![Arabic prescription check](screenshots/ar-05-rx-check.png)
-
-Reading a page, and the error state when nothing readable is found:
-
-![Arabic reading state](screenshots/ar-02-scanning.png)
-
-![Arabic error state](screenshots/ar-06-error.png)
-
-### English
-
-![English empty state](screenshots/en-01-empty.png)
-
-![English scan result](screenshots/en-03-result.png)
-
-![English prescription check](screenshots/en-05-rx-check.png)
-
-### Mobile
-
-![Arabic result on a phone](screenshots/ar-07-mobile-result.png)
-
-![English result on a phone](screenshots/en-07-mobile-result.png)
-
-Full page captures are in the [`screenshots`](screenshots/) folder (`*-04-result-full.png`).
-
-## Technologies Used
-
-- **Python** – backend logic and prescription processing
-- **Flask** – web server and API endpoints
-- **OpenCV** – image preprocessing
-- **Tesseract OCR** – text extraction from prescription images
-- **HTML, CSS, and JavaScript** – frontend interface
-- **SQLite** – local database support in the project
-
-## Project Structure
-
-```text
-Roshtaty-Prescription-reader/
-├── backend/
-│   ├── api/
-│   │   └── v1/
-│   │       └── routes/
-│   │           ├── __init__.py
-│   │           ├── medicines.py
-│   │           └── safety.py
-│   ├── core/
-│   │   ├── config.py
-│   │   └── database.py
-│   ├── data/
-│   │   └── roshtaty.db
-│   ├── models/
-│   │   └── medicine.py
-│   ├── services/
-│   │   ├── ingestion/
-│   │   └── safety/
-│   ├── tools/
-│   ├── app.py
-│   ├── init_db.py
-│   ├── ocr.py
-│   ├── parser.py
-│   └── requirements.txt
-├── frontend/
-│   ├── assets/
-│   ├── index.html
-│   ├── script.js
-│   └── style.css
-├── screenshots/
-├── tools/
-├── .gitignore
-├── README.md
-└── start.bat
-```
-
-## Getting Started
-
-### Requirements
-
-Before running the application, make sure you have:
-
-- Python 3.10 or newer, 3.14 included. PaddleOCR is the one part that needs 3.13 or older (see below).
-- Tesseract OCR 4.x or 5.x (5.x recommended; 4.1 is what the numbers in `data/training/README.md` were measured on)
-- Git, to clone the repo
-
-### Install Tesseract
-
-Windows: use the [UB Mannheim installer](https://github.com/UB-Mannheim/tesseract/wiki) and keep the default folder, `C:\Program Files\Tesseract-OCR`. The app looks there by itself, so PATH does not need changing. Under "Additional language data", tick Arabic if you want Arabic scans.
-
-macOS: `brew install tesseract` (Arabic: `brew install tesseract-lang`)
-
-Debian/Ubuntu: `sudo apt install tesseract-ocr` (Arabic: `sudo apt install tesseract-ocr-ara`)
-
-## Set up and run
-
-Clone the repo and open a terminal in its folder:
+## ٢. التشغيل في ٥ دقايق
 
 ```bash
-git clone https://github.com/kerolosmichelle/Roshtaty-Prescription-reader.git
-cd Roshtaty-Prescription-reader
+git clone -b rx-v3-base https://github.com/kerolosmichelle/Roshtaty-Prescription-reader.git roshtaty-v3
+cd roshtaty-v3
+
+python -m venv .venv
+source .venv/bin/activate        # ويندوز: .venv\Scripts\activate
+pip install -r requirements.txt
+
+cp .env.example .env             # سيب القيم فاضية الأول
+python scripts/build_db.py       # يبني app/data/medicines.db من data/seed
+
+uvicorn app.main:app --reload --port 8000
 ```
 
-Windows, in PowerShell:
+افتح `http://localhost:8000` وارفع صورة. من غير أي مفتاح هتشوف قراءة
+وهمية (synthetic) بتوريك المسار كله شغال: جدول + صندوق unclear + تحقق.
 
-```powershell
-.\setup.ps1
-.\run.ps1
-```
+صورة اصطناعية جاهزة للتجربة: `samples/synthetic_rx_1.png`.
 
-If PowerShell blocks the scripts, run them like this:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
-powershell -ExecutionPolicy Bypass -File .\run.ps1
-```
-
-macOS or Linux:
+### أوامر مفيدة
 
 ```bash
-chmod +x setup.sh run.sh     # only if git dropped the executable bit
-./setup.sh
-./run.sh
+pytest -q                                   # الاختبارات
+curl -s localhost:8000/api/v1/health | python -m json.tool
+curl -s -X POST localhost:8000/api/v1/read -F "image=@samples/synthetic_rx_1.png"
+python eval/score.py                        # تقرير التقييم (محتاج صور وإجابات)
 ```
 
-`setup` makes a virtual environment in `.venv`, installs `requirements-lite.txt`, and checks Tesseract. `run` starts the app and prints the address. Open **http://127.0.0.1:5000**. Ctrl+C stops it.
-
-If port 5000 is busy, use another one: `PORT=5001 ./run.sh` on macOS/Linux, or `$env:PORT=5001; .\run.ps1` on Windows.
-
-The scripts never install Tesseract for you. When it is missing they print the exact command to run.
-
-`start.bat` still works on Windows if you prefer it: it sets up `.venv`, installs the packages and opens the browser for you.
-
-## What you should see
-
-- The upload page, with two sample prescriptions you can try without a photo.
-- After a scan: the raw text, the medicine list, and the OCR confidence, word count and processing time.
-- A short page, such as two or three medicines on a blank slip, still reads, and comes back marked low confidence (`"page_confidence": "low"` in the response, every line flagged) so nothing on it is presented as certain.
-- A page the reader cannot read, such as a photo of handwriting, says so ("No readable text was found") instead of returning a list of junk.
-- `http://127.0.0.1:5000/api/health` shows what the server has. On a plain install it reports `"ocr_engines": ["tesseract"]`.
-
-## PaddleOCR is optional
-
-The scanner can also use PaddleOCR for English and Arabic. It needs its own packages:
-
-```powershell
-.venv\Scripts\python.exe -m pip install -r backend\requirements-paddle.txt
-```
+### تجربة الاختلاف بين القراءات
 
 ```bash
-.venv/bin/python -m pip install -r backend/requirements-paddle.txt
+MOCK_VARIANT=agree      # التلاتة متفقين: جدول كامل
+MOCK_VARIANT=split      # واحد مختلف: خانة بتروح unclear (الافتراضي)
+MOCK_VARIANT=unreadable # مفيش حاجة مقروءة: جدول فاضي وصندوق unclear
 ```
 
-If you had `opencv-python-headless` installed in the same environment, remove it first: both OpenCV builds use the `cv2` name.
+---
 
-**On Python 3.14 PaddleOCR cannot be installed yet.** The current paddlepaddle release has wheels up to Python 3.13. Setup says so and carries on. The app runs on Tesseract, and the Paddle choices stay greyed out in the scanner instead of failing.
+## ٣. المفاتيح (اختياري، ومن غير أي اشتراك مدفوع)
 
-## Screenshots
+كل provider ليه متغير بيئة لوحده. **مفيش مفتاح في الكود ولا في الريبو.**
+لو مفتاح مش موجود، الـ adapter بيرجّع رسالة واضحة والسيرفر بيفضل شغال.
 
-The `screenshots/` folder holds captures of the current app in both languages: `ar-01-empty.png` and `en-01-empty.png` for the upload screen, `ar-03-result.png` and `en-03-result.png` for a scan result, `ar-05-rx-check.png` and `en-05-rx-check.png` for the prescription check, `ar-06-error.png` and `en-06-error.png` for the error state, `ar-07-mobile-result.png` and `en-07-mobile-result.png` for a phone-sized window, and the `*-04-result-full.png` files for full-page captures. The `code/` folder holds the source files as code images and predates the current interface.
+| Provider | المتغيرات | من فين |
+| --- | --- | --- |
+| Gemini | `GEMINI_API_KEY`, `GEMINI_MODEL` | Google AI Studio → Get API key |
+| OpenRouter | `OPENROUTER_API_KEY`, `OPENROUTER_MODELS` | openrouter.ai → Keys (موديل واحد بس، مش كل المجاني) |
+| Cloudflare | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_VISION_MODEL` | Cloudflare dashboard → Workers AI |
 
-![Prescription results workspace](screenshots/03b-results-workspace.png)
+بعد ما تحط مفتاح واحد على الأقل: `MOCK_MODE=off` عشان تمنع الوهمي، وشوف
+`/api/v1/health` بيتأكد إن الـ provider اشتغل.
 
-## Tests
+**قبل أي صورة حقيقية**: اقرا شروط الاستخدام وسياسة البيانات للموديل نفسه.
+Gemini Free مكتوب في صفحة تسعيره إن المحتوى بيستخدم لتحسين المنتجات، وده
+معناه إن الروشتة مش مكانها (القسم ١٠ من المواصفات).
 
-The parser and matcher tests use the standard library, so no extra package is needed:
+---
 
-```bash
-.venv/bin/python -m unittest discover -s backend/tests -t backend
+## ٤. المتغيرات كلها
+
+شوف `.env.example` (كل المتغيرات، من غير أي قيمة حقيقية). أهمها:
+
+| المتغير | الافتراضي | معناه |
+| --- | --- | --- |
+| `PROMPT_VERSION` | `reader_v1` | اسم ملف الـ prompt في `app/prompts/` |
+| `CONSENSUS_MIN` | `2` | أقل عدد قراءات لازم تتفق على الاسم |
+| `MAX_EXAMPLES` | `3` | أقصى عدد أمثلة في الـ prompt |
+| `REQUEST_TIMEOUT_S` | `60` | مهلة كل provider |
+| `TOTAL_TIMEOUT_S` | `90` | مهلة الطلب كله |
+| `IMAGE_MAX_MB` | `10` | أقصى حجم قبل التصغير |
+| `IMAGE_MAX_SIDE` | `1600` | أطول ضلع بعد التصغير |
+| `STORE_RAW` | `false` | تخزين الرد الخام (للصور الاصطناعية بس) |
+| `DELETE_IMAGE_AFTER` | `true` | مسح الصورة بعد الطلب |
+| `MOCK_MODE` | `auto` | `auto` / `on` / `off` |
+| `MOCK_VARIANT` | `split` | `agree` / `split` / `unreadable` |
+
+---
+
+## ٥. الهيكل
+
+```
+roshtaty-v2/
+  app/
+    main.py                  # FastAPI + تحميل الإعدادات والقاعدة
+    routes/
+      read.py                # POST /api/v1/read
+      corrections.py         # POST /api/v1/corrections + /examples/stats
+      health.py              # GET /api/v1/health
+    providers/
+      base.py                # الواجهة الواحدة + retries + circuit breaker
+      gemini.py openrouter.py cloudflare.py
+      mock.py                # ٣ قراءات وهمية للتطوير والاختبار
+    core/
+      image.py               # تجهيز + فحص وضوء
+      normalize.py           # تطبيع لاتيني وعربي
+      consensus.py           # المقارنة: اتفاق أو unclear
+      validate.py            # قاعدة الأدوية + المطابقة
+      examples.py            # مكتبة التصحيحات + بلوك الأمثلة
+      cache.py               # كاش ٣٠ يوم على الديسك
+    contract.py              # عقد الـ JSON + البارس
+    config.py                # كل الإعدادات من .env
+    prompts/reader_v1.txt    # الـ prompt كامل، في ملف لوحده
+    data/medicines.db        # قاعدة الأدوية (نسخة تطوير صغيرة، شوف §٨)
+    data/examples/           # مكتبة التصحيحات
+  web/                       # الصفحة الواحدة (بدون build)
+  eval/                      # score.py + labels + report.md
+  scripts/build_db.py        # يبني القاعدة من data/seed
+  data/seed/                 # بذرة القاعدة (CSV)
+  tests/                     # ٤٧ اختبار
 ```
 
-On Windows: `.venv\Scripts\python.exe -m unittest discover -s backend\tests -t backend`
+---
 
-## Project layout
+## ٦. الـ API
 
-```text
-setup.sh, run.sh    set up and start on macOS/Linux
-setup.ps1, run.ps1  the same two steps on Windows
-start.bat           older Windows one-click setup
-backend/            Flask app, OCR, parser, matcher, tests
-  app.py            the server and its endpoints
-  ocr.py            OpenCV preprocessing and Tesseract
-  paddle_reader.py  optional PaddleOCR engines
-  parser.py         turns OCR text into medicines and patient details
-  services/         matcher, interaction checks, the analysis pipeline
-  tests/            unittest suite
-frontend/           index.html, style.css, script.js, sample images
-data/               medicine database and the evaluation set
-evals/              the 72-page printed benchmark and its judge
-docs/               notes on handwriting engines and the data plan
-screenshots/        app screenshots
-requirements-lite.txt   packages without PaddleOCR
+### `POST /api/v1/read`
+
+multipart: `image` (ملف واحد) + اختياري `allow_low_quality=true`، `save_example=true`، `consent`، `doctor_style`.
+
+- `200`: النتيجة الكاملة (`medicines`, `unclear`, `confidence`, `providers`, `validation`, `quality`, `raw_replies`).
+- `422`: صورة مرفوضة (صيغة، حجم، أو فحص وضوء). فحص الوضوء بيرجع `can_continue: true` يعني المستخدم يقدر يكمّل بالصورة دي.
+- `502`: كل الـ providers فشلت، ومعاها سبب مفهوم.
+- `503`: مفيش provider متظبط.
+- `504`: الطلب عدّى المهلة الكلية.
+
+### `POST /api/v1/corrections`
+
+```json
+{
+  "image_id": "…",
+  "corrected_result": {"medicines": [{"name": "…", "strength": "…", "form": "…", "dose": "…", "frequency": "…", "duration": "…"}], "unclear": [], "notes": ""},
+  "consent": "synthetic"
+}
 ```
 
-## Endpoints
+`consent` واحدة من `synthetic` / `written_by_colleague` / `none`. الصورة
+بتتحفظ بس في أول حالتين، وفي `none` الـ JSON بس هو اللي بيفضل.
 
-- `POST /extract-text` (alias `POST /api/extract`) takes a `multipart/form-data` upload in the field `image`, plus an optional `ocr_engine` of `tesseract`, `paddle-en` or `paddle-ar`. Without `ocr_engine` it uses Tesseract.
-- `GET /api/health` reports status, the OCR language and the engines actually available.
-- `POST /api/medicines/lookup` searches the medicine database for a short piece of text.
+---
 
-Accepted images: JPG, PNG, WEBP, BMP, TIFF, up to 10 MB.
+## ٧. الخصوصية (قواعد تشغيل، مش توصيات)
 
-## Evaluation set
+- ممنوع رفع روشتة مريض حقيقي على أي tier مجاني بيسمح للمزود باستخدام البيانات.
+- الصورة بتتمسح بعد الطلب في الوضع الافتراضي (`DELETE_IMAGE_AFTER=true`)، واللي بيفضل هو الـ JSON وبصمة SHA-256.
+- EXIF بيتمسح في المتصفح (مكان التصوير واسم الجهاز) قبل أي رفع.
+- ممنوع تخزين اسم المريض أو رقمه أو عنوانه أو الرقم القومي، ولا صورة روشتة حقيقية، ولا مفاتيح API.
+- `.gitignore` بيمنع `.env`، ومجلد الجلسات، وصور الأمثلة، وصور التقييم.
 
-`data/training/` holds a 100,000 case set of OCR-style prescription lines and the scripts that build and measure it:
+---
 
-```bash
-python3 backend/tools/build_ocr_eval_set.py --out data/training
-python3 backend/tools/evaluate_matcher.py --split both
-```
+## ٨. الفرق بين المواصفات والواقع (لازم يتعرف)
 
-It measures how well the matcher recovers the right product from damaged text. It does not measure clinical accuracy, and it does not measure the OCR engine. `data/training/README.md` has the numbers and the caveats.
+1. **قاعدة الأدوية**: اللي في الريبو نسخة تطوير صغيرة (٧٤ صف) مبنية من
+   `data/seed/`، مش الملف الحقيقي. المواصفات بتقول 14,770 منتج في قاعدة
+   المشروع و27,617 صف في الملف اللي اتسلّم. حدد مصدر واحد، وعدّ الصفوف بأمر
+   SQL واحد، واكتب الرقم هنا (القسم ١٣).
+2. **endpoints الـ providers**: مسارات Gemini وOpenRouter وCloudflare
+   مكتوبة من التوثيق ومش متجربة بمفتاح حقيقي. أول ما يبقى فيه مفتاح، جرّب
+   صورة واحدة وشوف الرد في `/api/v1/health`.
+3. **حدود فحص الوضوء** (90 / 60-210 / 4% / 40) نقطة بداية من المواصفات،
+   متظبطة على صور مصنفة يدوياً لسه.
+4. **`layout`** في خصائص التصحيح بيتسجل `unknown` لحد ما يبقى فيه مصنف
+   للورقة (مطبوع / مكتوب بإيد).
+5. **ميزانية الـ providers**: الـ circuit breaker والـ retries شغالين، لكن
+   عدّاد الطلبات اليومية لكل provider لسه مش متطبق (القسم ٩).
+6. **الأمثلة بصور**: الـ prompt بيبعت صور الأمثلة للـ providers اللي بتقبل
+   أكتر من صورة (Gemini وOpenRouter)، وCloudflare بياخد النص بس.
+7. **الـ prompt** منسوخ حرفياً من المواصفات في `app/prompts/reader_v1.txt`؛
+   أي تعديل عليه يبقى إصدار جديد (`reader_v2.txt` + `PROMPT_VERSION`) مش
+   تعديل على الملف ده.
 
-## Privacy
+---
 
-Prescription images can carry personal data. Uploads are deleted after each request, but the browser history, server logs and any deployment still need reviewing before real patient data goes near this app. Use sample or anonymised prescriptions for testing.
+## ٩. التقييم
 
-## License
+`eval/score.py` بيقرا ملفات إجابة من `eval/labels/` ونتايج من
+`eval/results/`، وبيطلع `eval/report.md`: كل خانة لوحدها، والمطبوع والخط في
+جداول منفصلة، وكل رقم معاه عدد الحالات. شوف `eval/labels/README.md`.
 
-No license has been set yet. Ask before reusing or distributing this code.
+قاعدة صارمة: ممنوع تظبط الـ prompt وتقيس على نفس الصور. مجموعة `dev`
+ومجموعة `test` منفصلتين من أول يوم.
+
+---
+
+## ١٠. أول ٣ حاجات تبنيها بعد كده
+
+1. **مفتاح حقيقي واحد + صورة واحدة**: جرّب Gemini (أو OpenRouter) على صورة
+   اصطناعية، وشوف الـ 3 قراءات فعلًا بتختلف إزاي، وسجّل عدد الطلبات اليومي
+   المسموح من حسابك في `/api/v1/health`.
+2. **قاعدة الأدوية الحقيقية**: استبدل `app/data/medicines.db` بالملف الكامل
+   بنفس الجداول والـ view `v_rx_products`، وعدّ الصفوف، واكتب الرقم.
+3. **مجموعة تقييم مقفولة (60 صورة)**: 20 مطبوعة، 20 خط واضح، 20 خط صعب، مع
+   إجابات مرجعية، وتشغيل `eval/score.py` مرة واحدة قبل أي تحسين للـ prompt.
+
+---
+
+## ١١. الشغل مع حد تاني
+
+- فرع لكل واحد: `git checkout -b feature/<اسم>`، و`main` بيفضل شغال.
+- متعدّلش `app/prompts/reader_v1.txt` — إصدار جديد بدل التعديل.
+- أي تغيير في `consensus.py` أو `validate.py` لازم معاه اختبار في `tests/`.
+- متضيفش صور روشتات حقيقية في الريبو، ولا في `eval/images/`.

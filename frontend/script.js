@@ -31,6 +31,7 @@ const elements = {
     resultsContent: document.getElementById("resultsContent"),
     resultMeta: document.getElementById("resultMeta"),
     statRow: document.getElementById("statRow"),
+    rxAnalysis: document.getElementById("rxAnalysis"),
     medicineList: document.getElementById("medicineList"),
     rawText: document.getElementById("rawText"),
     rawMeta: document.getElementById("rawMeta"),
@@ -211,6 +212,10 @@ function showError(message) {
     elements.statRow.innerHTML = "";
     elements.rawText.textContent = "";
     elements.rawMeta.textContent = "";
+    if (elements.rxAnalysis) {
+        elements.rxAnalysis.hidden = true;
+        elements.rxAnalysis.innerHTML = "";
+    }
     resultActionsState(false);
 
     elements.medicineList.innerHTML = `
@@ -339,6 +344,9 @@ function renderResult(result) {
         }).join("");
     }
 
+    /* Medicine matching and interaction check */
+    loadRxAnalysis(result);
+
     /* Raw text */
     elements.rawText.textContent = result.raw_text || "";
     elements.rawText.dir = result.language === "ara" ? "rtl" : "auto";
@@ -346,6 +354,179 @@ function renderResult(result) {
 
     resultActionsState(true);
     showResults();
+}
+
+/* --------------------------------------------------------------------------
+   Prescription check: closest medicine per line, conflicts, options
+   -------------------------------------------------------------------------- */
+
+const RX_BAND_LABEL = { high: "confident", medium: "check this", low: "weak match" };
+
+function rxShorten(value, limit = 260) {
+    const clean = String(value || "")
+        .replace(/\s+/g, " ")
+        .replace(/^[\s()\[\]{}.,;:\u2022\u00b7-]+/, "")
+        .trim();
+    return clean.length > limit ? `${clean.slice(0, limit).trim()}\u2026` : clean;
+}
+
+function rxMedicineLine(medicine) {
+    const parts = [medicine.brand_name || "unknown product"];
+    if (medicine.strength) parts.push(medicine.strength);
+    if (medicine.dosage_form) parts.push(medicine.dosage_form.toLowerCase());
+    const where = Number.isInteger(medicine.line_index)
+        ? `<span class="rx-line-ref">line ${medicine.line_index + 1}</span>`
+        : "";
+    return `${parts.join(" \u00b7 ")} ${where}`.trim();
+}
+
+async function loadRxAnalysis(result) {
+    const box = elements.rxAnalysis;
+    if (!box) return;
+
+    box.hidden = true;
+    box.innerHTML = "";
+
+    const text = result && typeof result.raw_text === "string" ? result.raw_text : "";
+    if (!text.trim()) return;
+
+    try {
+        const response = await fetch(`${API_BASE}/api/v1/analysis/prescription`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                text,
+                patient_name: (result.patient && result.patient.name) || null,
+            }),
+        });
+        if (!response.ok) return;
+
+        const data = await response.json();
+        if (data && data.success) renderRxAnalysis(data);
+    } catch (error) {
+        console.warn("Prescription check unavailable", error);
+    }
+}
+
+function renderRxAnalysis(data) {
+    const box = elements.rxAnalysis;
+    if (!box) return;
+
+    const findings = Array.isArray(data.interactions) ? data.interactions : [];
+    const proposals = Array.isArray(data.substitutions) ? data.substitutions : [];
+    const medicines = Array.isArray(data.medicines) ? data.medicines : [];
+    const unchecked = Array.isArray(data.unchecked) ? data.unchecked : [];
+    const review = medicines.filter((medicine) => medicine.needs_review);
+    const strong = findings.filter((finding) => finding.severity === "high").length;
+
+    if (!findings.length && !review.length && !unchecked.length && !medicines.length) return;
+
+    const counts = [];
+    if (findings.length) {
+        counts.push(`${findings.length} conflict${findings.length === 1 ? "" : "s"}`);
+    }
+    if (review.length) counts.push(`${review.length} to check`);
+    if (!counts.length) counts.push("no conflict found in the database");
+
+    const header = `
+        <div class="rx-head">
+            <span class="rx-mark ${strong ? "is-alert" : findings.length ? "is-warn" : "is-ok"}" aria-hidden="true">${strong || findings.length ? "!" : "\u2713"}</span>
+            <div>
+                <strong>Prescription check</strong>
+                <span>${escapeHtml(counts.join(" \u00b7 "))}</span>
+            </div>
+        </div>
+    `;
+
+    const findingCards = findings.map((finding) => {
+        const proposal = proposals.find((entry) => entry.conflict_rule === finding.rule
+            && entry.reconsider && finding.medicines.some((medicine) =>
+                medicine.product_id === entry.reconsider.product_id));
+
+        const medsInline = (finding.medicines || [])
+            .map((medicine) => rxMedicineLine(medicine))
+            .join(" + ");
+
+        const evidence = finding.evidence || {};
+        const quote = evidence.label_quote
+            ? `<blockquote class="rx-quote">${escapeHtml(rxShorten(evidence.label_quote))}</blockquote>`
+            : "";
+        const source = typeof evidence.source_url === "string" && /^https:\/\//.test(evidence.source_url)
+            ? `<a class="rx-source" href="${escapeHtml(evidence.source_url)}" target="_blank" rel="noopener noreferrer">label source</a>`
+            : "";
+
+        let options = "";
+        if (proposal) {
+            const items = (proposal.options || []).map((option) => `
+                <li>
+                    <strong>${escapeHtml(option.brand_name)}</strong>
+                    ${option.strength ? `<span class="rx-option-strength">${escapeHtml(option.strength)}</span>` : ""}
+                    ${option.dosage_form ? `<span class="rx-option-form">${escapeHtml(String(option.dosage_form).toLowerCase())}</span>` : ""}
+                    <em>${escapeHtml((option.generic_names || []).join(", "))}</em>
+                </li>
+            `).join("");
+            const note = proposal.note
+                ? `<p class="rx-note">${escapeHtml(proposal.note)}</p>`
+                : "";
+            options = `
+                <div class="rx-options">
+                    <p class="rx-options-title">
+                        Instead of ${escapeHtml(proposal.reconsider.brand_name || "this line")}
+                    </p>
+                    ${items ? `<ul>${items}</ul>` : ""}
+                    ${note}
+                    ${items ? `<p class="rx-note rx-advisory">${escapeHtml(proposal.advisory)}</p>` : ""}
+                </div>
+            `;
+        }
+
+        return `
+            <article class="rx-finding is-${escapeHtml(finding.severity || "medium")}">
+                <h4>${escapeHtml(finding.title)}</h4>
+                <p>${escapeHtml(finding.message)}</p>
+                ${medsInline ? `<p class="rx-meds">${medsInline}</p>` : ""}
+                ${quote}
+                ${source}
+                ${options}
+            </article>
+        `;
+    }).join("");
+
+    const reviewBlock = review.length
+        ? `
+            <div class="rx-review">
+                <p class="rx-review-title">Check these picks against the paper</p>
+                <ul>
+                    ${review.map((medicine) => `
+                        <li>
+                            <code>${escapeHtml(rxShorten(medicine.raw_line, 60))}</code>
+                            <span class="rx-arrow" aria-hidden="true">\u2192</span>
+                            <strong>${escapeHtml(medicine.brand_name || "no product")}</strong>
+                            <span class="rx-band">${escapeHtml(RX_BAND_LABEL[medicine.band] || medicine.band || "")}</span>
+                            ${medicine.review_reason ? `<em>${escapeHtml(medicine.review_reason)}</em>` : ""}
+                        </li>
+                    `).join("")}
+                </ul>
+            </div>
+        `
+        : "";
+
+    const uncheckedBlock = unchecked.length
+        ? `<p class="rx-unchecked">Not checked: ${unchecked
+            .map((item) => escapeHtml(item.brand_name || "a product"))
+            .join(", ")} \u2014 ${escapeHtml(unchecked[0].reason)}</p>`
+        : "";
+
+    box.innerHTML = `
+        ${header}
+        <div class="rx-body">
+            ${findingCards}
+            ${reviewBlock}
+            ${uncheckedBlock}
+            <p class="rx-disclaimer">${escapeHtml(data.disclaimer || "")}</p>
+        </div>
+    `;
+    box.hidden = false;
 }
 
 /* --------------------------------------------------------------------------

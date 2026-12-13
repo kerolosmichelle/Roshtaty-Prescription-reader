@@ -52,6 +52,11 @@ try:
         app.register_blueprint(safety_bp)
     except Exception as e2:
         print(f"safety not registered: {e2}")
+    try:
+        from api.v1.routes.analysis import analysis_bp
+        app.register_blueprint(analysis_bp)
+    except Exception as e3:
+        print(f"analysis not registered: {e3}")
     print("API v1 registered")
 except Exception as e:
     print(f"API v1 not registered: {e}")

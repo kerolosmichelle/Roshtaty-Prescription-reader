@@ -1592,3 +1592,271 @@ svg {
     .welcome-overlay,
     .welcome-card { animation: none; transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Prescription check panel (medicine matching, conflicts, options)
+   -------------------------------------------------------------------------- */
+
+.rx-analysis {
+    margin-bottom: 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    background: var(--surface-soft);
+    overflow: hidden;
+}
+
+.rx-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.rx-head strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--ink);
+}
+
+.rx-head span:not(.rx-mark) {
+    display: block;
+    margin-top: 1px;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.rx-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rx-mark.is-alert {
+    background: #fdecea;
+    color: var(--rose);
+}
+
+.rx-mark.is-warn {
+    background: #fdf3e3;
+    color: var(--amber);
+}
+
+.rx-mark.is-ok {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+}
+
+.rx-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px 14px;
+}
+
+.rx-finding {
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-left-width: 3px;
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.rx-finding.is-high {
+    border-left-color: var(--rose);
+}
+
+.rx-finding.is-medium {
+    border-left-color: var(--amber);
+}
+
+.rx-finding h4 {
+    margin: 0 0 4px;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--ink);
+}
+
+.rx-finding p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+
+.rx-meds {
+    margin-top: 7px !important;
+    font-weight: 600;
+    color: var(--ink) !important;
+}
+
+.rx-line-ref {
+    margin-left: 4px;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.rx-quote {
+    margin: 9px 0 0;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--line-strong);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.rx-source {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(13, 118, 110, 0.35);
+}
+
+.rx-source:hover {
+    color: var(--teal);
+}
+
+.rx-options {
+    margin-top: 10px;
+    padding: 10px 11px;
+    border-radius: 10px;
+    background: var(--teal-soft);
+}
+
+.rx-options-title {
+    font-size: 11.5px !important;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--teal-dark) !important;
+}
+
+.rx-options ul {
+    margin: 7px 0 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rx-options li {
+    font-size: 12.5px;
+    color: var(--ink);
+}
+
+.rx-options li em {
+    font-style: normal;
+    color: var(--muted);
+}
+
+.rx-option-strength,
+.rx-option-form {
+    margin-left: 5px;
+    font-size: 11px;
+    color: var(--ink-soft);
+}
+
+.rx-note {
+    margin-top: 7px !important;
+    font-size: 11.5px !important;
+    color: var(--ink-soft) !important;
+}
+
+.rx-advisory {
+    color: var(--muted) !important;
+}
+
+.rx-review {
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.rx-review-title {
+    font-size: 11.5px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--amber);
+}
+
+.rx-review ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.rx-review li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink);
+}
+
+.rx-review code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+}
+
+.rx-arrow {
+    color: var(--muted);
+}
+
+.rx-review li em {
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.rx-band {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #fdf3e3;
+    color: var(--amber);
+    font-size: 10.5px;
+    font-weight: 650;
+}
+
+.rx-unchecked {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.rx-disclaimer {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+@media (max-width: 620px) {
+    .rx-body {
+        padding: 10px 11px 12px;
+    }
+
+    .rx-review li {
+        font-size: 12px;
+    }
+}

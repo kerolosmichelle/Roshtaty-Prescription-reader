@@ -146,6 +146,52 @@ class BotEngineTests(unittest.TestCase):
         body = self.client.get("/api/health").get_json()
         self.assertNotIn("telegram", body["ocr_engines"])
 
+    def test_the_bot_engine_works_with_no_tesseract_installed(self):
+        """No Tesseract anywhere: the bot engine still answers, health still lists it."""
+        saved = roshtaty.tesseract_available
+        roshtaty.tesseract_available = lambda: False
+        rx_bot._bridge = FakeBridge()
+        try:
+            engines = self.client.get("/api/health").get_json()["ocr_engines"]
+            self.assertEqual(engines, ["telegram"],
+                             "with no Tesseract the bot is the only engine on offer")
+
+            response = self.post(FakeBridge())
+            self.assertEqual(response.status_code, 200)
+            body = response.get_json()
+            self.assertTrue(body["success"])
+            self.assertEqual(body["medicines"][0]["name"], "Augmentin 1g")
+        finally:
+            roshtaty.tesseract_available = saved
+
+    def test_tesseract_requests_still_say_it_is_missing(self):
+        """Anyone without Tesseract who asks for it gets the same 503 as before."""
+        saved = roshtaty.tesseract_available
+        roshtaty.tesseract_available = lambda: False
+        try:
+            rx_bot._bridge = FakeBridge()
+            data = {
+                "image": (io.BytesIO(b"\xff\xd8\xff\xd9"), "rx.jpg"),
+                "ocr_engine": "tesseract",
+            }
+            response = self.client.post("/extract-text", data=data,
+                                        content_type="multipart/form-data")
+            self.assertEqual(response.status_code, 503)
+            self.assertEqual(response.get_json()["code"], "ocr_engine_unavailable")
+        finally:
+            roshtaty.tesseract_available = saved
+
+    def test_health_still_reports_tesseract_when_it_is_there(self):
+        saved = roshtaty.tesseract_available
+        roshtaty.tesseract_available = lambda: True
+        try:
+            rx_bot._bridge = FakeBridge()
+            engines = self.client.get("/api/health").get_json()["ocr_engines"]
+            self.assertIn("tesseract", engines)
+            self.assertIn("telegram", engines)
+        finally:
+            roshtaty.tesseract_available = saved
+
     def test_the_table_script_is_served_from_the_bridge_folder(self):
         response = self.client.get("/bridge/rx_render.js")
         self.assertEqual(response.status_code, 200)

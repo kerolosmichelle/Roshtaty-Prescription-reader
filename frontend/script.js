@@ -122,6 +122,10 @@ const I18N = {
         rxSource: "label source",
         rxReviewTitle: "Check these picks against the paper",
         rxNotChecked: "Not checked: {names} — {reason}",
+        rxUnplacedTitle: "Lines the database does not hold",
+        rxUnplacedTag: "Not in the database",
+        rxUnplacedHint: "Check this line against the paper prescription before anything is taken.",
+        rxNotInDatabase: "{count} not in the database",
         rxLine: "line {n}",
         bandHigh: "confident",
         bandMedium: "check this",
@@ -271,6 +275,10 @@ const I18N = {
         rxSource: "مصدر التحذير",
         rxReviewTitle: "راجع الاختيارات دي على الورق",
         rxNotChecked: "مش اتفحص: {names} — {reason}",
+        rxUnplacedTitle: "سطور مش موجودة في قاعدة البيانات",
+        rxUnplacedTag: "مش في قاعدة البيانات",
+        rxUnplacedHint: "راجع السطر ده على الروشتة الأصلية قبل أي دواء يتاخد.",
+        rxNotInDatabase: "{count} مش في قاعدة البيانات",
         rxLine: "سطر {n}",
         bandHigh: "متأكد",
         bandMedium: "راجعه",
@@ -848,15 +856,38 @@ async function loadRxAnalysis(result) {
     }
 }
 
-function renderRxAnalysis(data) {
-    const box = elements.rxAnalysis;
+/* The analysis API's reasons are sentences, not codes. The ones it emits today
+   are translated here; anything else keeps the server's own words rather than
+   inventing a meaning. */
+const RX_REASON_AR = {
+    "the line has no name-like text": "السطر ملهوش نص يشبه اسم دواء",
+    "no medicine name in the database is close to this line":
+        "مفيش اسم دواء في قاعدة البيانات قريب من السطر ده",
+};
+
+function describeRxReason(reason) {
+    const text = String(reason || "").trim();
+    if (!text) return "";
+    if (currentLang !== "ar") return text;
+    return text
+        .split(";")
+        .map((part) => RX_REASON_AR[part.trim()] || part.trim())
+        .filter(Boolean)
+        .join("؛ ");
+}
+
+function renderRxAnalysis(data) {    const box = elements.rxAnalysis;
     if (!box) return;
 
     const findings = Array.isArray(data.interactions) ? data.interactions : [];
     const proposals = Array.isArray(data.substitutions) ? data.substitutions : [];
     const medicines = Array.isArray(data.medicines) ? data.medicines : [];
     const unchecked = Array.isArray(data.unchecked) ? data.unchecked : [];
-    const review = medicines.filter((medicine) => medicine.needs_review);
+    /* A line the database cannot place is still a line of the prescription, so
+       it is listed, in its own calm state, instead of disappearing. */
+    const notInDb = medicines.filter((medicine) => medicine.status === "not_in_database");
+    const placed = medicines.filter((medicine) => medicine.status !== "not_in_database");
+    const review = placed.filter((medicine) => medicine.needs_review);
     const strong = findings.filter((finding) => finding.severity === "high").length;
 
     if (!findings.length && !review.length && !unchecked.length && !medicines.length) return;
@@ -866,6 +897,7 @@ function renderRxAnalysis(data) {
         counts.push(findings.length === 1 ? t("rxOneConflict") : t("rxConflicts", { count: findings.length }));
     }
     if (review.length) counts.push(t("rxToCheck", { count: review.length }));
+    if (notInDb.length) counts.push(t("rxNotInDatabase", { count: notInDb.length }));
     if (!counts.length) counts.push(t("rxNone"));
 
     const header = `
@@ -951,6 +983,24 @@ function renderRxAnalysis(data) {
         `
         : "";
 
+    const unplacedBlock = notInDb.length
+        ? `
+            <div class="rx-unplaced">
+                <p class="rx-unplaced-title">${escapeHtml(t("rxUnplacedTitle"))}</p>
+                <ul>
+                    ${notInDb.map((medicine) => `
+                        <li>
+                            <code>${escapeHtml(rxShorten(medicine.raw_line, 60))}</code>
+                            <span class="rx-unplaced-tag">${escapeHtml(t("rxUnplacedTag"))}</span>
+                            ${medicine.reason ? `<em>${escapeHtml(describeRxReason(medicine.reason))}</em>` : ""}
+                            <span class="rx-unplaced-hint">${escapeHtml(t("rxUnplacedHint"))}</span>
+                        </li>
+                    `).join("")}
+                </ul>
+            </div>
+        `
+        : "";
+
     const uncheckedBlock = unchecked.length
         ? `<p class="rx-unchecked">${escapeHtml(t("rxNotChecked", {
             names: unchecked.map((item) => item.brand_name || "—").join("، "),
@@ -963,6 +1013,7 @@ function renderRxAnalysis(data) {
         <div class="rx-body">
             ${findingCards}
             ${reviewBlock}
+            ${unplacedBlock}
             ${uncheckedBlock}
             <p class="rx-disclaimer">${escapeHtml(data.disclaimer || "")}</p>
         </div>

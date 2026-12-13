@@ -19,6 +19,10 @@ const elements = {
     fileSize: document.getElementById("fileSize"),
     removeFile: document.getElementById("removeFile"),
     ocrEngine: document.getElementById("ocrEngine"),
+    ocrEngineButton: document.getElementById("ocrEngineButton"),
+    ocrEngineValue: document.getElementById("ocrEngineValue"),
+    ocrEngineMenu: document.getElementById("ocrEngineMenu"),
+    ocrEngineNote: document.getElementById("ocrEngineNote"),
     extractButton: document.getElementById("extractButton"),
     sampleButton: document.getElementById("sampleButton"),
     resultsPanel: document.getElementById("resultsPanel"),
@@ -257,8 +261,8 @@ function renderResult(result) {
     if (patient.date) chips.push(metaChip(ICON_CALENDAR, "Date", patient.date));
     if (patient.doctor) chips.push(metaChip(ICON_DOCTOR, "Doctor", patient.doctor));
     if (result.filename) chips.push(metaChip(ICON_FILE, "Source", result.filename));
-    const engine = Array.from(elements.ocrEngine.options).find(option => option.value === result.ocr_engine);
-    if (engine) chips.push(metaChip(ICON_FILE, "OCR engine", engine.textContent));
+    const engine = ocrModelOptions().find(option => option.dataset.value === result.ocr_engine);
+    if (engine) chips.push(metaChip(ICON_FILE, "OCR engine", ocrModelLabel(result.ocr_engine)));
     elements.resultMeta.innerHTML = chips.join("");
 
     /* Stats */
@@ -766,18 +770,157 @@ elements.clearHistory.addEventListener("click", () => {
 
 renderHistory();
 
+/* --------------------------------------------------------------------------
+   OCR model menu
+   -------------------------------------------------------------------------- */
+
+function ocrModelOptions() {
+    return Array.from(elements.ocrEngineMenu.querySelectorAll("[data-value]"));
+}
+
+function ocrModelLabel(value) {
+    const option = ocrModelOptions().find(item => item.dataset.value === value);
+    const name = option ? option.querySelector(".ocr-engine-option-name") : null;
+    return name ? name.textContent.trim() : value;
+}
+
+function ocrMenuOpen() {
+    return !elements.ocrEngineMenu.hidden;
+}
+
+/* Engine ids the server reported, or null while that is still unknown. */
+let ocrModelsAvailable = null;
+
+function updateOcrNote() {
+    const note = elements.ocrEngineNote;
+    const value = elements.ocrEngine.value;
+
+    if (!Array.isArray(ocrModelsAvailable)) {
+        note.hidden = true;
+        note.textContent = "";
+        return;
+    }
+
+    if (!ocrModelsAvailable.length) {
+        note.hidden = false;
+        note.textContent = "This server has no OCR engine installed, so photo scanning cannot run here.";
+        return;
+    }
+
+    if (!ocrModelsAvailable.includes(value)) {
+        note.hidden = false;
+        note.textContent = `${ocrModelLabel(value)} is not installed on this server. Choose Tesseract, or install the PaddleOCR packages to use it.`;
+        return;
+    }
+
+    note.hidden = true;
+    note.textContent = "";
+}
+
+function selectOcrModel(value) {
+    elements.ocrEngine.value = value;
+    elements.ocrEngineValue.textContent = ocrModelLabel(value);
+    for (const option of ocrModelOptions()) {
+        const selected = option.dataset.value === value;
+        option.setAttribute("aria-selected", selected ? "true" : "false");
+        option.classList.toggle("is-selected", selected);
+    }
+    updateOcrNote();
+}
+
+function openOcrMenu() {
+    elements.ocrEngineMenu.hidden = false;
+    elements.ocrEngineButton.setAttribute("aria-expanded", "true");
+    elements.ocrEngineNote.hidden = true;
+    const options = ocrModelOptions();
+    const current = options.find(option => option.dataset.value === elements.ocrEngine.value) || options[0];
+    if (current) current.focus({ preventScroll: true });
+}
+
+function closeOcrMenu() {
+    elements.ocrEngineMenu.hidden = true;
+    elements.ocrEngineButton.setAttribute("aria-expanded", "false");
+    updateOcrNote();
+}
+
+elements.ocrEngineButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (ocrMenuOpen()) closeOcrMenu();
+    else openOcrMenu();
+});
+
+elements.ocrEngineMenu.addEventListener("click", (event) => {
+    const option = event.target.closest("[data-value]");
+    if (!option) return;
+    selectOcrModel(option.dataset.value);
+    closeOcrMenu();
+    elements.ocrEngineButton.focus({ preventScroll: true });
+});
+
+elements.ocrEngineMenu.addEventListener("keydown", (event) => {
+    const options = ocrModelOptions();
+    const index = options.indexOf(document.activeElement);
+
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        options[(index + step + options.length) % options.length].focus({ preventScroll: true });
+        return;
+    }
+
+    if ((event.key === "Enter" || event.key === " ") && index >= 0) {
+        event.preventDefault();
+        selectOcrModel(options[index].dataset.value);
+        closeOcrMenu();
+        elements.ocrEngineButton.focus({ preventScroll: true });
+    }
+});
+
+document.addEventListener("click", (event) => {
+    if (!ocrMenuOpen()) return;
+    if (event.target.closest && event.target.closest(".ocr-engine")) return;
+    closeOcrMenu();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !ocrMenuOpen()) return;
+    closeOcrMenu();
+    elements.ocrEngineButton.focus({ preventScroll: true });
+});
+
+selectOcrModel(elements.ocrEngine.value);
+
 async function loadOcrEngines() {
+    let engines = null;
+
     try {
         const response = await fetch(`${API_BASE}/api/health`);
-        if (!response.ok) return;
-        const { ocr_engines: engines } = await response.json();
-        if (!Array.isArray(engines)) return;
-        for (const option of elements.ocrEngine.options) {
-            option.disabled = !engines.includes(option.value);
+        if (response.ok) {
+            const data = await response.json();
+            if (Array.isArray(data.ocr_engines)) engines = data.ocr_engines;
         }
-        if (engines.includes("paddle-en")) elements.ocrEngine.value = "paddle-en";
     } catch {
-        // Keep the Tesseract default if capabilities cannot be loaded.
+        // Leave every model selectable if the server cannot report its engines.
+    }
+
+    if (engines === null) return;
+
+    ocrModelsAvailable = engines;
+
+    for (const option of ocrModelOptions()) {
+        const available = engines.includes(option.dataset.value);
+        option.classList.toggle("is-unavailable", !available);
+        const tag = option.querySelector(".ocr-engine-option-tag");
+        if (tag) {
+            tag.hidden = available;
+            tag.textContent = available ? "" : "not installed here";
+        }
+    }
+
+    if (engines.includes("paddle-en") && elements.ocrEngine.value !== "paddle-en") {
+        selectOcrModel("paddle-en");
+    } else {
+        updateOcrNote();
     }
 }
 

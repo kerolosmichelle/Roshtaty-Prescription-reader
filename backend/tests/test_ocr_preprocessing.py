@@ -155,6 +155,35 @@ class QualityGateTest(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("tesseract") or os.environ.get("TESSERACT_CMD"), "Tesseract is not installed")
+class ThinPageTest(unittest.TestCase):
+    """Two medicines on a blank slip is an ordinary page, not an unreadable one."""
+
+    SLIP = os.path.join(REPO_ROOT, "data", "training", "ocr_images", "sparse-slip-two--clean.png")
+
+    @unittest.skipUnless(os.path.exists(SLIP), "run backend/tools/build_ocr_eval_images.py first")
+    def test_a_two_line_slip_is_read_and_marked_low_confidence(self):
+        result = ocr.read_prescription(self.SLIP)
+        self.assertTrue(result["readable"])
+        self.assertEqual(result["page_confidence"], "low")
+        self.assertTrue(result["low_confidence"])
+        self.assertLess(result["content_words"], ocr.PAGE_MIN_WORDS)
+        self.assertGreaterEqual(result["content_words"], ocr.THIN_PAGE_MIN_WORDS)
+        self.assertTrue(result["lines"])
+        for line in result["lines"]:
+            self.assertTrue(line["needs_confirmation"])
+        self.assertIn("Panadol", result["text"])
+        self.assertIn("Augmentin", result["text"])
+
+    @unittest.skipUnless(os.path.exists(SLIP), "run backend/tools/build_ocr_eval_images.py first")
+    def test_a_full_page_is_not_marked_low_confidence(self):
+        result = ocr.read_prescription(SAMPLE)
+        self.assertEqual(result["page_confidence"], "high")
+        self.assertFalse(result["low_confidence"])
+        for line in result["lines"]:
+            self.assertFalse(line["needs_confirmation"])
+
+
+@unittest.skipUnless(shutil.which("tesseract") or os.environ.get("TESSERACT_CMD"), "Tesseract is not installed")
 class JunkPageTest(unittest.TestCase):
     def test_a_ruled_page_of_scribbles_is_not_readable(self):
         page = np.full((1000, 800, 3), 255, np.uint8)
@@ -170,6 +199,7 @@ class JunkPageTest(unittest.TestCase):
             result = ocr.read_prescription(path)
 
         self.assertFalse(result["readable"])
+        self.assertEqual(result["page_confidence"], "none")
         self.assertEqual(result["text"], "")
         self.assertEqual(result["word_count"], 0)
         self.assertEqual(result["confidence"], 0.0)

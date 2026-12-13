@@ -117,6 +117,16 @@ LINE_MIN_CONFIDENCE = 40.0
 # and a page of cursive handwriting keeps 7, so the floor sits between them.
 PAGE_MIN_WORDS = 12
 
+# A page under that floor is not refused outright: a pharmacist writing two
+# medicines on a blank slip is an ordinary page and it carries 3 to 6 words. So
+# a thin page is read again at a lower floor, and what keeps it apart from a page
+# of handwriting is how sure the reader is of the few lines it has. On the
+# evaluation set the printed slips come back at 93.8 to 95.8 mean line
+# confidence and the handwritten page at 59, so the floor sits in the middle of
+# that gap and the page is returned marked as a low-confidence reading.
+THIN_PAGE_MIN_WORDS = 3
+THIN_PAGE_MIN_CONFIDENCE = 75.0
+
 # Wall-clock guard for the extra passes, in seconds. A page that has already
 # spent this long keeps what it has instead of trying every variant.
 PASS_BUDGET_SECONDS = 9.0
@@ -542,12 +552,21 @@ def read_prescription(image_path, language=None):
     merged.sort(key=lambda line: (line["top"], line["left"]))
 
     content_words = sum(len(_content_words(line["text"])) for line in merged)
-    readable = content_words >= PAGE_MIN_WORDS
+    confidence = _line_confidence(merged)
 
-    if not readable:
+    if content_words >= PAGE_MIN_WORDS:
+        page_confidence = "high"
+    elif content_words >= THIN_PAGE_MIN_WORDS and confidence >= THIN_PAGE_MIN_CONFIDENCE:
+        # A short page the reader is sure of: a slip with two or three medicines
+        # on it. Returned, but nothing on it may be presented as certain.
+        page_confidence = "low"
+    else:
         # A page of noise is not a page that was read badly, it is a page the
         # reader could not read. Saying so keeps the matcher from inventing
         # medicines out of debris.
+        page_confidence = "none"
+
+    if page_confidence == "none":
         return {
             "text": "",
             "confidence": 0.0,
@@ -555,6 +574,8 @@ def read_prescription(image_path, language=None):
             "language": lang,
             "lines": [],
             "readable": False,
+            "page_confidence": "none",
+            "low_confidence": False,
             "content_words": content_words,
             "skew_degrees": round(prepared["angle"], 2),
             "passes": attempts,
@@ -562,7 +583,6 @@ def read_prescription(image_path, language=None):
         }
 
     text = "\n".join(line["text"] for line in merged).strip()
-    confidence = _line_confidence(merged)
     word_count = sum(len(line["text"].split()) for line in merged)
 
     return {
@@ -571,12 +591,15 @@ def read_prescription(image_path, language=None):
         "word_count": word_count,
         "language": lang,
         "readable": True,
+        "page_confidence": page_confidence,
+        "low_confidence": page_confidence == "low",
         "content_words": content_words,
         "lines": [
             {
                 "text": line["text"],
                 "confidence": line["confidence"],
                 "reocr": bool(line.get("reocr")),
+                "needs_confirmation": page_confidence == "low",
             }
             for line in merged
         ],

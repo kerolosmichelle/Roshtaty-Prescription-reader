@@ -149,6 +149,10 @@ const I18N = {
         apiUnsupportedType: "That file type is not supported. Use JPG, PNG, WEBP, BMP or TIFF.",
         apiEngineUnavailable: "That OCR engine is not available on this server.",
         apiOcrFailed: "The OCR step failed. Try again, or try a different engine.",
+        confidenceTitle: "This page was hard to read",
+        confidenceBody: "It is a short slip, and the reader was not sure of every line. Check each line against the paper before anything is taken.",
+        confidenceTag: "Check on paper",
+        confidenceTagLabel: "Needs checking against the paper prescription",
         noteNoEngine: "This server has no OCR engine installed, so photo scanning cannot run here.",
         noteEngineMissing: "{name} is not installed on this server. Choose Tesseract, or install the PaddleOCR packages to use it.",
         noteNoArabic: "This engine has no Arabic reading on the server yet, so Arabic handwriting will not be recognised. You can still read a printed prescription.",
@@ -294,6 +298,10 @@ const I18N = {
         apiUnsupportedType: "نوع الملف ده مش مدعوم. استخدم JPG أو PNG أو WEBP أو BMP أو TIFF.",
         apiEngineUnavailable: "محرّك القراءة ده مش متاح على السيرفر.",
         apiOcrFailed: "القراءة نفسها فشلت. جرّب تاني أو جرّب محرّك تاني.",
+        confidenceTitle: "الصفحة دي صعبة القراءة",
+        confidenceBody: "دي روشتة قصيرة، والقراءة مش واثقة في كل سطر. راجع كل سطر على الورقة الأصلية قبل أي دواء يتاخد.",
+        confidenceTag: "راجعها على الورق",
+        confidenceTagLabel: "محتاج مراجعة على الروشتة الأصلية",
         noteNoEngine: "السيرفر ده مش عليه محرّك قراءة، فقراءة الصور مش هتشتغل هنا.",
         noteEngineMissing: "{name} مش متثبّت على السيرفر ده. اختار Tesseract، أو ثبّت حزم PaddleOCR لو عايز تستخدمه.",
         noteNoArabic: "المحرّك ده لسه مابيقراش عربي على السيرفر، فالخط العربي مش هيتعرّف. تقدر تقرا روشتة مطبوعة.",
@@ -400,6 +408,7 @@ const elements = {
     resultsContent: document.getElementById("resultsContent"),
     resultMeta: document.getElementById("resultMeta"),
     statRow: document.getElementById("statRow"),
+    confidenceNote: document.getElementById("confidenceNote"),
     rxAnalysis: document.getElementById("rxAnalysis"),
     medicineList: document.getElementById("medicineList"),
     rawText: document.getElementById("rawText"),
@@ -556,12 +565,14 @@ function clearFile({ keepResult = false } = {}) {
    -------------------------------------------------------------------------- */
 
 function showEmpty() {
+    renderConfidenceNote(false);
     elements.resultsEmpty.hidden = false;
     elements.resultsLoading.hidden = true;
     elements.resultsContent.hidden = true;
 }
 
 function showLoading() {
+    renderConfidenceNote(false);
     elements.resultsEmpty.hidden = true;
     elements.resultsLoading.hidden = false;
     elements.resultsContent.hidden = true;
@@ -574,6 +585,7 @@ function showResults() {
 }
 
 function showError(message) {
+    renderConfidenceNote(false);
     elements.resultsEmpty.hidden = true;
     elements.resultsLoading.hidden = true;
     elements.resultsContent.hidden = false;
@@ -641,12 +653,39 @@ const ICON_CALENDAR = `<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y
 const ICON_DOCTOR = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v4M8 6.5h4M6 9h8v3.5a4 4 0 0 1-8 0V9Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICON_FILE = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.8h6L15 6.3v10.9h-9.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M11.5 2.8v3.5H15" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
 
+function renderConfidenceNote(low) {
+    const box = elements.confidenceNote;
+    if (!box) return;
+
+    if (!low) {
+        box.hidden = true;
+        box.innerHTML = "";
+        return;
+    }
+
+    box.innerHTML = `
+        <span class="confidence-mark" aria-hidden="true">!</span>
+        <div class="confidence-copy">
+            <strong>${escapeHtml(t("confidenceTitle"))}</strong>
+            <p>${escapeHtml(t("confidenceBody"))}</p>
+        </div>
+    `;
+    box.hidden = false;
+}
+
 function renderResult(result) {
     state.result = result;
     elements.resultsContent.dataset.state = "ok";
 
     const patient = result.patient || {};
     const medicines = Array.isArray(result.medicines) ? result.medicines : [];
+
+    /* Page confidence: a short slip is read, but nothing on it is certain. */
+    const pageConfidence = result.page_confidence
+        || (result.low_confidence ? "low" : "high");
+    const lowConfidence = pageConfidence === "low" || result.low_confidence === true;
+    elements.resultsContent.dataset.confidence = pageConfidence;
+    renderConfidenceNote(lowConfidence);
 
     /* Meta chips */
     const chips = [];
@@ -703,6 +742,10 @@ function renderResult(result) {
                     ? `<span class="med-duration">${escapeHtml(medicine.duration)}</span>`
                     : "";
 
+            const confirm = lowConfidence
+                ? `<span class="med-confirm" title="${escapeHtml(t("confidenceTagLabel"))}">${escapeHtml(t("confidenceTag"))}</span>`
+                : "";
+
             const note = medicine.instructions
                 ? `<p class="med-note">
                         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7.2v3.4M8 4.9v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -721,6 +764,7 @@ function renderResult(result) {
                             </h3>
                         </div>
                         ${badge}
+                        ${confirm}
                     </div>
                     ${details ? `<div class="med-grid">${details}</div>` : ""}
                     ${note}
@@ -733,7 +777,14 @@ function renderResult(result) {
     loadRxAnalysis(result);
 
     /* Raw text */
-    elements.rawText.textContent = result.raw_text || "";
+    if (lowConfidence && result.raw_text) {
+        elements.rawText.innerHTML = String(result.raw_text)
+            .split("\n")
+            .map((line) => `<span class="raw-line is-unconfirmed" title="${escapeHtml(t("confidenceTagLabel"))}">${escapeHtml(line) || "&nbsp;"}</span>`)
+            .join("");
+    } else {
+        elements.rawText.textContent = result.raw_text || "";
+    }
     elements.rawText.dir = result.language === "ara" ? "rtl" : "auto";
     elements.rawMeta.textContent = result.word_count ? t("wordsRead", { count: result.word_count }) : "";
 

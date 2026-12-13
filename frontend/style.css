@@ -1211,6 +1211,88 @@ img {
    Medicine ledger
    -------------------------------------------------------------------------- */
 
+/* A short slip read with low confidence is a normal page, not a failure.
+   Amber is the "check this" state, never the error red. */
+.confidence-note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-block: 0 14px;
+    padding-block: 11px;
+    padding-inline: 13px;
+    border: 1px solid var(--check-line);
+    border-radius: var(--radius-sm);
+    background: var(--check-wash);
+}
+
+.confidence-mark {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--check);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.confidence-copy strong {
+    display: block;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    line-height: 1.35;
+}
+
+.confidence-copy p {
+    margin-block: 3px 0;
+    color: var(--ink-2);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.med-confirm {
+    flex: none;
+    align-self: center;
+    padding-block: 3px;
+    padding-inline: 8px;
+    border: 1px solid var(--check-line);
+    border-radius: 999px;
+    background: var(--check-wash);
+    color: var(--check);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.raw-line {
+    display: block;
+}
+
+.raw-line.is-unconfirmed {
+    position: relative;
+    padding-inline-start: 13px;
+}
+
+.raw-line.is-unconfirmed::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--check);
+}
+
 .medicine-list {
     display: flex;
     flex-direction: column;

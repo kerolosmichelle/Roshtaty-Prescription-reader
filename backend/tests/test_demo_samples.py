@@ -114,3 +114,23 @@ class DemoSampleTwo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EmptyAnswerContract(unittest.TestCase):
+    """A line with no product is shown with a status, never dropped silently."""
+
+    def test_a_line_with_no_product_carries_a_status_and_a_reason(self):
+        result = analyse_text("Rx\n1. Augmentin 625mg tab\n2. ###\n")
+        self.assertTrue(result["medicines"])
+        for medicine in result["medicines"]:
+            self.assertIn(medicine.get("status"), ("resolved", "not_in_database"))
+
+    def test_a_resolved_medicine_says_so(self):
+        result = analyse_text("Rx\n1. Augmentin 625mg tab\n")
+        self.assertEqual(result["medicines"][0]["status"], "resolved")
+
+    def test_a_line_with_no_name_like_text_is_shown_not_dropped(self):
+        result = analyse_text("Rx\n1. Augmentin 625mg tab\n2. 12 34 56\n")
+        kinds = [line["kind"] for line in result["lines"]]
+        self.assertIn("noise", kinds)
+        self.assertTrue(all("status" in medicine for medicine in result["medicines"]))

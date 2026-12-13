@@ -98,8 +98,25 @@ def analyse_text(text: str, patient_name: str | None = None, language: str | Non
             continue
         match = index.match_line(label["raw"])
         if match["candidate"] is None:
+            # A line that names something the database does not hold is still
+            # shown, with the reason, instead of disappearing from the list.
+            medicines.append(
+                {
+                    "line_index": position,
+                    "raw_line": match["raw_line"],
+                    "brand_name": None,
+                    "status": match.get("status", "not_in_database"),
+                    "unknown_words": match.get("unknown_words", []),
+                    "reason": match["review_reason"],
+                    "needs_review": True,
+                    "band": "low",
+                    "confidence": 0.0,
+                    "score": 0.0,
+                }
+            )
             continue
         summary = _medicine_summary(position, match)
+        summary["status"] = "resolved"
         medicines.append(summary)
         picked.append({"line_index": position, "raw_line": match["raw_line"],
                        "candidate": match["candidate"]})

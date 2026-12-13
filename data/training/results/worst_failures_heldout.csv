@@ -1,0 +1,61 @@
+id,band,confidence,failure,line,expected_brand,expected_form,expected_strength,got_brand,got_form,got_strength,ops,context
+heldout-000474,high,1.0,wrong_drug,ibuprofen-.db k pharma 400m gg tabs 20,Ibuprofen- D B K Pharma 400mg,tablet,,Alphafen,Tablet,600MG,dot_noise duplicate_char split_word merge_words,form:tabs count:20
+heldout-001011,high,1.0,near_miss_brand,GLUCO LIPPTIN M XR 5 MG/100 MG 1X2,Glucoliptin M XR 5 mg/1000 mg,tablet,,Glucovance 1000/5mg,Tablet,,duplicate_char digit_to_letter delete_char split_word,dose:1x2
+heldout-001254,high,1.0,near_miss_brand,"PYRA,ACTITAS TAB. 500MG Z A4 S",Pyral Actifast,tablet,500MG,Pyral,Tablet,500MG,dot_noise truncate_tail delete_char pair_swap,form:tab. strength:500mg debris:Z A4 S
+heldout-002883,high,1.0,wrong_drug,CEFTRIAXONE 1000 M6 X2,CEFTRIAXONE 1000 mg,injection,,Cefaxone,Vial,1GM,duplicate_char dot_noise char_to_digit truncate_tail,dose:x2
+heldout-003527,high,1.0,near_miss_brand,LIPTITAM.IGMM TABS,Liptitam 1 gm,tablet,,Liptitam Xr,Tablet,1000MG,merge_words dot_noise duplicate_char digit_to_letter,form:tabs
+heldout-003739,high,1.0,wrong_drug,Fucdiicacid –Pan Ax Pharma Crm 1-0-1 24,Fucidic acid –panax pharma,cream,,Pharma-Flam,Cream,,case_mix split_word swap_adjacent merge_words,form:crm dose:1-0-1 count:24
+heldout-003788,high,1.0,wrong_drug,levofloxacin-oct obeer pharma 75o mg,Levofloxacin-October Pharma 750 mg,tablet,,Alfacef,Tablet,750MG,duplicate_char case_mix digit_to_letter split_word,
+heldout-004365,high,1.0,near_miss_brand,LInaDiaBEt Com b2.5/85O mg tab,Linadiabet comb 2.5/850 mg,tablet,,Linadiabet 5 mg,Tablet,,merge_words split_word digit_to_letter case_mix,form:tab
+heldout-004423,high,1.0,near_miss_brand,alex c0d tab t2,Alexcorda,tablet,,Alexodiab,Tablet,1000MG,delete_char truncate_tail split_word char_to_digit,form:tab debris:t2
+heldout-004719,high,1.0,near_miss_brand,Vonopr Aivri 20Mg.Tab 30 T2,Vonopravin 20mg,tablet,,Vonopramer 20mg,Tablet,,swap_adjacent dot_noise split_word pair_swap,form:tab count:30 debris:t2
+heldout-004798,high,1.0,wrong_drug,"FUOOSEMI DE-ALEX, TAB 4OMG 2 X 2",Furosemide-Alex,tablet,40MG,Alexodiab,Tablet,1000MG,split_word dot_noise duplicate_char delete_char,form:tab strength:4Omg dose:2 x 2
+heldout-005310,high,1.0,near_miss_brand,Otrivin Aduitspr4Y 1/2,OTRIVIN adult spray,nasal_drops,,Otrivin,Nasal drops,0.05%,case_mix merge_words char_to_digit pair_swap,dose:1/2
+heldout-006092,high,1.0,wrong_drug,ONDANSETRON–E1 NLLE SYR 30,Ondansetron –El Nile,syrup,,Idivomtron,Syrup,4MG/5ML,char_to_digit case_mix merge_words pair_swap,form:syr count:30
+heldout-007244,high,1.0,near_miss_brand,Keto 6Esc Sr 200Rng Caps 2X1,KETOGESIC SR 200mg,capsule,,Ketolgin ® SR,Capsule,,delete_char split_word char_to_digit pair_swap,form:caps dose:2x1
+heldout-007734,high,1.0,near_miss_brand,Flub rrorik eff tab 1-0-1,Flubronk ®,effervescent,,FLUB,Tablet,,duplicate_char split_word truncate_tail pair_swap,form:eff tab dose:1-0-1
+heldout-008013,high,1.0,near_miss_brand,"Para Calet 30,Tabs 2 X 2",Paracalcet 30mg,tablet,,Paramol,Tablet,1000MG,truncate_tail delete_char split_word dot_noise,form:tabs dose:2 x 2
+heldout-008338,high,1.0,near_miss_brand,XITHR OMMIN 500M 1/2 24,Xithromin 500 mg,capsule,,Xithrone,Tablet,500MG,duplicate_char truncate_tail merge_words split_word,dose:1/2 count:24
+heldout-008360,high,1.0,near_miss_brand,AZATHIOPRINE MYLA TABS,AZATHIOPRINE Mylan,tablet,,AZATHIOPRINE,Tablet,,char_to_digit case_mix truncate_tail digit_to_letter,form:tabs
+heldout-008626,high,1.0,near_miss_brand,OXALIPLATIN AQVIDA 5OMG /10 M X2,Oxaliplatin Aqvida 50 mg /10 ml,infusion,,oxaliplatin,Infusion bag/bottle,,truncate_tail digit_to_letter merge_words case_mix,dose:x2
+heldout-008709,high,1.0,near_miss_brand,PANTO PRARN 40 MG 2 X 2 S.A,Pantopram 40 mg,tablet,,PANTOPI 40 mg,Tablet,,split_word char_to_digit digit_to_letter pair_swap,dose:2 x 2 debris:S.A
+heldout-009161,high,1.0,near_miss_brand,SWIXO IN. drops,SWIXOLINE,drops,,SWIXOLATE,Eye drops,,truncate_tail dot_noise delete_char split_word,form:drops
+heldout-009424,high,1.0,near_miss_brand,KA PECT .CCOMPOUD SUSP. 1X2 21,KAPECT COMPOUND,suspension,,Kapect,Suspension,,delete_char split_word dot_noise duplicate_char,form:susp. dose:1x2 count:21
+heldout-009527,high,1.0,near_miss_brand,XANAXX 0.5 M6 TABS 21,XANAX 0.5 mg,tablet,,Xanax Xr,Tablet,0.5MG,char_to_digit dot_noise truncate_tail duplicate_char,form:tabs count:21
+heldout-009747,high,1.0,near_miss_brand,SalBoven .Forte tab.,Salbovent Forte,tablet,4MG,Salbovent,Tablet,2MG,char_to_digit delete_char digit_to_letter dot_noise,form:tab.
+heldout-010781,high,1.0,near_miss_brand,ADV0 CHL 5 TAB S,Advochol 5 mg,tablet,,Advoxin,Tablet,,split_word delete_char truncate_tail char_to_digit,form:tab debris:S
+heldout-011395,high,1.0,near_miss_brand,VILA GOORN 4OMG TABS 20,vilagloom 40mg,tablet,,Vilazover 40 mg,Tablet,,pair_swap digit_to_letter split_word delete_char,form:tabs count:20
+heldout-011433,high,1.0,near_miss_brand,Imatinib – EEVAPHAR MA 10O mg.tab. 1*2 10,Imatinib – EVAPHARMA 100 mg,tablet,,Imatinib Mylan 100 mg,Tablet,,duplicate_char digit_to_letter split_word dot_noise,form:tab. dose:1*2 count:10
+heldout-012192,high,1.0,near_miss_brand,LE ZBERG-ALMO 5/20. TAB. X2,LEZBERG-AMLO 5/20,tablet,,Lezberg 20 mg,Tablet,,case_mix swap_adjacent split_word dot_noise,form:tab. dose:x2
+heldout-012327,high,1.0,near_miss_brand,CETA FERI PLS N.TAB.,Cetafen Plus N,tablet,,Cetal,Tablet,1000MG,dot_noise delete_char pair_swap split_word,form:tab.
+heldout-012695,high,1.0,near_miss_brand,SILD NEAROEK TAB. 10OMG,Sildenarock,tablet,100MG,Silden,Tablet,100MG,split_word pair_swap case_mix swap_adjacent,form:tab. strength:10OMG
+heldout-012795,high,1.0,near_miss_brand,LI NADIABET COMB 2.5/1000 TAB.,Linadiabet comb 2.5/1000 mg,tablet,,Linadiabet 5 mg,Tablet,,delete_char truncate_tail case_mix split_word,form:tab.
+heldout-013662,high,1.0,near_miss_brand,Adwi Alsar 160M Tabs 1/2,ADWIVALSAR 160mg,tablet,,Adwiflam,Tablet,25MG,truncate_tail split_word case_mix delete_char,form:tabs dose:1/2
+heldout-014048,high,1.0,wrong_drug,SNAT. TABS,snafi,tablet,,Snatchex 10 mg,Tablet,,delete_char pair_swap case_mix dot_noise,form:tabs
+heldout-014113,high,1.0,near_miss_brand,CIPR.0C TABS 750MG,Ciprocin,tablet,750MG,Cipro 750 mg,Tablet,,truncate_tail char_to_digit split_word dot_noise,form:tabs strength:750MG
+heldout-014135,high,1.0,wrong_drug,flu0xet ine 20 mg cap,FLUOXETINE 20 mg,capsule,,ALZAC 20 mg,Capsule,,split_word duplicate_char char_to_digit delete_char,form:cap
+heldout-014470,high,1.0,near_miss_brand,mazem ai 4o0 rc tab.,MAZEMAL 400 CR,tablet,,Mazemal,Tablet,,pair_swap swap_adjacent digit_to_letter split_word,form:tab.
+heldout-014823,high,1.0,wrong_drug,STERILECEFFTRIAXONE SOD1 INJ,Sterile Ceftriaxone Sodium,injection,,Sodium chloride - GAP,"Injection (parenteral solution, container not stated)",,duplicate_char truncate_tail merge_words char_to_digit,form:inj
+heldout-014898,high,1.0,near_miss_brand,cipr oco,Ciprocin,tablet,500MG,Ciprocort,Ear drops,,duplicate_char truncate_tail split_word swap_adjacent,
+heldout-015189,high,1.0,near_miss_brand,docetaxel aqvida80mg/ami. x2,Docetaxel AqVida 80mg/4ml,infusion,,Docetaxel 80mg/4ml,Infusion bag/bottle,,merge_words dot_noise digit_to_letter pair_swap,dose:x2
+heldout-017813,high,1.0,near_miss_brand,"TAMO XIFCN,20 M TAB 2 X 2",TAMOXIFEN 20 mg,tablet,,Tamol,Tablet,200MG,pair_swap split_word truncate_tail dot_noise,form:tab dose:2 x 2
+heldout-018349,high,1.0,near_miss_brand,PH ARMA.TCA DROPS 1 X 3,Pharma tears,drops,,Pharma Pred,Eye drops,1%,pair_swap dot_noise truncate_tail split_word,form:drops dose:1 x 3
+heldout-019854,high,1.0,near_miss_brand,Gliptopack Mte 12.Smg/50 0M6,Gliptopack met 12.5mg/500mg,tablet,,Gliptopack,Tablet,,split_word swap_adjacent char_to_digit digit_to_letter,
+heldout-000033,high,1.0,wrong_drug,AML ODIPIN TAB.1OMG,Amlodipine,tablet,10MG,Alkapress,Tablet,10MG,split_word case_mix truncate_tail,form:tab. strength:1OMG
+heldout-000040,high,1.0,near_miss_brand,Di Clac 150M Id Tabs 30,DICLAC 150mg ID,tablet,,Diclac,Tablet,,delete_char split_word case_mix,form:tabs count:30
+heldout-000052,high,1.0,near_miss_brand,Sodium Chloride Injecton USP202A,Sodium Chloride Injection USP 2024,infusion,,SODIUM CHLORIDE 2.7%,Infusion bag/bottle,,merge_words digit_to_letter delete_char,
+heldout-000324,high,1.0,wrong_drug,keotprofen-cva.pharma tabs,Ketoprofen-Eva Pharma,tablet,,Pharma-Flam,Tablet,,swap_adjacent dot_noise pair_swap,form:tabs
+heldout-000814,high,1.0,wrong_drug,RANI7ID INE-MU 50MG/2ML,Ranitidine-Mup,injection,50MG/2ML,Gastproct,Ampoule,50MG/2ML,split_word char_to_digit truncate_tail,strength:50MG/2ML
+heldout-000833,high,1.0,near_miss_brand,Betap Ronatte .Plus Crm 15,Betapronate plus,cream,,Betapanthen,Cream,,duplicate_char dot_noise split_word,form:crm count:15
+heldout-000996,high,1.0,wrong_drug,FLUCONAZO CAP 10,Fluconazole,capsule,,Actriazole,Capsule,200MG,swap_adjacent case_mix truncate_tail,form:cap count:10
+heldout-001008,high,1.0,near_miss_brand,FL AGY-RRZA SUSP 1 X 3,Flagy-Raz,suspension,,Flagyl,Suspension,125MG/5ML,swap_adjacent split_word duplicate_char,form:susp dose:1 x 3
+heldout-001134,high,1.0,wrong_drug,LEVOFLOXACIN -2ETA.PHARMA 750 MG TAB.,Levofloxacin -Zeta Pharma 750 mg,tablet,,ALFACEF 750mg,Tablet,,char_to_digit case_mix dot_noise,form:tab.
+heldout-001220,high,1.0,near_miss_brand,Cefax Tre Vial1Gm 1 X 2 24,Cefaxotrez,injection,1GM,Cefaxim 1gm,Infusion bag/bottle,,truncate_tail split_word delete_char,form:vial strength:1GM dose:1 x 2 count:24
+heldout-001265,high,1.0,near_miss_brand,ANASTROZOLE PPHARM ACARE TAB.,Anastrozole Pharmacare,tablet,,Anastrozole - Technopharma Egypt,Tablet,,split_word duplicate_char case_mix,form:tab.
+heldout-001329,high,1.0,near_miss_brand,"bioca rdis ct, tab 24",BIOCARDIS HCT,tablet,,BIOCARDIS,Tablet,,dot_noise delete_char split_word,form:tab count:24
+heldout-001409,high,1.0,near_miss_brand,Pental Miri Tabs 21,PENTALMIN,tablet,,PENTAL,Tablet,,case_mix split_word pair_swap,form:tabs count:21
+heldout-001506,high,1.0,near_miss_brand,"dila atrend, tabs a4s",Dilatrend,tablet,6.25MG,Dilatrol,Tablet,25MG,dot_noise duplicate_char split_word,form:tabs debris:a4s
+heldout-001533,high,1.0,near_miss_brand,moxifloxacin-e1-niie. t2,Moxifloxacin-El-Nile,infusion,,MOXIFLOXACIN,Tablet,,char_to_digit dot_noise pair_swap,debris:t2
+heldout-001883,high,1.0,near_miss_brand,PARACETAMOL - SNUNNY PHARMACEUTICAL 10 I,Paracetamol - Sunny Pharmaceutical,infusion,,Paracetamol,Tablet,500MG,duplicate_char swap_adjacent case_mix,count:10 debris:I
+heldout-001971,high,1.0,near_miss_brand,MUCOSOL P3DIAT RISYR 1/2 A4S,MUCOSOL pediatric,syrup,,Mucosol,Syrup,,char_to_digit split_word truncate_tail,form:syr dose:1/2 debris:a4s
+heldout-002083,high,1.0,near_miss_brand,"FLIXOTIDE DI5UKS, 1/2",Flixotide Diskus,other,250MCG/DOSE,Flixotide,Inhaler,0.5MG/2ML,char_to_digit dot_noise swap_adjacent,dose:1/2

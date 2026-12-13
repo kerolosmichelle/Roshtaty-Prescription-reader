@@ -160,4 +160,45 @@ nothing to score a line against.
 
 ## Results
 
-<!-- filled in from results/summary.md after the run -->
+Run on 13 December 2026 against the matcher in this branch. The held-out split is
+all 20,000 cases. The train number comes from a fixed random sample of 10,000 of
+the 80,000 train cases (sample seed 424242): the machine that ran it had one
+core, and the full run is
+`python3 backend/tools/evaluate_matcher.py --split both`.
+
+| split | cases | right product | exact row | right brand |
+| --- | --- | --- | --- | --- |
+| held-out | 20,000 | 76.6% | 56.7% | 86.5% |
+| train | 10,000 | 76.4% | 57.0% | 86.6% |
+
+The two splits agree within half a point. That is the result to look at: the
+matcher does no better on the strings its rules were tuned against than on the
+held-out ones, so there is no sign of it having memorised the set.
+
+Confidence bands, held-out:
+
+| band | share of lines | precision |
+| --- | --- | --- |
+| high | 46.7% | 84.8% |
+| medium | 51.4% | 71.0% |
+| low | 1.9% | 26.9% |
+
+When the matcher says high, it is right about six times in seven. On the 42.3%
+of lines where it does not ask for review at all, it is right 91.3% of the time.
+
+Accuracy by number of edits on the line, held-out: 1 edit 82.3%, 2 edits 75.0%,
+3 edits 71.2%, 4 edits 65.8%. The damage it handles worst is a swapped pair
+(65.0%), a digit read for a letter (65.1%), a letter pair read as another
+(69.0%) and a dropped letter (69.4%); the easiest is a changed case (80.7%).
+
+Failures over the 20,000 held-out cases: wrong drug 1,502, wrong strength 1,289,
+near miss on the brand 1,188, wrong form 702, no candidate 6. The worst of them
+are in `results/worst_failures_heldout.csv`, confidently wrong first.
+
+An earlier 400 case slice of the same generator, before the five matcher fixes
+in this branch, scored 63.0% right product with 65.4% precision in the high band
+on 77% of lines. The fixes moved both numbers, and the high band now covers
+about half the lines instead of three quarters.
+
+The three real prescription lines land on the right product, in the high band,
+with no review flag: `results/real_results.json`.

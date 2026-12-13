@@ -4,7 +4,7 @@ Roshtaty reads a photo of a prescription and turns it into text plus a medicine 
 
 **Roshtaty is a reading aid, not a prescription.** It does not diagnose, prescribe or confirm a dose. Always read the original prescription, and ask the pharmacist or doctor about anything that looks wrong or unclear.
 
-## What you need
+## What it does
 
 - **Upload prescriptions:** Choose a file, drag and drop it, take a photo with the phone camera, or paste a screenshot with Ctrl + V. Supported formats include JPG, PNG, WEBP, BMP, and TIFF, with a maximum file size of 10 MB.
 - **Extract text from images:** a phone photo is straightened, its lighting flattened, deskewed and enlarged before Tesseract reads it, more than once if the first pass is unsure; the best reading of each line is kept. How that was measured is in [`data/training/README.md`](data/training/README.md).
@@ -108,7 +108,7 @@ Roshtaty-Prescription-reader/
 Before running the application, make sure you have:
 
 - Python 3.10 or newer (3.14 works)
-- Tesseract OCR 5.x
+- Tesseract OCR 4.x or 5.x (5.x recommended; 4.1 is what the numbers in `data/training/README.md` were measured on)
 - Git, to clone the repo
 
 ### Install Tesseract
@@ -162,6 +162,8 @@ The scripts never install Tesseract for you. When it is missing they print the e
 
 - The upload page, with two sample prescriptions you can try without a photo.
 - After a scan: the raw text, the medicine list, and the OCR confidence, word count and processing time.
+- A short page, such as two or three medicines on a blank slip, still reads, and comes back marked low confidence (`"page_confidence": "low"` in the response, every line flagged) so nothing on it is presented as certain.
+- A page the reader cannot read, such as a photo of handwriting, says so ("No readable text was found") instead of returning a list of junk.
 - `http://127.0.0.1:5000/api/health` shows what the server has. On a plain install it reports `"ocr_engines": ["tesseract"]`.
 
 ## PaddleOCR is optional
@@ -199,6 +201,9 @@ On Windows: `.venv\Scripts\python.exe -m unittest discover -s backend\tests -t b
 ## Project layout
 
 ```text
+setup.sh, run.sh    set up and start on macOS/Linux
+setup.ps1, run.ps1  the same two steps on Windows
+start.bat           older Windows one-click setup
 backend/            Flask app, OCR, parser, matcher, tests
   app.py            the server and its endpoints
   ocr.py            OpenCV preprocessing and Tesseract
@@ -208,6 +213,8 @@ backend/            Flask app, OCR, parser, matcher, tests
   tests/            unittest suite
 frontend/           index.html, style.css, script.js, sample images
 data/               medicine database and the evaluation set
+evals/              the 72-page printed benchmark and its judge
+docs/               notes on handwriting engines and the data plan
 screenshots/        app screenshots
 requirements-lite.txt   packages without PaddleOCR
 ```

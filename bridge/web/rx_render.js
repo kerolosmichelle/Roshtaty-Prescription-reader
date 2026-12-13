@@ -70,7 +70,11 @@
           var row = elem("tr");
           for (var j = 0; j < COLUMNS.length; j += 1) {
             var value = (meds[i] && typeof meds[i] === "object") ? asText(meds[i][COLUMNS[j][0]]) : "";
-            row.appendChild(elem("td", value ? null : "rx-empty", value || "-"));
+            var cell = elem("td", value ? null : "rx-empty", value || "-");
+            /* "50 mg" read in an RTL cell comes out "mg 50"; a value with no
+               Arabic in it keeps its own direction and stays right-aligned. */
+            if (value && !/[\u0600-\u06FF]/.test(value)) { cell.dir = "ltr"; }
+            row.appendChild(cell);
           }
           tbody.appendChild(row);
         }

@@ -35,6 +35,8 @@
 
 .rx-table td:first-child { font-weight: 600; }
 
+.rx-table td[dir="ltr"] { text-align: right; }
+
 .rx-empty { color: #9aa4b1; }
 
 .rx-none {

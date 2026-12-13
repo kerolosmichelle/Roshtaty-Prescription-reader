@@ -107,7 +107,7 @@ Roshtaty-Prescription-reader/
 
 Before running the application, make sure you have:
 
-- Python 3.10 or newer (3.14 works)
+- Python 3.10 to 3.13. Not 3.14: numpy is pinned below 2.3 and has no wheel for 3.14, so setup stops with that message instead of failing halfway through. 3.13 is the newest supported.
 - Tesseract OCR 4.x or 5.x (5.x recommended; 4.1 is what the numbers in `data/training/README.md` were measured on)
 - Git, to clone the repo
 
@@ -180,7 +180,7 @@ The scanner can also use PaddleOCR for English and Arabic. It needs its own pack
 
 If you had `opencv-python-headless` installed in the same environment, remove it first: both OpenCV builds use the `cv2` name.
 
-**On Python 3.14 PaddleOCR cannot be installed yet.** The current paddlepaddle release has wheels up to Python 3.13. Setup says so and carries on. The app runs on Tesseract, and the Paddle choices stay greyed out in the scanner instead of failing.
+**On Python 3.14 PaddleOCR cannot be installed yet.** The current paddlepaddle release has wheels up to Python 3.13, and 3.14 is not supported for the app itself either (see Requirements). Setup says so and carries on. The app runs on Tesseract, and the Paddle choices stay greyed out in the scanner instead of failing.
 
 ## Screenshots
 

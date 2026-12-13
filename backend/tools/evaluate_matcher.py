@@ -37,6 +37,7 @@ import json
 import multiprocessing
 import os
 import platform
+import re
 import random
 import sys
 import time
@@ -103,6 +104,21 @@ def count_lines(path: str) -> int:
 # --------------------------------------------------------------------------
 
 
+def strength_parts(values) -> set[str]:
+    """The parts of a strength, so 125MG matches 125MG/5ML.
+
+    Written here rather than taken from the matcher's normaliser, so the judge
+    keeps its own definition of what the strength on the line says.
+    """
+    out: set[str] = set()
+    for value in values or ():
+        for part in re.split(r"[/+\\]", value or ""):
+            part = part.strip().upper()
+            if part:
+                out.add(part)
+    return out
+
+
 def judge(case: dict, match: dict) -> dict:
     """Compare one matcher answer with the product the line was built from."""
     truth = case["truth"]
@@ -152,11 +168,11 @@ def judge(case: dict, match: dict) -> dict:
     # matcher's own flag, so a matcher change cannot move this number by itself.
     # Components are compared because a syrup is written 125MG/5ML and the line
     # often carries only the 125MG.
-    line_parts = normalize.strength_components(line_strengths)
-    truth_parts = normalize.strength_components(
+    line_parts = strength_parts(line_strengths)
+    truth_parts = strength_parts(
         normalize.strengths(truth.get("brand") or "") | normalize.strengths(truth.get("strength") or "")
     )
-    pred_parts = normalize.strength_components(
+    pred_parts = strength_parts(
         normalize.strengths(candidate.get("brand_name") or "")
         | normalize.strengths(candidate.get("strength") or "")
     )

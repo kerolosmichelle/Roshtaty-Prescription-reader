@@ -137,8 +137,8 @@
   },
   "database": "data/roshtaty_medicines.db",
   "exact_row": {
-    "accuracy": 0.761,
-    "count": 3805
+    "accuracy": 0.8326,
+    "count": 4163
   },
   "failure_examples": {
     "near_miss_brand": [

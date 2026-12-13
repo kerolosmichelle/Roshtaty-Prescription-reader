@@ -1,27 +1,27 @@
 {
   "bands": {
     "high": {
-      "cases": 9340,
-      "precision": 0.8479,
-      "right_product": 7919,
-      "share": 0.467
+      "cases": 9338,
+      "precision": 0.8474,
+      "right_product": 7913,
+      "share": 0.4669
     },
     "low": {
-      "cases": 372,
-      "precision": 0.2688,
-      "right_product": 100,
-      "share": 0.0186
+      "cases": 365,
+      "precision": 0.2603,
+      "right_product": 95,
+      "share": 0.0182
     },
     "medium": {
-      "cases": 10282,
-      "precision": 0.7095,
-      "right_product": 7295,
-      "share": 0.5141
+      "cases": 10291,
+      "precision": 0.7081,
+      "right_product": 7287,
+      "share": 0.5145
     }
   },
   "by_form": {
     "capsule": {
-      "accuracy": 0.7916,
+      "accuracy": 0.7898,
       "cases": 2279
     },
     "cream": {
@@ -33,8 +33,8 @@
       "cases": 2
     },
     "drops": {
-      "accuracy": 0.8755,
-      "cases": 779
+      "accuracy": 0.8718,
+      "cases": 811
     },
     "effervescent": {
       "accuracy": 0.3333,
@@ -53,7 +53,7 @@
       "cases": 1
     },
     "infusion": {
-      "accuracy": 0.7445,
+      "accuracy": 0.7453,
       "cases": 1323
     },
     "inhaler": {
@@ -75,14 +75,6 @@
     "mouthwash": {
       "accuracy": 0.5,
       "cases": 8
-    },
-    "nasal_drops": {
-      "accuracy": 0.8125,
-      "cases": 32
-    },
-    "nasal_spray": {
-      "accuracy": 0.8132,
-      "cases": 91
     },
     "ointment": {
       "accuracy": 0.8592,
@@ -109,23 +101,23 @@
       "cases": 176
     },
     "spray": {
-      "accuracy": 0.94,
-      "cases": 50
+      "accuracy": 0.8652,
+      "cases": 141
     },
     "suppository": {
       "accuracy": 0.8502,
       "cases": 247
     },
     "suspension": {
-      "accuracy": 0.8227,
+      "accuracy": 0.8238,
       "cases": 908
     },
     "syrup": {
-      "accuracy": 0.8631,
+      "accuracy": 0.862,
       "cases": 942
     },
     "tablet": {
-      "accuracy": 0.7753,
+      "accuracy": 0.7737,
       "cases": 10025
     },
     "vaginal": {
@@ -139,7 +131,7 @@
       "cases": 36
     },
     "latin": {
-      "accuracy": 0.7654,
+      "accuracy": 0.7644,
       "cases": 19964
     }
   },
@@ -149,127 +141,127 @@
       "cases": 37
     },
     "case_mix": {
-      "accuracy": 0.8067,
+      "accuracy": 0.8059,
       "cases": 3839
     },
     "char_to_digit": {
-      "accuracy": 0.7918,
+      "accuracy": 0.7915,
       "cases": 3832
     },
     "delete_char": {
-      "accuracy": 0.6944,
+      "accuracy": 0.6928,
       "cases": 3750
     },
     "digit_to_letter": {
-      "accuracy": 0.6512,
+      "accuracy": 0.6403,
       "cases": 1849
     },
     "dot_noise": {
-      "accuracy": 0.8024,
+      "accuracy": 0.8016,
       "cases": 3760
     },
     "duplicate_char": {
-      "accuracy": 0.7457,
+      "accuracy": 0.745,
       "cases": 3882
     },
     "merge_words": {
-      "accuracy": 0.7665,
+      "accuracy": 0.7656,
       "cases": 2103
     },
     "pair_swap": {
-      "accuracy": 0.6895,
+      "accuracy": 0.6888,
       "cases": 3846
     },
     "split_word": {
-      "accuracy": 0.7551,
+      "accuracy": 0.7557,
       "cases": 3659
     },
     "swap_adjacent": {
-      "accuracy": 0.6497,
+      "accuracy": 0.6492,
       "cases": 3880
     },
     "truncate_tail": {
-      "accuracy": 0.7879,
+      "accuracy": 0.7871,
       "cases": 3743
     }
   },
   "by_severity": {
     "1": {
-      "accuracy": 0.8225,
+      "accuracy": 0.8221,
       "cases": 7573
     },
     "2": {
-      "accuracy": 0.7499,
+      "accuracy": 0.7486,
       "cases": 7718
     },
     "3": {
-      "accuracy": 0.7121,
+      "accuracy": 0.7113,
       "cases": 3665
     },
     "4": {
-      "accuracy": 0.658,
+      "accuracy": 0.6552,
       "cases": 1044
     }
   },
   "by_tier": {
     "community": {
-      "accuracy": 0.7226,
+      "accuracy": 0.7209,
       "cases": 4145
     },
     "official_eda": {
-      "accuracy": 0.777,
+      "accuracy": 0.7762,
       "cases": 15855
     }
   },
   "cases": 20000,
   "confident_subset": {
-    "cases": 8457,
-    "precision": 0.913,
-    "share": 0.4229
+    "cases": 8456,
+    "precision": 0.9119,
+    "share": 0.4228
   },
   "database": "data/roshtaty_medicines.db",
   "exact_row": {
-    "accuracy": 0.5673,
-    "count": 11346
+    "accuracy": 0.6298,
+    "count": 12596
   },
   "failure_examples": {
     "near_miss_brand": [
       {
         "expected": "Erectamax",
         "got": "Erec",
-        "line": "ERECTAMXA TAB 1*2"
+        "line": "erectamxa tab 1*2"
       },
       {
         "expected": "DICLAC 150mg ID",
         "got": "Diclac",
-        "line": "Di Clac 150M Id Tabs 30"
+        "line": "DI CLAC 150M ID TABS 1/2"
       },
       {
         "expected": "Vitamin E Acetate- Safe pharma",
         "got": "Vitamin A&E",
-        "line": "VITAM1N E ACETATE- SAFE PHAR CAP 1 X 2 O"
+        "line": "VITAM1N E ACETATE- SAFE PHAR CAP 1 X 2"
       },
       {
         "expected": "Sodium Chloride Injection USP 2024",
         "got": "SODIUM CHLORIDE 2.7%",
-        "line": "Sodium Chloride Injecton USP202A"
+        "line": "SODIUM CHLORIDE INJECTON USP202A"
       },
       {
         "expected": "Baby Rest",
         "got": "Baby Care",
-        "line": "Baby Resdrops 21"
+        "line": "BabY rEsdrops"
       }
     ],
     "no_candidate": [
       {
         "expected": "Normix",
         "got": null,
-        "line": "No Mr Tab. 21"
+        "line": "No Mr Tab. Z.A4.S"
       },
       {
         "expected": "No-Uric",
         "got": null,
-        "line": "no-ur 2 x 2 z.a4.s"
+        "line": "NO-UR 2 X 2"
       },
       {
         "expected": "Brevy",
@@ -279,12 +271,12 @@
       {
         "expected": "Lasix \u00ae",
         "got": null,
-        "line": "LA SIX \u00ae 1*2"
+        "line": "la six \u00ae 1*2"
       },
       {
         "expected": "Curam",
         "got": null,
-        "line": "Cu r vial 1.2G 1 x 2 30"
+        "line": "Cu R Vial 1.2G 1 X 2"
       }
     ],
     "wrong_drug": [
@@ -296,17 +288,17 @@
       {
         "expected": "CANDESAR COMP",
         "got": "ComPlavin\u00ae",
-        "line": "Candsar Comp 1/2 S"
+        "line": "CANDSAR COMP 1/2"
       },
       {
         "expected": "Levofloxacin 500 -EGPI",
         "got": "Alfacef",
-        "line": "LEVOFLOXACIN 50O -EGPI TAB."
+        "line": "levofloxacin 50o -egpi tab."
       },
       {
         "expected": "Cough Rest N",
         "got": "Restolam",
-        "line": "cO6H REst N 1/2 -"
+        "line": "CO6H REST N 1/2"
       },
       {
         "expected": "Cefadroxil",
@@ -318,7 +310,7 @@
       {
         "expected": "Buvidal 128mg",
         "got": "Buvidal 8 mg",
-        "line": "Buvdial 12Bmg Amp 1*2"
+        "line": "BUVDIAL 12BMG AMP 1*2"
       },
       {
         "expected": "NEW-CLAV 457mg/5ml",
@@ -328,74 +320,74 @@
       {
         "expected": "Hydroferrin 100mg/2ml",
         "got": "Hydroferrin",
-        "line": "Hydroferrin100mg/2ml inj 20"
+        "line": "Hydroferrin100mg/2ml inj"
       },
       {
         "expected": "Ceftriaxone-Eva",
         "got": "Ceftriaxone-Eva",
-        "line": "Ceftriaoxne-Eva, Vial X2"
+        "line": "Ceftriaoxne-Eva, vial x2"
       },
       {
         "expected": "Megaprazole",
         "got": "Megaprazole",
-        "line": "Megaprazol. Vial 20"
+        "line": "MEGAPRAZOL. VIAL 2O"
       }
     ],
     "wrong_strength": [
       {
         "expected": "Futatreat 1000 mg",
         "got": "Futatreat",
-        "line": "FUTATREAT 1O00 MG. TAB"
+        "line": "Futatreat 1O00 mg. tab"
       },
       {
         "expected": "ALBUSTIX D 32/12.5 mg",
         "got": "Albustix 4mg",
-        "line": "ALBUSSTIX D 32/1Z.5 mg."
+        "line": "ALBUSSTIX D 32/1Z.5 MG."
       },
       {
         "expected": "DECLOPHEN 50 mg",
         "got": "Declophen",
-        "line": "DE CLLOPHEN 50 MG TAB"
+        "line": "De Cllophen 50 Mg Tab"
       },
       {
         "expected": "Allerfen\u00ae 60 mg",
         "got": "Allerfen\u00ae 60 mg",
-        "line": "Allerfen\u00ae G0 Mg Tabs X2"
+        "line": "AlLerFEN\u00ae G0 Mg tabs x2"
       },
       {
         "expected": "Lipitor",
         "got": "Lipitor",
-        "line": "lipiitor, tab. 20mg"
+        "line": "Lipiitor, Tab. 20Mg"
       }
     ]
   },
   "failures": {
-    "near_miss_brand": 1188,
+    "near_miss_brand": 1183,
     "no_candidate": 6,
-    "wrong_drug": 1501,
+    "wrong_drug": 1499,
     "wrong_form": 702,
-    "wrong_strength": 1289
+    "wrong_strength": 1315
   },
   "high_band_subset": {
-    "cases": 9340,
-    "precision": 0.8479,
-    "share": 0.467
+    "cases": 9338,
+    "precision": 0.8474,
+    "share": 0.4669
   },
   "needs_review": {
-    "count": 11543,
+    "count": 11544,
     "share": 0.5772
   },
   "no_candidate": 6,
   "picks": 19994,
-  "precision_overall": 0.7659,
+  "precision_overall": 0.765,
   "python": "3.10.12",
   "right_brand": {
-    "accuracy": 0.8652,
-    "count": 17305
+    "accuracy": 0.8656,
+    "count": 17312
   },
   "right_product": {
-    "accuracy": 0.7657,
-    "count": 15314
+    "accuracy": 0.7648,
+    "count": 15295
   },
   "sample_seed": 424242,
   "sample_size": 0,

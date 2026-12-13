@@ -1,7 +1,7 @@
 # Matcher results, arabic split
 
 - cases: 5000
-- exact row recovered: 3805 (76.1%)
+- exact row recovered: 4163 (83.3%)
 - right product recovered: 4758 (95.2%)
 - right brand recovered: 4883 (97.7%)
 - precision over lines that got a pick: 95.2%

@@ -257,9 +257,9 @@ name column at all, so an Arabic line can only reach a product that has one.
 
 | run | cases | right brand | right product | exact row |
 | --- | --- | --- | --- | --- |
-| before (main, fd52712) | 1,000 sampled | 96.0% | 92.6% | 46.5% |
-| after (this branch) | 1,000 sampled | 97.2% | 95.2% | 75.3% |
-| after, whole slice | 5,000 | 97.7% | 95.2% | 76.1% |
+| before (main, fd52712, old set and old judge) | 1,000 sampled | 96.0% | 92.6% | 46.5% |
+| after the Arabic work, old set and old judge | 1,000 sampled | 97.2% | 95.2% | 75.3% |
+| corrected set and corrected judge, main's matcher | 5,000 | 97.7% | 95.2% | 83.3% |
 
 The before run is the same 1,000 cases, sample seed 424242, judged by the code
 on main. Before, the normaliser could not read Arabic forms or Arabic-Indic
@@ -267,9 +267,38 @@ digits, so the old judge could only compare the brand: the before number is the
 brand number. The after numbers are judged on brand, form and strength, and are
 higher anyway.
 
-The Latin set is unchanged by the Arabic work: 20,000 held-out cases, 76.6%
-right product, 56.7% exact row, high band 84.8% precision on 46.7% of lines,
-the same as before it.
+## Two sets, and why the numbers moved
+
+The first version of the Latin set put a pack count on each line that was drawn
+at random instead of taken from the row the line was built from, and the
+database has no pack column at all (`pack_text` is empty on every row) while it
+holds 230 brand+form+strength groups more than once. A count on the line could
+only ask the matcher to tell apart rows the database cannot tell apart, and the
+judge counted only the exact product id, so an identical duplicate row was
+scored as wrong.
+
+Both were measurement faults, not matcher faults:
+
+- the generator no longer puts a pack count on a line;
+- the judge counts a row that is identical in brand, form and strength as the
+  same row, because that is the same row to a pharmacist;
+- the judge reads the strength from the row the line was built from and from the
+  line itself, never from the matcher's own `strength_confirmed` flag, so a
+  matcher change cannot move the number by itself;
+- a strength is compared in parts, so 125MG on a line matches a 125MG/5ML
+  concentration.
+
+Old set and old judge, for the record (`results/old_set/`): Latin held-out
+76.6% right product, 56.7% exact row; Arabic 95.2% and 76.1%.
+
+Corrected set and corrected judge, same matcher as main: Latin held-out 76.5%
+right product, 63.0% exact row, high band 84.7% precision on 46.7% of lines;
+Arabic 95.2% right product, 83.3% exact row on 5,000.
+
+So the exact-row gain is a correction of the ruler, not a change in the reader:
+the same matcher scores 63.0% and 83.3% once the set stops asking for a
+distinction the database cannot make. The product did not get better tonight;
+the number stopped understating it.
 
 What the Arabic slice does not cover: real Arabic handwriting and real Arabic
 OCR output. The lines are typed Arabic with generated letter faults, not a photo

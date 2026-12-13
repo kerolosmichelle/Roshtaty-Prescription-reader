@@ -31,3 +31,6 @@ map_out.txt
 backend/data/*.db
 backend/data/*.sqlite
 backend/data/*.sqlite3
+
+# Raw per-case answers from an evaluation run (regenerate with the script)
+data/training/results/_raw/

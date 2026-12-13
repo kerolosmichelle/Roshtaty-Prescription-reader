@@ -30,6 +30,14 @@ Rx
 """
 
 
+class LetterheadIsNotAMedicine(unittest.TestCase):
+    def test_department_lines_do_not_become_medicines(self):
+        result = analyse_text("Internal Medicine\nFamily Medicine\nCongestal tab\n")
+        brands = [medicine["brand_name"] for medicine in result["medicines"]]
+        self.assertEqual(len(brands), 1, brands)
+        self.assertIn("CONGESTAL", brands[0].upper())
+
+
 class PipelineShape(unittest.TestCase):
     def setUp(self):
         self.result = analyse_text(PRESCRIPTION, "Kerolos Michelle")

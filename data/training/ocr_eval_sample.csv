@@ -1,0 +1,301 @@
+id,split,line,true_brand,true_form,true_strength,tier,product_id,ops,context,severity
+heldout-000004,heldout,DOLIPRARIE T2,Doliprane,tablet,1GM,community,24,pair_swap,debris:t2,1
+heldout-000005,heldout,Joba Delgel,JOBADEL,gel,,official_eda,5640,split_word,form:gel,1
+heldout-000007,heldout,LEVOFLOXACIN 50O -EGPI TAB.,Levofloxacin 500 -EGPI,tablet,,official_eda,6119,digit_to_letter,form:tab.,1
+heldout-000009,heldout,GLUCODUETO2.5 /1000 MG TAB,Glucodueto 2.5 /1000 mg,tablet,,official_eda,4876,merge_words,form:tab,1
+heldout-000021,heldout,Cefadroxtab. 1 X 3,Cefadroxil,tablet,1GM,community,868,truncate_tail,form:tab. dose:1 x 3,1
+heldout-000024,heldout,VEROXESERN 10,Veroxeserin,tablet,,official_eda,11076,delete_char,count:10,1
+heldout-000026,heldout,MOMSO NE CREAM0.1% X2,Momsone,cream,0.1% + 20GM,community,2969,split_word,form:cream strength:0.1% dose:x2,1
+heldout-000028,heldout,"Lastipen I,200,000 Iu Vialvial","LASTIPEN 1,200,000 IU vial",injection,,official_eda,6009,digit_to_letter,form:vial,1
+heldout-000032,heldout,Glimadel.tabs 10,Glimadel,tablet,4MG,community,1496,dot_noise,form:tabs count:10,1
+heldout-000034,heldout,Quibron T/Sr Tabs 1/2 15,Quibron T/SR,tablet,,official_eda,8813,case_mix,form:tabs dose:1/2 count:15,1
+heldout-000039,heldout,ronccard 2x1,RONECARD,injection,,official_eda,9242,pair_swap,dose:2x1,1
+heldout-000041,heldout,CIPRALEX. 20,CIPRALEX,tablet,,official_eda,2214,dot_noise,count:20,1
+heldout-000047,heldout,MICROSERC B mg 30,MICROSERC 8 mg,tablet,,official_eda,6919,digit_to_letter,count:30,1
+heldout-000048,heldout,PARACETAMOL SINTE7ICA 2 X 2 24,Paracetamol Sintetica,infusion,,official_eda,8148,char_to_digit,dose:2 x 2 count:24,1
+heldout-000053,heldout,VORTAXOMDE 20 MG TABS 1 X 2 8,Vortaxmode 20 mg,tablet,,official_eda,11313,swap_adjacent,form:tabs dose:1 x 2 debris:8,1
+heldout-000059,heldout,CO-TAREG® 80/12.S TAB 1-0-1 20,Co-Tareg® 80/12.5,tablet,,official_eda,2425,digit_to_letter,form:tab dose:1-0-1 count:20,1
+heldout-000060,heldout,ANSCH LARIN SYR 2 X 2,ANSCHLARIN,syrup,,official_eda,713,split_word,form:syr dose:2 x 2,1
+heldout-000065,heldout,RUBRAJECF 1 X 2 A4S,Rubraject,infusion,,official_eda,9327,pair_swap,dose:1 x 2 debris:a4s,1
+heldout-000074,heldout,Sunnydar0ne,Sunnydarone,infusion,,official_eda,10071,char_to_digit,,1
+heldout-000077,heldout,Awadilevotab 1/2,Awadilevo,tablet,,official_eda,1109,case_mix,form:tab dose:1/2,1
+heldout-000078,heldout,Translarna ™12S Mgsusp. 2 X 2 15 -,Translarna ™125 mg,suspension,,official_eda,10581,digit_to_letter,form:susp. dose:2 x 2 count:15 debris:-,1
+heldout-000079,heldout,VASONORM. TAB. 1OMG,Vasonorm,tablet,10MG,community,1751,dot_noise,form:tab. strength:1OMG,1
+heldout-000082,heldout,Pra xodipine 10 mg 1x2,Praxodipine 10 mg,tablet,,official_eda,8503,split_word,dose:1x2,1
+heldout-000090,heldout,LIC1Dspray 2 x 2 2o,LICID,spray,,official_eda,6177,char_to_digit,form:spray dose:2 x 2 debris:2o,1
+heldout-000091,heldout,CONIDA ZMG TAB. T2,Conida 2mg,tablet,,official_eda,2533,digit_to_letter,form:tab. debris:t2,1
+heldout-000095,heldout,TUS5ILAR,Tussilar,tablet,,official_eda,10744,char_to_digit,,1
+heldout-000099,heldout,Savaapran 7.5 Mg Tabs 2 X 2 10,Savapran 7.5 mg,tablet,,official_eda,9414,duplicate_char,form:tabs dose:2 x 2 count:10,1
+heldout-000100,heldout,PHENYYLGESIC 2X1 10,Phenylgesic,irrigation,,official_eda,8346,duplicate_char,dose:2x1 count:10,1
+heldout-000102,heldout,ERASTAPEX20mg tab 15,ERASTAPEX 20mg,tablet,,official_eda,3865,merge_words,form:tab count:15,1
+heldout-000104,heldout,Hemxoamine tabs,Hemoxamine,tablet,,official_eda,5130,swap_adjacent,form:tabs,1
+heldout-000105,heldout,Facotilium sachet 1OMG,Farcotilium,sachet,10MG,community,1309,delete_char,form:sachet strength:1OMG,1
+heldout-000106,heldout,ATRABESYLATTE 50MG/5ML X2,Atrabesylate 50mg/5ml,infusion,,official_eda,1018,duplicate_char,dose:x2,1
+heldout-000108,heldout,SEPTOGEL. gel 1x2 8,SEPTOGEL,gel,,official_eda,9494,dot_noise,form:gel dose:1x2 debris:8,1
+heldout-000113,heldout,LOTERANOL. 1 X 2 10,Loteranol,drops,,official_eda,6427,dot_noise,dose:1 x 2 count:10,1
+heldout-000115,heldout,TETRACYCLINE CCAPSULES B.P.2023 CAPS 1*2,Tetracycline Capsules B.P.2023,capsule,,official_eda,10402,duplicate_char,form:caps dose:1*2,1
+heldout-000117,heldout,Ema Itoprid Tabs,EMA ITOPRIDE,tablet,,official_eda,3648,delete_char,form:tabs,1
+heldout-000119,heldout,Alf Aclindamycin 150Mg 2 X 2,Alfaclindamycin,capsule,150MG,community,958,split_word,strength:150MG dose:2 x 2,1
+heldout-000121,heldout,Cefotx 250 Mgamp 24,CEFOTAX 250 mg,injection,,official_eda,1950,delete_char,form:amp count:24,1
+heldout-000122,heldout,ultafen supp 200mg i,Ultrafen,suppository,200MG,community,168,delete_char,form:supp strength:200MG debris:I,1
+heldout-000124,heldout,ELMIR0SAN CAP,Elmirosan,capsule,,official_eda,3633,char_to_digit,form:cap,1
+heldout-000125,heldout,Ondansetorn Kabi,Ondansetron Kabi,infusion,,official_eda,7844,swap_adjacent,,1
+heldout-000127,heldout,Xoraxori 500 Mg 2O,Xoraxon 500 mg,injection,,official_eda,11487,pair_swap,debris:2o,1
+heldout-000128,heldout,GABIMASH 3O0MGTABS 1*2,Gabimash 300MG,tablet,,official_eda,4604,digit_to_letter,form:tabs dose:1*2,1
+heldout-000131,heldout,MOSEDINPLUS CAP,MOSEDIN PLUS,capsule,,official_eda,7092,merge_words,form:cap,1
+heldout-000132,heldout,Hydroferrin100mg/2ml inj 20,Hydroferrin 100mg/2ml,injection,,official_eda,5236,merge_words,form:inj count:20,1
+heldout-000135,heldout,CAVALPHAA caps 24,CAVALPHA,capsule,,official_eda,1869,duplicate_char,form:caps count:24,1
+heldout-000136,heldout,Wadigabalinn 75 Mgcaps,Wadigabalin 75 mg,capsule,,official_eda,11340,duplicate_char,form:caps,1
+heldout-000141,heldout,RIVAFIOWVA 10MG TAB.,Rivaflowva 10mg,tablet,,official_eda,9186,pair_swap,form:tab.,1
+heldout-000143,heldout,NERCAFI TAB 2X1,Nercafix,tablet,,official_eda,7378,truncate_tail,form:tab dose:2x1,1
+heldout-000147,heldout,domperdione supp g0mg 21,Domperidone,suppository,60MG,community,1303,swap_adjacent,form:supp strength:G0MG count:21,1
+heldout-000149,heldout,CL AVOCILLIN 228.5 MG,Clavocillin 228.5 mg,tablet,,official_eda,2338,split_word,,1
+heldout-000150,heldout,Itoride Tabs,Itopride,tablet,,official_eda,5568,delete_char,form:tabs,1
+heldout-000152,heldout,Brimoncoond plus drops,Brimonocond plus,drops,,official_eda,1571,swap_adjacent,form:drops,1
+heldout-000154,heldout,OPTILUBRI DROPS,Optilubric,drops,,official_eda,7891,truncate_tail,form:drops,1
+heldout-000155,heldout,Setr Onomet Tab 15,Setronomet,tablet,8MG,community,1383,split_word,form:tab count:15,1
+heldout-000160,heldout,"CYCLOGEST 200MG,",Cyclogest 200mg,vaginal,,official_eda,2748,dot_noise,,1
+heldout-000161,heldout,EMEREST 8 MG / 4 X2,Emerest 8 mg / 4ml,infusion,,official_eda,3660,truncate_tail,dose:x2,1
+heldout-000162,heldout,Epiro vastin tab 15,Epirovastin,tablet,40MG,community,1630,split_word,form:tab count:15,1
+heldout-000164,heldout,"BUPIVACAINE SPINAL HEAVY -ACTELION, AMP 1 X 2 15",Bupivacaine Spinal heavy -Actelion,injection,,official_eda,1644,dot_noise,form:amp dose:1 x 2 count:15,1
+heldout-000168,heldout,"PRENERVANEX,150MG CAP 1/2",Prenervanex 150mg,capsule,,official_eda,8553,dot_noise,form:cap dose:1/2,1
+heldout-000169,heldout,norvasc.tab. i0mg z a4 s,Norvasc,tablet,10MG,community,1744,dot_noise,form:tab. strength:I0MG debris:Z A4 S,1
+heldout-000170,heldout,soltract compound 2 x 2,solitract compound,tablet,,official_eda,9765,delete_char,dose:2 x 2,1
+heldout-000172,heldout,SELOKENZOC200MG TAB. 1X3,Selokenzoc 200mg,tablet,,official_eda,9480,merge_words,form:tab. dose:1x3,1
+heldout-000176,heldout,Monteluram Tabs 1 X 2 O,MONTELURAMA,tablet,,official_eda,7072,truncate_tail,form:tabs dose:1 x 2 debris:O,1
+heldout-000179,heldout,muco s.r caps,Muco S.R.,capsule,,official_eda,7154,truncate_tail,form:caps,1
+heldout-000181,heldout,Norepi5Unny 1/2,Norepisunny,infusion,,official_eda,7590,char_to_digit,dose:1/2,1
+heldout-000184,heldout,Cover5yl plus 10/2.5 mg tab.,Coversyl plus 10/2.5 mg,tablet,,official_eda,2657,char_to_digit,form:tab.,1
+heldout-000185,heldout,TETRAZ ONEOINT 1 X 3,TETRAZONE,ointment,,official_eda,10405,split_word,form:oint dose:1 x 3,1
+heldout-000187,heldout,ciprost4rs 750mg 1*2,Ciprostars 750mg,tablet,,official_eda,2271,char_to_digit,dose:1*2,1
+heldout-000197,heldout,ZITHRODOS3 CAP 500MG 1*2 24,Zithrodose,capsule,500MG,community,614,char_to_digit,form:cap strength:500MG dose:1*2 count:24,1
+heldout-000200,heldout,FUTAAPRAMIN TAB. F2,Futapramin,tablet,10MG,community,2481,duplicate_char,form:tab. debris:f2,1
+heldout-000201,heldout,Isofluane-Genomicsinhaler,Isoflurane-Genomics,inhaler,,official_eda,5532,delete_char,form:inhaler,1
+heldout-000203,heldout,Rivafiowva 20 Mgtab S.A,Rivaflowva 20 mg,tablet,,official_eda,9188,pair_swap,form:tab debris:S.A,1
+heldout-000206,heldout,Zaracacitcaps 1 x 3,Zaracacitex,capsule,,official_eda,11532,truncate_tail,form:caps dose:1 x 3,1
+heldout-000207,heldout,Marvitense 40/5/12.S Mgtabs 1/2 21,Marvitense 40/5/12.5 mg,tablet,,official_eda,6574,digit_to_letter,form:tabs dose:1/2 count:21,1
+heldout-000000,heldout,Juttoxib 6Omgtab. 2 X 2 S.A,Jutoxib 60mg,tablet,,official_eda,5662,duplicate_char digit_to_letter,form:tab. dose:2 x 2 debris:S.A,2
+heldout-000001,heldout,METORNIDAZOLE-MAKKA PHA RMA,Metronidazole-Makka Pharma,infusion,,official_eda,6870,split_word swap_adjacent,,2
+heldout-000006,heldout,Candsar Comp 1/2 S,CANDESAR COMP,tablet,,official_eda,1743,case_mix delete_char,dose:1/2 debris:S,2
+heldout-000008,heldout,FUTATREAT 1O00 MG. TAB,Futatreat 1000 mg,tablet,,official_eda,4583,dot_noise digit_to_letter,form:tab,2
+heldout-000011,heldout,IRBERD1N TAB 20,Irbedrin,tablet,75MG,community,1817,char_to_digit swap_adjacent,form:tab count:20,2
+heldout-000012,heldout,Empacombome12.5/1000Mg,Empacombomet 12.5/1000mg,tablet,,official_eda,3676,merge_words delete_char,,2
+heldout-000013,heldout,MUPIR OINT 10,Mupirax,ointment,,official_eda,7187,char_to_digit truncate_tail,form:oint count:10,2
+heldout-000014,heldout,SEclOBROXsyr 1 x 2 15,SEDOBROXOL,syrup,,official_eda,9461,truncate_tail pair_swap,form:syr dose:1 x 2 count:15,2
+heldout-000015,heldout,dapox3med 30 mg tab 1x2 z a4 s,Dapoxemed 30 mg,tablet,,official_eda,2841,case_mix char_to_digit,form:tab dose:1x2 debris:Z A4 S,2
+heldout-000016,heldout,repaglinide2mgtabs 2x1,REPAGLINIDE 2mg,tablet,,official_eda,9019,merge_words case_mix,form:tabs dose:2x1,2
+heldout-000019,heldout,Reax ine tab,Relaxine,tablet,4MG,community,2755,delete_char split_word,form:tab,2
+heldout-000023,heldout,ELO CORTIN LOT,Elocortin,lotion,0.1%,community,2961,split_word case_mix,form:lot,2
+heldout-000025,heldout,pharcofloxaac1n inhaler 2x1,Pharcofloxacin,inhaler,,official_eda,8304,char_to_digit duplicate_char,form:inhaler dose:2x1,2
+heldout-000029,heldout,Ventolin Evohalcr Inhaler100Mcg,Ventolin Evohaler,inhaler,100MCG,community,2210,pair_swap case_mix,form:inhaler strength:100MCG,2
+heldout-000030,heldout,KEIeE inj 1-0-1,KEVICE,injection,,official_eda,5847,delete_char pair_swap,form:inj dose:1-0-1,2
+heldout-000031,heldout,MEDEX4FLAM 7.SMG TAB. 1*2,MEDEXAFLAM 7.5mg,tablet,,official_eda,6639,char_to_digit digit_to_letter,form:tab. dose:1*2,2
+heldout-000035,heldout,Metronidazo1e –Eva Pharma tabs 1/2,Metronidazole – Eva Pharma,tablet,,official_eda,6862,merge_words char_to_digit,form:tabs dose:1/2,2
+heldout-000037,heldout,leralepy 100mmg/ml oral solution,Leralepsy 100mg/ml oral solution,syrup,,official_eda,6061,duplicate_char delete_char,,2
+heldout-000038,heldout,TREXTOAZ 2 INJ F2,trexotaz 2 gm,injection,,official_eda,10626,swap_adjacent truncate_tail,form:inj debris:f2,2
+heldout-000044,heldout,Pedierot Syp,PEDICORT,syrup,,official_eda,8218,swap_adjacent pair_swap,form:syp,2
+heldout-000045,heldout,VITAM1N E ACETATE- SAFE PHAR CAP 1 X 2 O,Vitamin E Acetate- Safe pharma,capsule,,official_eda,11224,truncate_tail char_to_digit,form:cap dose:1 x 2 debris:O,2
+heldout-000046,heldout,PrEv eTsyp,Prevet,syrup,,official_eda,8581,split_word case_mix,form:syp,2
+heldout-000049,heldout,Oka nada8 110 mg caps 1x3 ..,Okanadab 110 mg,capsule,,official_eda,7746,split_word char_to_digit,form:caps dose:1x3 debris:..,2
+heldout-000054,heldout,Bal lnozar 75 mgcap 1-0-1,Balinozar 75 mg,capsule,,official_eda,1223,split_word pair_swap,form:cap dose:1-0-1,2
+heldout-000055,heldout,MA1IGNOMIDE 50MG TAB 20,Malignomide 50mg,tablet,,official_eda,6529,case_mix char_to_digit,form:tab count:20,2
+heldout-000056,heldout,Baby Resdrops 21,Baby Rest,drops,,official_eda,1191,case_mix truncate_tail,form:drops count:21,2
+heldout-000057,heldout,DELT4ELAV SUSP 642.9MG/5ML,Deltaclav,suspension,642.9MG/5ML,community,486,char_to_digit pair_swap,form:susp strength:642.9MG/5ML,2
+heldout-000066,heldout,ZITXOANAL CAPS 2X1,Zitoxanal,capsule,,official_eda,11620,swap_adjacent case_mix,form:caps dose:2x1,2
+heldout-000067,heldout,ESTERO-MAP20MTABS,ESTERO-MAP 20mg,tablet,,official_eda,3951,merge_words truncate_tail,form:tabs,2
+heldout-000068,heldout,BIOL EGAM I00/60 MG TAB.,Biolegam 100/60 mg,tablet,,official_eda,1389,split_word digit_to_letter,form:tab.,2
+heldout-000069,heldout,ERCCTOBACK 20M TAB. 1X3,Erectoback 20mg,tablet,,official_eda,3887,truncate_tail pair_swap,form:tab. dose:1x3,2
+heldout-000070,heldout,sir to. tab,Sirto,tablet,,official_eda,9650,dot_noise split_word,form:tab,2
+heldout-000075,heldout,Cinolnoe- Oint,CINOLONE-S,ointment,,official_eda,2205,swap_adjacent truncate_tail,form:oint,2
+heldout-000076,heldout,dilzr0ap cap 2x1,Dilzorap,capsule,,official_eda,3238,swap_adjacent char_to_digit,form:cap dose:2x1,2
+heldout-000080,heldout,Sorafenib Hexal ® 400m tabs x2,Sorafenib Hexal ® 400mg,tablet,,official_eda,9809,char_to_digit truncate_tail,form:tabs dose:x2,2
+heldout-000081,heldout,PIXSAPIRE 5 MGTAB,Pixaspire 5 mg,tablet,,official_eda,8411,case_mix swap_adjacent,form:tab,2
+heldout-000083,heldout,GAP HCOPRAZOLSYR 2X1,Gaphcoprazole,syrup,,official_eda,4627,truncate_tail split_word,form:syr dose:2x1,2
+heldout-000084,heldout,ISOOAMK Retard 40mg cap f2,ISOMAK Retard 40mg,capsule,,official_eda,5540,swap_adjacent duplicate_char,form:cap debris:f2,2
+heldout-000085,heldout,dox1UM caps ..,Doxium,capsule,,official_eda,3403,char_to_digit case_mix,form:caps debris:..,2
+heldout-000087,heldout,NINLAAOR 2.3 MGCAP,Ninlaro 2.3 mg,capsule,,official_eda,7524,duplicate_char swap_adjacent,form:cap,2
+heldout-000088,heldout,Allerfen® G0 Mg Tabs X2,Allerfen® 60 mg,tablet,,official_eda,372,case_mix digit_to_letter,form:tabs dose:x2,2
+heldout-000089,heldout,Ascozenta Susp. 1X2 A4S,Ascozental,suspension,,official_eda,883,truncate_tail case_mix,form:susp. dose:1x2 debris:a4s,2
+heldout-000092,heldout,Buvdial 12Bmg Amp 1*2,Buvidal 128mg,injection,,official_eda,1666,swap_adjacent digit_to_letter,form:amp dose:1*2,2
+heldout-000096,heldout,ALEX-PANNTHEN CRM 1/2,Alex-Panthen,cream,,official_eda,299,duplicate_char case_mix,form:crm dose:1/2,2
+heldout-000097,heldout,FIOX1AB 20 MGTAB 2 X 2,Finoxlab 20 mg,tablet,,official_eda,4265,char_to_digit delete_char,form:tab dose:2 x 2,2
+heldout-000098,heldout,Kap3cct,Kapect,suspension,,official_eda,5689,char_to_digit duplicate_char,,2
+heldout-000107,heldout,"lipiitor, tab. 20mg",Lipitor,tablet,20MG,community,1588,dot_noise duplicate_char,form:tab. strength:20MG,2
+heldout-000109,heldout,CIP RA-PRO 10 m6 tabs 1-0-1,CIPRA-PRO 10 mg,tablet,,official_eda,2212,char_to_digit split_word,form:tabs dose:1-0-1,2
+heldout-000110,heldout,Lergicare5Mg/Rnl,Lergicare 5mg/ml,drops,,official_eda,6068,pair_swap merge_words,,2
+heldout-000123,heldout,STROKVO1D 5 MG TABS 1/2 10,Strokvoid 5 mg,tablet,,official_eda,10023,char_to_digit case_mix,form:tabs dose:1/2 count:10,2
+heldout-000126,heldout,Fosprrilat 0.5M 2X1 10,Fosprilat 0.5mcg,capsule,,official_eda,4487,truncate_tail duplicate_char,dose:2x1 count:10,2
+heldout-000129,heldout,ADWINUPIR CAPS X2,Adwinupir,capsule,,official_eda,209,char_to_digit digit_to_letter,form:caps dose:x2,2
+heldout-000130,heldout,Cholerosee10Mg Tab. 1 X 2,Cholerose 10mg,tablet,,official_eda,2155,merge_words duplicate_char,form:tab. dose:1 x 2,2
+heldout-000133,heldout,"Ceftriaoxne-Eva, Vial X2",Ceftriaxone-Eva,injection,250MG,community,842,dot_noise swap_adjacent,form:vial dose:x2,2
+heldout-000134,heldout,Megaprazol. Vial 20,Megaprazole,injection,20MG,community,1136,truncate_tail dot_noise,form:vial count:20,2
+heldout-000137,heldout,Cefaxtrez. vial 2x1,Cefaxotrez,injection,500MG,community,834,dot_noise delete_char,form:vial dose:2x1,2
+heldout-000139,heldout,CEFARLNE 21,CEFADRINE,suspension,,official_eda,1885,pair_swap delete_char,count:21,2
+heldout-000140,heldout,ROSUVASTATIN-0CTOBER .PHARMA 10MG TAB. 1-0-1,Rosuvastatin-October Pharma 10mg,tablet,,official_eda,9272,char_to_digit dot_noise,form:tab. dose:1-0-1,2
+heldout-000142,heldout,Relaxospa Sm 3O Mg 1-0-1,Relaxospasm 30 mg,capsule,,official_eda,8986,split_word digit_to_letter,dose:1-0-1,2
+heldout-000144,heldout,FUTATREAAT TABS 250MG 1 X 2,Futatreat,tablet,250MG,community,2660,duplicate_char case_mix,form:tabs strength:250MG dose:1 x 2,2
+heldout-000148,heldout,CATAAFA SACH 5OMG,Catafast,sachet,50MG,community,185,truncate_tail duplicate_char,form:sach strength:5Omg,2
+heldout-000153,heldout,LEBAETO TABS 2 X 2,Lebactovo,tablet,,official_eda,6024,truncate_tail pair_swap,form:tabs dose:2 x 2,2
+heldout-000157,heldout,DI4NORRNAL 2 X 2,DIANORMAL,tablet,,official_eda,3144,char_to_digit pair_swap,dose:2 x 2,2
+heldout-000158,heldout,inza amp a4s,Inzad,injection,,official_eda,5480,dot_noise truncate_tail,form:amp debris:a4s,2
+heldout-000159,heldout,Ga baverona 400 .mg,Gabaverona 400 mg,capsule,,official_eda,4603,dot_noise split_word,,2
+heldout-000163,heldout,Mefrozole .500 mg tab. x2,Metrozole 500 mg,tablet,,official_eda,6879,pair_swap dot_noise,form:tab. dose:x2,2
+heldout-000165,heldout,RACECAYORO 30MG. SUSP,Racecayoro 30mg,suspension,,official_eda,8849,case_mix dot_noise,form:susp,2
+heldout-000166,heldout,EFFETCURIN 80M TABS 1*2 10,Effecturin 80mg,tablet,,official_eda,3558,delete_char swap_adjacent,form:tabs dose:1*2 count:10,2
+heldout-000167,heldout,FOSAVANCCE 1X3 S.A,Fosavance,tablet,,official_eda,4485,duplicate_char case_mix,dose:1x3 debris:S.A,2
+heldout-000171,heldout,LACTULOSEHEK SYP 1/2 I,LACTULOSE HEK,syrup,,official_eda,5936,merge_words case_mix,form:syp dose:1/2 debris:I,2
+heldout-000173,heldout,AVPAROVA SC 300MG/10MG TAB 2 X 2 F2,Avaprovasc 300mg/10mg,tablet,,official_eda,1075,split_word swap_adjacent,form:tab dose:2 x 2 debris:f2,2
+heldout-000174,heldout,CONETTEARS DROPS 1X2 24,Cornetears,drops,,official_eda,2614,duplicate_char delete_char,form:drops dose:1x2 count:24,2
+heldout-000175,heldout,cetacorige5t syp 2 x 2,Cetacongest,syrup,,official_eda,2081,pair_swap char_to_digit,form:syp dose:2 x 2,2
+heldout-000180,heldout,PARAGE5IC ABBY 30,Paragesic Baby,suspension,,official_eda,8165,char_to_digit swap_adjacent,count:30,2
+heldout-000189,heldout,Hydrocorttisone As S0Dium Succinate,Hydrocortisone as Sodium Succinate,infusion,,official_eda,5229,char_to_digit duplicate_char,,2
+heldout-000002,heldout,Paloriotrno 1 X 3,Palonotron,infusion,,official_eda,8083,case_mix pair_swap swap_adjacent,dose:1 x 3,3
+heldout-000003,heldout,DEC LOPH,Declophen,drops,0.1%,community,241,delete_char split_word truncate_tail,,3
+heldout-000010,heldout,ERECTAMXA TAB 1*2,Erectamax,tablet,,official_eda,3883,char_to_digit swap_adjacent digit_to_letter,form:tab dose:1*2,3
+heldout-000017,heldout,"Tam5Uli, Cap",TAMSULIN,capsule,,official_eda,10223,truncate_tail char_to_digit dot_noise,form:cap,3
+heldout-000018,heldout,ren7esa tabs 150mg 15,Rentensar,tablet,150MG,community,1828,truncate_tail char_to_digit delete_char,form:tabs strength:150mg count:15,3
+heldout-000020,heldout,cO6H REst N 1/2 -,Cough Rest N,syrup,,official_eda,2641,char_to_digit delete_char case_mix,dose:1/2 debris:-,3
+heldout-000022,heldout,PRESSVA TAB 2 X 2,Pressval,tablet,,official_eda,8563,duplicate_char char_to_digit truncate_tail,form:tab dose:2 x 2,3
+heldout-000027,heldout,ALBUSSTIX D 32/1Z.5 mg.,ALBUSTIX D 32/12.5 mg,tablet,,official_eda,263,dot_noise digit_to_letter duplicate_char,,3
+heldout-000033,heldout,AML ODIPIN TAB.1OMG,Amlodipine,tablet,10MG,community,1733,split_word case_mix truncate_tail,form:tab. strength:1OMG,3
+heldout-000036,heldout,PK-MRE.200MG/500ML 1/2,PK-MERZ 200mg/500ml,infusion,,official_eda,8417,dot_noise swap_adjacent delete_char,dose:1/2,3
+heldout-000040,heldout,Di Clac 150M Id Tabs 30,DICLAC 150mg ID,tablet,,official_eda,3173,delete_char split_word case_mix,form:tabs count:30,3
+heldout-000042,heldout,Vilagloorn 1O .Mg Tabs,vilagloom 10 mg,tablet,,official_eda,11137,digit_to_letter dot_noise pair_swap,form:tabs,3
+heldout-000043,heldout,ULTRAGRISEOUFLVIN. TABS 1-0-1,Ultragriseofulvin,tablet,,official_eda,10785,case_mix swap_adjacent dot_noise,form:tabs dose:1-0-1,3
+heldout-000050,heldout,Pentastat1n20 mg.tab,Pentastatin 20 mg,tablet,,official_eda,8256,char_to_digit dot_noise merge_words,form:tab,3
+heldout-000051,heldout,Thron Rbo Tab.,Thrombo,tablet,75MG,community,1934,pair_swap swap_adjacent split_word,form:tab.,3
+heldout-000052,heldout,Sodium Chloride Injecton USP202A,Sodium Chloride Injection USP 2024,infusion,,official_eda,9724,merge_words digit_to_letter delete_char,,3
+heldout-000058,heldout,DE CLLOPHEN 50 MG TAB,DECLOPHEN 50 mg,tablet,,official_eda,2899,duplicate_char split_word case_mix,form:tab,3
+heldout-000062,heldout,Nirofurin4l. susp.220mg/5ml 2 x 2,Nitrofurinal,suspension,220MG/5ML,community,1425,dot_noise delete_char char_to_digit,form:susp. strength:220mg/5ml dose:2 x 2,3
+heldout-000063,heldout,CEPOREX 2S0MG/5ML SUSPCNSIO SUSP 15,CEPOREX 250mg/5ml suspension,suspension,,official_eda,2057,digit_to_letter truncate_tail pair_swap,form:susp count:15,3
+heldout-000072,heldout,Betasoti 160 tab. x2,Betasotal 160 mg,tablet,,official_eda,1333,delete_char pair_swap truncate_tail,form:tab. dose:x2,3
+heldout-000073,heldout,OTAA drops,OTAL,drops,,official_eda,7973,pair_swap delete_char duplicate_char,form:drops,3
+heldout-000086,heldout,OxYm3 ria ..,OXYMERIA,mouthwash,,official_eda,8034,char_to_digit split_word case_mix,debris:..,3
+heldout-000093,heldout,Leeve Tab. 15,Levepex,tablet,750MG,community,2686,delete_char truncate_tail swap_adjacent,form:tab. count:15,3
+heldout-000094,heldout,Calmiperastine4.Amgg Tab -,Calmiperastine 4.4mg,tablet,,official_eda,1717,duplicate_char merge_words digit_to_letter,form:tab debris:-,3
+heldout-000111,heldout,HICLLILIN SUSP,Hicillin,suspension,125MG/5ML,community,403,swap_adjacent case_mix duplicate_char,form:susp,3
+heldout-000112,heldout,Di Abefles Tab 20,Diabetless,tablet,4MG,community,1472,split_word pair_swap truncate_tail,form:tab count:20,3
+heldout-000114,heldout,Seroxatcr 2S Mgtab 1-0-1 15,Seroxat CR 25 mg,tablet,,official_eda,9532,merge_words digit_to_letter case_mix,form:tab dose:1-0-1 count:15,3
+heldout-000116,heldout,SwIxfObRa drops 2x1,Swixtobram,drops,,official_eda,10130,case_mix truncate_tail pair_swap,form:drops dose:2x1,3
+heldout-000118,heldout,"Glimct,F0Rte Tab",GLIMET FORTE,tablet,,official_eda,4818,char_to_digit pair_swap dot_noise,form:tab,3
+heldout-000120,heldout,TEN PRENDO 5RNG. TAB,Tenprendo 5mg,tablet,,official_eda,10353,split_word dot_noise pair_swap,form:tab,3
+heldout-000138,heldout,MELAC RYST E MMGTAB Z.A4.S,Melacryst 3 mg,tablet,,official_eda,6687,split_word digit_to_letter duplicate_char,form:tab debris:z.a4.s,3
+heldout-000145,heldout,atrcaurium. 1-0-1,ATRACURIUM,infusion,,official_eda,1019,swap_adjacent case_mix dot_noise,dose:1-0-1,3
+heldout-000146,heldout,casodextab 1 x 3,CASODEX,tablet,,official_eda,1857,case_mix split_word merge_words,form:tab dose:1 x 3,3
+heldout-000151,heldout,aiadoxem.susp. 1 x 3,AIADOXIME,suspension,,official_eda,240,swap_adjacent delete_char dot_noise,form:susp. dose:1 x 3,3
+heldout-000156,heldout,NOVRASEE TAB.SMG,Norvasc,tablet,5MG,community,1746,pair_swap swap_adjacent duplicate_char,form:tab. strength:SMG,3
+heldout-000177,heldout,Ereccta lis 5 m6 tab.,Erectalis 5 mg,tablet,,official_eda,3882,split_word char_to_digit duplicate_char,form:tab.,3
+heldout-000178,heldout,empacyr 1o/5 m tabs,Empacyrl 10/5 mg,tablet,,official_eda,3686,truncate_tail digit_to_letter delete_char,form:tabs,3
+heldout-000182,heldout,Zoci1Lin4Gm/O.5Gm 15 O,Zocillin 4gm/0.5gm,infusion,,official_eda,11622,merge_words char_to_digit digit_to_letter,count:15 debris:O,3
+heldout-000186,heldout,Garimoti Tab.,GANAMOTIL,tablet,,official_eda,4618,truncate_tail delete_char pair_swap,form:tab.,3
+heldout-000192,heldout,Urosc Hoi Caps 1/2,URSOCHOL,capsule,,official_eda,10884,split_word swap_adjacent pair_swap,form:caps dose:1/2,3
+heldout-000193,heldout,LYRC CAPS 50MG 1X2,Lyrica,capsule,50MG,community,2622,truncate_tail delete_char case_mix,form:caps strength:50MG dose:1x2,3
+heldout-000202,heldout,DUAALNRO TAB.,Dualnorm,tablet,,official_eda,3435,truncate_tail swap_adjacent duplicate_char,form:tab.,3
+heldout-000204,heldout,Proottix Tab 1X2,Protofix,tablet,40MG,community,1200,case_mix swap_adjacent pair_swap,form:tab dose:1x2,3
+heldout-000209,heldout,FORMCIANA 5O/1000 M 24,Formicana 50/1000 mg,tablet,,official_eda,4451,swap_adjacent truncate_tail digit_to_letter,count:24,3
+heldout-000211,heldout,PANNX DLARREX SUSP. 200MG/5ML,Panax Diarrex,suspension,200MG/5ML,community,1427,duplicate_char pair_swap delete_char,form:susp. strength:200MG/5ML,3
+heldout-000212,heldout,GLCUOPH AGE TAB,GLUCOPHAGE,tablet,,official_eda,4889,split_word case_mix swap_adjacent,form:tab,3
+heldout-000220,heldout,Kev0Rkr 500Mg,Kevork,tablet,500MG,community,731,char_to_digit duplicate_char swap_adjacent,strength:500MG,3
+heldout-000230,heldout,Shalg4T Caps 21,Shalgaten,capsule,300MG,community,2573,char_to_digit truncate_tail case_mix,form:caps count:21,3
+heldout-000232,heldout,EMPACOZA TRI0 25/5/1O00MG,Empacoza Trio 25/5/1000 mg,tablet,,official_eda,3685,char_to_digit digit_to_letter merge_words,,3
+heldout-000239,heldout,Ga Tsrofait®1G Tab.,Gastrofait® 1g,tablet,,official_eda,4663,merge_words split_word swap_adjacent,form:tab.,3
+heldout-000243,heldout,ATROOPIRI AMP X2,ATROPINE,injection,,official_eda,1020,pair_swap truncate_tail duplicate_char,form:amp dose:x2,3
+heldout-000249,heldout,Mucot4R Syr 15Mg/5Ml Z A4 S,Mucofar,syrup,15MG/5ML,community,2351,case_mix char_to_digit pair_swap,form:syr strength:15mg/5ml debris:Z A4 S,3
+heldout-000260,heldout,"Mepa5pasrnin, tab.",Mepaspasmin,tablet,,official_eda,6757,dot_noise pair_swap char_to_digit,form:tab.,3
+heldout-000265,heldout,METRO BAd 2 x 2,Metrobadr,infusion,,official_eda,6848,split_word case_mix truncate_tail,dose:2 x 2,3
+heldout-000275,heldout,MEDVIATZ 3NCAPS 15,MEDVITAZEN,capsule,,official_eda,6660,char_to_digit swap_adjacent split_word,form:caps count:15,3
+heldout-000283,heldout,MEOAR1 AMP 1 X 3,MEMORAL,injection,,official_eda,6726,delete_char char_to_digit swap_adjacent,form:amp dose:1 x 3,3
+heldout-000287,heldout,Glaptvi1A Plus50/1000 Mg 1/2,Glaptivia Plus 50/1000 mg,tablet,,official_eda,4772,char_to_digit swap_adjacent merge_words,dose:1/2,3
+heldout-000289,heldout,FENISTIL GEL,Fenistil,gel,,official_eda,4198,case_mix split_word merge_words,form:gel,3
+heldout-000291,heldout,STOPADOL .JJOI OINTMENT 1*2 24 Z.A4.S,Stopadol Joint,ointment,650MG,community,84,dot_noise duplicate_char truncate_tail,form:ointment dose:1*2 count:24 debris:z.a4.s,3
+heldout-000294,heldout,soesteddiri tabs 30,Sogestedin,tablet,,official_eda,9752,delete_char pair_swap duplicate_char,form:tabs count:30,3
+heldout-000301,heldout,ti zyl amg fab. 10,TIZYL 4mg tab.,tablet,,official_eda,10506,pair_swap digit_to_letter split_word,count:10,3
+heldout-000303,heldout,CIRAAM AX TAB.,CIPRAMAX,tablet,,official_eda,2217,duplicate_char split_word delete_char,form:tab.,3
+heldout-000305,heldout,TROPIRESTEN 2MG/2MLL.,Tropiresten 2mg/2ml,infusion,,official_eda,10717,case_mix duplicate_char dot_noise,,3
+heldout-000324,heldout,keotprofen-cva.pharma tabs,Ketoprofen-Eva Pharma,tablet,,official_eda,5834,swap_adjacent dot_noise pair_swap,form:tabs,3
+heldout-000326,heldout,SYCOSAPIINE S GM TAB. 1 X 3,Sycosapine 5 mg,tablet,,official_eda,10136,duplicate_char digit_to_letter swap_adjacent,form:tab. dose:1 x 3,3
+heldout-000329,heldout,gold en efrr syr z.a4.s,Golden Fer,syrup,,official_eda,4959,split_word duplicate_char swap_adjacent,form:syr debris:z.a4.s,3
+heldout-000333,heldout,LARYPR. TABS 1/2,LARYPRO,tablet,,official_eda,5995,swap_adjacent dot_noise delete_char,form:tabs dose:1/2,3
+heldout-000334,heldout,SUGARFALLEMG TAB.TAB. I,SUGARFALL 3mg tab.,tablet,,official_eda,10036,digit_to_letter case_mix merge_words,form:tab. debris:I,3
+heldout-000337,heldout,SaTeNAfIL 10O rNg tab,Satenafil 100 mg,tablet,,official_eda,9407,pair_swap case_mix digit_to_letter,form:tab,3
+heldout-000342,heldout,Methotre xat cewe tabs,Methotrexat Ebewe,tablet,,official_eda,6817,pair_swap delete_char split_word,form:tabs,3
+heldout-000347,heldout,"Linc0Wya, Vial",Lincoway,injection,,official_eda,6247,char_to_digit dot_noise swap_adjacent,form:vial,3
+heldout-000351,heldout,SILD3N 25 M. TABS 1X2,SILDEN 25 mg,tablet,,official_eda,9599,char_to_digit dot_noise delete_char,form:tabs dose:1x2,3
+heldout-000365,heldout,Tal2 enna 1 mg. 1x3 8,Talzenna 1 mg,capsule,,official_eda,10209,split_word char_to_digit dot_noise,dose:1x3 debris:8,3
+heldout-000366,heldout,"Averotliia,zide 5/12.5/20 mg tabs",Averothiazide 5/12.5/20 mg,tablet,,official_eda,1091,split_word dot_noise pair_swap,form:tabs,3
+heldout-000368,heldout,LINGALABSPLU TAB. 1 X 2 /,Lingalabs plus,tablet,,official_eda,6263,dot_noise merge_words truncate_tail,form:tab. dose:1 x 2 debris:/,3
+heldout-000061,heldout,Geoe Nad Plus Tab 21,GEOCAND plus,tablet,,official_eda,4733,split_word case_mix swap_adjacent pair_swap,form:tab count:21,4
+heldout-000064,heldout,FUSIDICAEID. GEL X2,Fusidic Acid,gel,2% + 15GM,community,3021,merge_words dot_noise case_mix pair_swap,form:gel dose:x2,4
+heldout-000071,heldout,Dutaximn 55O mg.,Dufaximin 550 mg,tablet,,official_eda,3442,delete_char pair_swap digit_to_letter dot_noise,,4
+heldout-000101,heldout,NEW-D4V 457MG/5. SUSP,NEW-CLAV 457mg/5ml,suspension,,official_eda,7464,truncate_tail char_to_digit pair_swap dot_noise,form:susp,4
+heldout-000103,heldout,CEFTRIAXNC- EVAPHARMA 1INJ 30,Ceftriaxone - Evapharma 1gm,injection,,official_eda,1994,truncate_tail delete_char merge_words pair_swap,form:inj count:30,4
+heldout-000183,heldout,Zom Te.,Zometa,infusion,,official_eda,11661,truncate_tail dot_noise split_word swap_adjacent,,4
+heldout-000188,heldout,Domperidorie. Tab 1 X 2 15,Domperidone,tablet,10MG,community,1300,split_word pair_swap merge_words dot_noise,form:tab dose:1 x 2 count:15,4
+heldout-000227,heldout,OLRNEB0RG PLS TABS 1*2,Olmeborg Plus,tablet,,official_eda,7781,char_to_digit swap_adjacent pair_swap truncate_tail,form:tabs dose:1*2,4
+heldout-000281,heldout,GABP AENT600MG 1/2,Gabapentin,tablet,600MG,community,2538,swap_adjacent case_mix truncate_tail split_word,strength:600MG dose:1/2,4
+heldout-000302,heldout,Ceftir4 Xone 250 M Inj 1-0-1 T2,CEFTRIAXONE 250 mg,injection,,official_eda,2004,split_word truncate_tail char_to_digit swap_adjacent,form:inj dose:1-0-1 debris:t2,4
+heldout-000313,heldout,CANEFS 3N CREAM 1% 1*2 8,Canesten,cream,1% + 20GM,community,2985,swap_adjacent pair_swap char_to_digit split_word,form:cream strength:1% dose:1*2 debris:8,4
+heldout-000319,heldout,Varcnit rat tab. 1 x 2 x2,Varenitrate,tablet,,official_eda,10972,split_word dot_noise truncate_tail pair_swap,form:tab. dose:1 x 2 debris:x2,4
+heldout-000344,heldout,Cerebr1Ne.40Cap 1*2 24 ..,Cerebrine 40mg,capsule,,official_eda,2061,truncate_tail dot_noise merge_words char_to_digit,form:cap dose:1*2 count:24 debris:..,4
+heldout-000358,heldout,"Clear,ir ®10 rn6 tabs 2x1",Clear air ®10 mg,tablet,,official_eda,2350,char_to_digit dot_noise pair_swap delete_char,form:tabs dose:2x1,4
+heldout-000383,heldout,SL 3EP-AD 10 M,Sleep-aid 10 mg,tablet,,official_eda,9659,delete_char split_word truncate_tail char_to_digit,,4
+heldout-000450,heldout,Lep5yilef 8O0 m 1 x 3,Lepsylief 800 mg,tablet,,official_eda,6053,char_to_digit swap_adjacent digit_to_letter truncate_tail,dose:1 x 3,4
+heldout-000452,heldout,CA RIVAALN 6.25/7.5MG TAB. 10 I,Carivalan 6.25/7.5mg,tablet,,official_eda,1837,duplicate_char split_word delete_char swap_adjacent,form:tab. count:10 debris:I,4
+heldout-000474,heldout,ibuprofen-.db k pharma 400m gg tabs 20,Ibuprofen- D B K Pharma 400mg,tablet,,official_eda,5305,dot_noise duplicate_char split_word merge_words,form:tabs count:20,4
+heldout-000519,heldout,Pacl itaxe WECAN 300mg/50m 24,Paclitaxel WECAN 300mg/50ml,infusion,,official_eda,8061,dot_noise truncate_tail delete_char split_word,count:24,4
+heldout-000529,heldout,som anforxe. tabs,Somantorex,tablet,,official_eda,9789,pair_swap dot_noise swap_adjacent split_word,form:tabs,4
+heldout-000562,heldout,SUNI7IN IB LIXAL ® 25 MG CAP 1-0-1,Sunitinib Hexal ® 25 mg,capsule,,official_eda,10062,split_word delete_char pair_swap char_to_digit,form:cap dose:1-0-1,4
+heldout-000572,heldout,DOIIPRA. TAB. IGM 30,Doliprane,tablet,1GM,community,23,swap_adjacent pair_swap truncate_tail dot_noise,form:tab. strength:Igm count:30,4
+heldout-000578,heldout,"REAGIIA A.5,G",Reagila 4.5 mg,capsule,,official_eda,8944,pair_swap delete_char dot_noise digit_to_letter,,4
+heldout-000691,heldout,"PSYU EL XR 20O MG, TABS 1X3",Psyquel XR 200 mg,tablet,,official_eda,8726,delete_char dot_noise digit_to_letter split_word,form:tabs dose:1x3,4
+heldout-000693,heldout,Simethicone Emulsion .Usspa2 Drops 2X1 ..,Simethicone emulsion USP 42,drops,,official_eda,9621,digit_to_letter duplicate_char dot_noise merge_words,form:drops dose:2x1 debris:..,4
+heldout-000710,heldout,INTXIFERAAI 15,Intoxiferal,infusion,,official_eda,5469,case_mix pair_swap duplicate_char delete_char,count:15,4
+heldout-000716,heldout,AN GIOBIOCK MO. TAB. 15OMG 24,Angioblock Mono,tablet,150MG,community,1809,truncate_tail pair_swap dot_noise split_word,form:tab. strength:15OMG count:24,4
+heldout-000723,heldout,"EXOSPAT 50 MG,TAB. 10",Exospast 50 mg,tablet,,official_eda,4055,split_word merge_words delete_char dot_noise,form:tab. count:10,4
+heldout-000767,heldout,karbalta 30caps 1*2,Karbalta 30mg,capsule,,official_eda,5696,case_mix digit_to_letter truncate_tail char_to_digit,form:caps dose:1*2,4
+heldout-000785,heldout,PRAZOLOSAB 2OGTAB. 1-0-1,Prazolosab 20 mg,tablet,,official_eda,8509,merge_words case_mix delete_char digit_to_letter,form:tab. dose:1-0-1,4
+heldout-000806,heldout,WIZNOXI 6O RNG TAB. X2,Winzoxib 60 mg,tablet,,official_eda,11404,swap_adjacent digit_to_letter delete_char pair_swap,form:tab. dose:x2,4
+heldout-000809,heldout,cip ro 750g tab,Cipro 750 mg,tablet,,official_eda,2221,delete_char case_mix split_word merge_words,form:tab,4
+heldout-000810,heldout,"STATURI C40 MG,TAB",Staturic 40 mg,tablet,,official_eda,9931,merge_words split_word case_mix dot_noise,form:tab,4
+heldout-000816,heldout,Vasocontrl Plvs 5/25 Mg Tabs,Vasocontrol plus 5/25 mg,tablet,,official_eda,10986,char_to_digit pair_swap delete_char digit_to_letter,form:tabs,4
+heldout-000824,heldout,Vannco Gut 50O 2X1,Vancogut 500mg,infusion,,official_eda,10938,digit_to_letter truncate_tail split_word duplicate_char,dose:2x1,4
+heldout-000829,heldout,EA7AQUI. TAB 1*2 10,Eastaquin,tablet,,official_eda,3506,truncate_tail delete_char dot_noise char_to_digit,form:tab dose:1*2 count:10,4
+heldout-000884,heldout,dOaSpR4Y spray,DOLASPRAY,spray,,official_eda,3317,case_mix pair_swap delete_char char_to_digit,form:spray,4
+heldout-000891,heldout,Anaprr4Mien50Mg Tab 30,ANAPRAMINE 50mg,tablet,,official_eda,599,merge_words duplicate_char char_to_digit swap_adjacent,form:tab count:30,4
+heldout-000905,heldout,CEFZIM500 MM6 INJ,Cefzim 500 mg,injection,,official_eda,2027,merge_words case_mix char_to_digit duplicate_char,form:inj,4
+heldout-000917,heldout,"winoz xib 30 mg,tab. 2x1 z a4 s",Winzoxib 30 mg,tablet,,official_eda,11403,split_word case_mix dot_noise swap_adjacent,form:tab. dose:2x1 debris:Z A4 S,4
+heldout-000936,heldout,XIHRON3,Xithrone,tablet,500MG,community,601,delete_char split_word char_to_digit merge_words,,4
+heldout-000955,heldout,ALBUUS7X D 1G/12.5 mg 1 x 3,ALBUSTIX D 16/12.5 mg,tablet,,official_eda,262,digit_to_letter delete_char char_to_digit duplicate_char,dose:1 x 3,4
+heldout-000965,heldout,LACTATEDRI NGER'S - MUP.,Lactated Ringer's - MUP,infusion,,official_eda,5921,case_mix dot_noise split_word merge_words,,4
+heldout-000969,heldout,Vardinacare.1Omgg Tabs 1 X 2,Vardinacare 10mg,tablet,,official_eda,10968,dot_noise merge_words digit_to_letter duplicate_char,form:tabs dose:1 x 2,4
+heldout-000981,heldout,PIFM4S X2,Pimfast,infusion,,official_eda,8369,dot_noise truncate_tail char_to_digit swap_adjacent,dose:x2,4
+heldout-000983,heldout,Sunseeiz75O Tabs,Sunseiz 750 mg,tablet,,official_eda,10091,merge_words digit_to_letter truncate_tail duplicate_char,form:tabs,4
+heldout-001009,heldout,CAPOTRIL S0 G. TAB,CAPOTRIL 50 mg,tablet,,official_eda,1769,dot_noise delete_char case_mix digit_to_letter,form:tab,4
+heldout-001011,heldout,GLUCO LIPPTIN M XR 5 MG/100 MG 1X2,Glucoliptin M XR 5 mg/1000 mg,tablet,,official_eda,4887,duplicate_char digit_to_letter delete_char split_word,dose:1x2,4
+heldout-001043,heldout,WE1GA ZOLC,Welgazole,capsule,,official_eda,11366,case_mix split_word char_to_digit pair_swap,,4
+heldout-001047,heldout,ASMAKA5T.PAEDIATR SACH 30,Asmakast Paediatric,sachet,4MG,community,2128,dot_noise delete_char truncate_tail char_to_digit,form:sach count:30,4
+heldout-001065,heldout,viaau ga 25 mg tab.,Viavag 25 mg,tablet,,official_eda,11123,split_word duplicate_char swap_adjacent pair_swap,form:tab.,4
+heldout-001067,heldout,VIR UST4T 80OO MGTAB.,Virustat 800 mg,tablet,,official_eda,11187,char_to_digit split_word digit_to_letter duplicate_char,form:tab.,4
+heldout-001069,heldout,zeiaag 1x2,Zelagap,drops,,official_eda,11556,char_to_digit digit_to_letter truncate_tail swap_adjacent,dose:1x2,4
+heldout-001110,heldout,Ragitvoak A Mg / 2,Ragitovak 4 mg / 2 ml,infusion,,official_eda,8854,digit_to_letter pair_swap swap_adjacent truncate_tail,,4
+heldout-001124,heldout,Exosiyrl1c 25O mtabs,Exosirylic 250 mg,tablet,,official_eda,4053,truncate_tail digit_to_letter char_to_digit swap_adjacent,form:tabs,4
+heldout-001126,heldout,"enddometrin 100mg vaginal tablets, 1 x 2",ENDOMETRIN 100mg vaginal tablets,vaginal,,official_eda,3708,dot_noise split_word merge_words duplicate_char,dose:1 x 2,4
+heldout-001141,heldout,Varoxab Ri. Tab. 10Mg 2 X 2,Varoxaban,tablet,10MG,community,1969,pair_swap split_word delete_char dot_noise,form:tab. strength:10MG dose:2 x 2,4
+heldout-001168,heldout,"OFRAMX 5O0 MG,",Oframax 500mg,injection,,official_eda,7738,delete_char split_word digit_to_letter dot_noise,,4
+heldout-001194,heldout,ZOXIDEL 500 M 15,Zoxidel 500 mg,infusion,,official_eda,11679,merge_words case_mix split_word delete_char,count:15,4
+heldout-001218,heldout,SIRIUGL AIR® 10 MG TAB 1X3,Singulair® 10 mg,tablet,,official_eda,9636,case_mix pair_swap split_word swap_adjacent,form:tab dose:1x3,4
+heldout-001254,heldout,"PYRA,ACTITAS TAB. 500MG Z A4 S",Pyral Actifast,tablet,500MG,community,75,dot_noise truncate_tail delete_char pair_swap,form:tab. strength:500mg debris:Z A4 S,4
+heldout-001263,heldout,NAT-CLROTINIB I50 MG TAB. 2X1,Nat-Erlotinib 150 mg,tablet,,official_eda,7295,case_mix digit_to_letter pair_swap swap_adjacent,form:tab. dose:2x1,4
+heldout-001264,heldout,Milnav3Lia25,Milnavella 25mg,tablet,,official_eda,6945,char_to_digit truncate_tail pair_swap merge_words,,4
+heldout-001271,heldout,Clozzapcx 100 .Mgtab. 2X1,CLOZAPEX 100 mg,tablet,,official_eda,2406,pair_swap case_mix duplicate_char dot_noise,form:tab. dose:2x1,4
+heldout-001281,heldout,Ac 3Eczem Crm 2X1,Aceczema,cream,,official_eda,65,truncate_tail duplicate_char char_to_digit split_word,form:crm dose:2x1,4
+heldout-001303,heldout,GLUCOPHAGE. TAB. 500MG X2 20,Glucophage,tablet,500MG,community,1446,split_word merge_words case_mix dot_noise,form:tab. strength:500MG dose:x2 count:20,4
+heldout-001311,heldout,DURAZAWEEKLYY CAP 90MG 1 X 3,Durazac Weekly,capsule,90MG,community,2497,duplicate_char delete_char merge_words case_mix,form:cap strength:90MG dose:1 x 3,4
+heldout-001314,heldout,asp ocidpaediatri tabs 75mg,Aspocid Paediatric,tablet,75MG,community,352,truncate_tail split_word merge_words case_mix,form:tabs strength:75MG,4
+heldout-001334,heldout,ICLLU ISG 15MGTAB,Iclusig 15mg,tablet,,official_eda,5311,swap_adjacent duplicate_char split_word case_mix,form:tab,4
+heldout-001388,heldout,MellitofixI0 .rng tabs 1/2 S.A,Mellitofix 10 mg,tablet,,official_eda,6701,pair_swap dot_noise merge_words digit_to_letter,form:tabs dose:1/2 debris:S.A,4
+heldout-001421,heldout,"prav3ruitn, syp",Praverutin,syrup,,official_eda,8499,dot_noise swap_adjacent char_to_digit case_mix,form:syp,4
+heldout-001425,heldout,Voperpitarit80 Mg,Voprepitant 80 mg,capsule,,official_eda,11303,swap_adjacent pair_swap case_mix merge_words,,4
+heldout-001433,heldout,"PROFUUOL, CAP 10",Profusol,capsule,400MG,community,159,swap_adjacent dot_noise duplicate_char delete_char,form:cap count:10,4
+heldout-001437,heldout,CI DOCETNIE250 M CAPS 2X1,CIDOCETINE 250 mg,capsule,,official_eda,2178,truncate_tail split_word merge_words swap_adjacent,form:caps dose:2x1,4
+heldout-001449,heldout,TRI0-GA ST CAPS 1 X 3,Trio-gast,capsule,,official_eda,10671,duplicate_char char_to_digit split_word truncate_tail,form:caps dose:1 x 3,4

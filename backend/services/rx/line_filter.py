@@ -96,6 +96,21 @@ INSTRUCTION_START_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Arabic page furniture: the hospital or clinic name, the department, the
+# doctor's title, the address and the phone. A line with one of these words and
+# no dose on it is never a medicine; on an Arabic page it is the whole header.
+ARABIC_FURNITURE_RE = re.compile(
+    r"مستشف[ىي]|مستوصف|عياد[هة]|مركز|صيدلي[هة]|معمل|مختبر|تحاليل|"
+    r"قسم|وحده|إدارة|اداره|هيئ[هة]|نقاب[هة]|وزار[هة]|تأمين|تامين|شركه|شركة|"
+    r"دكتور|دكتورة|أ\.?د|ا\.?د|طبيب|الطبيب|استاذ|أستاذ|"
+    r"شارع|ش\.|طريق|ميدان|برج|عمار[هة]|الدور|الطابق|"
+    r"تليفون|تليفونات|هاتف|موبايل|جوال|فاكس|بريد|"
+    r"القاهره|القاهرة|الجيزه|الجيزة|الاسكندري[هة]|الإسكندري[هة]"
+)
+
+# A line before the Rx marker that carries no dose at all is the page header,
+# whatever words it uses. This is the fallback for a name the OCR garbled, such
+# as "د. نورهان عادل" read as "ل نورهان عادل".
 MIN_NAME_LETTERS = 2
 
 
@@ -181,6 +196,11 @@ def classify_line(line: str, patient_hints: list[set[str]] | None = None) -> dic
     if RX_MARKER_RE.match(text):
         return {"raw": raw, "kind": "rx_marker", "reason": "the Rx block marker"}
 
+    if ARABIC_FURNITURE_RE.search(text) and not (
+        normalize.strengths(text) or normalize.forms(text)
+    ):
+        return {"raw": raw, "kind": "doctor", "reason": "Arabic letterhead or clinic furniture"}
+
     if DOCTOR_RE.search(text) and not normalize.name_tokens(text):
         return {"raw": raw, "kind": "doctor", "reason": "letterhead or doctor line"}
 
@@ -205,7 +225,24 @@ def classify_lines(text: str, patient_names: list[str] | None = None) -> list[di
         tokens = {token for token in normalize.tokens(name) if len(token) >= 3}
         if tokens:
             hints.append(tokens)
-    return [classify_line(line, hints) for line in lines]
+    labelled = [classify_line(line, hints) for line in lines]
+
+    # On a page with an Rx marker, everything above it that carries no dose is
+    # furniture: the hospital, the department, the doctor, the address. The
+    # marker is what tells the two blocks apart when the words do not.
+    marker = next(
+        (index for index, item in enumerate(labelled) if item["kind"] == "rx_marker"),
+        None,
+    )
+    if marker:
+        for item in labelled[:marker]:
+            if item["kind"] != "medicine":
+                continue
+            if normalize.strengths(item["raw"]) or normalize.forms(item["raw"]):
+                continue
+            item["kind"] = "doctor"
+            item["reason"] = "page furniture above the Rx block"
+    return labelled
 
 
 def medicine_lines(text: str, patient_names: list[str] | None = None) -> list[dict]:

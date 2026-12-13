@@ -2,8 +2,8 @@
   "bands": {
     "high": {
       "cases": 9340,
-      "precision": 0.8478,
-      "right_product": 7918,
+      "precision": 0.8479,
+      "right_product": 7919,
       "share": 0.467
     },
     "low": {
@@ -33,7 +33,7 @@
       "cases": 2
     },
     "drops": {
-      "accuracy": 0.8742,
+      "accuracy": 0.8755,
       "cases": 779
     },
     "effervescent": {
@@ -135,7 +135,7 @@
   },
   "by_mode": {
     "arabic": {
-      "accuracy": 0.9167,
+      "accuracy": 0.9444,
       "cases": 36
     },
     "latin": {
@@ -145,7 +145,7 @@
   },
   "by_operator": {
     "arabic_variant": {
-      "accuracy": 0.8919,
+      "accuracy": 0.9459,
       "cases": 37
     },
     "case_mix": {
@@ -199,7 +199,7 @@
       "cases": 7573
     },
     "2": {
-      "accuracy": 0.7498,
+      "accuracy": 0.7499,
       "cases": 7718
     },
     "3": {
@@ -213,7 +213,7 @@
   },
   "by_tier": {
     "community": {
-      "accuracy": 0.7223,
+      "accuracy": 0.7226,
       "cases": 4145
     },
     "official_eda": {
@@ -223,14 +223,14 @@
   },
   "cases": 20000,
   "confident_subset": {
-    "cases": 8456,
+    "cases": 8457,
     "precision": 0.913,
-    "share": 0.4228
+    "share": 0.4229
   },
   "database": "data/roshtaty_medicines.db",
   "exact_row": {
     "accuracy": 0.5673,
-    "count": 11345
+    "count": 11346
   },
   "failure_examples": {
     "near_miss_brand": [
@@ -372,17 +372,17 @@
   "failures": {
     "near_miss_brand": 1188,
     "no_candidate": 6,
-    "wrong_drug": 1502,
+    "wrong_drug": 1501,
     "wrong_form": 702,
     "wrong_strength": 1289
   },
   "high_band_subset": {
     "cases": 9340,
-    "precision": 0.8478,
+    "precision": 0.8479,
     "share": 0.467
   },
   "needs_review": {
-    "count": 11544,
+    "count": 11543,
     "share": 0.5772
   },
   "no_candidate": 6,
@@ -391,11 +391,11 @@
   "python": "3.10.12",
   "right_brand": {
     "accuracy": 0.8652,
-    "count": 17304
+    "count": 17305
   },
   "right_product": {
     "accuracy": 0.7657,
-    "count": 15313
+    "count": 15314
   },
   "sample_seed": 424242,
   "sample_size": 0,

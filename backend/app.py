@@ -239,6 +239,11 @@ def extract_text_api():
                 "confidence": ocr_result["confidence"],
                 "word_count": ocr_result["word_count"],
                 "language": ocr_result["language"],
+                # "high" for a full page, "low" for a short page the reader is
+                # sure of (a slip with two or three medicines). Low means every
+                # line needs confirming, not that the reading is wrong.
+                "page_confidence": ocr_result.get("page_confidence", "high"),
+                "low_confidence": bool(ocr_result.get("low_confidence", False)),
                 "medicines": medicines,
                 "patient": parsed["patient"],
                 "processing_ms": round((time.perf_counter() - started) * 1000),

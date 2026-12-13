@@ -281,7 +281,8 @@ that brand can lose to a longer name that merely contains the span.
 ## The OCR reader on phone photos
 
 `ocr_images/` holds the two sample prescriptions plus five degraded versions of
-each, made by `backend/tools/build_ocr_eval_images.py`: rotated by 1.4 to 4.5
+each, and two sparse slips with three degraded versions each, made by
+`backend/tools/build_ocr_eval_images.py`: rotated by 1.4 to 4.5
 degrees, pushed into perspective, shot smaller than a scan, given a shadow
 across the page, blurred, grained and JPEG compressed. Fixed seed, so the same
 command always rebuilds the same set. Each image sits next to a sidecar with the
@@ -338,6 +339,33 @@ medicines. Two gates now stand between the page and the result:
   three letters or more.** Below that, `read_prescription` returns empty text and
   `readable: False`, and the API answers 422 "No readable text was found", which
   it already did for an empty page.
+
+A short page is not refused outright. A pharmacist writing two medicines on a
+blank slip is an ordinary prescription and it carries 3 to 6 words, so a page
+under the 12-word floor is read again at a lower one: 3 words, with the reader
+sure of what it has. The three outcomes are:
+
+| outcome | when | what comes back |
+| --- | --- | --- |
+| `page_confidence: "high"` | 12+ words survive | the reading, nothing flagged |
+| `page_confidence: "low"` | 3 to 11 words survive and mean line confidence is 75+ | the reading, every line with `needs_confirmation: true` |
+| `page_confidence: "none"` | fewer than 3 words, or the reader is not sure of them | `readable: False`, empty text, 422 from the API |
+
+The 75 is the middle of the gap between the two groups measured on this set: the
+printed slips come back at 93.8 to 95.8 mean line confidence, the handwritten
+page at 59. `low_confidence` on the page is the same thing as a boolean, for the
+interface.
+
+The sparse slip is a permanent case in the set (`sparse-slip-three`,
+`sparse-slip-two`), drawn by the builder: three or two medicine lines on a blank
+page with no letterhead, each in a clean, a flat, a tilted and an unevenly lit
+version. All eight read every line, at 93.8 to 95.8 confidence and a character
+error rate of 0.00, in about a second each. The two-line slip is the case that
+would have been refused: 3 words, 0.95 s, both medicines back.
+
+On the handwritten photo: `page_confidence: "none"` in English and in English
+plus Arabic, at both floors. 7 words survive in English and 4 in English plus
+Arabic, and neither carries the confidence the retry needs.
 
 Where the numbers come from, over 203 lines from the 12 evaluation images plus
 the handwritten page:

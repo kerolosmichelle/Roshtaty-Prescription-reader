@@ -7,7 +7,7 @@ Roshtaty reads a photo of a prescription and turns it into text plus a medicine 
 ## What you need
 
 - **Upload prescriptions:** Choose a file, drag and drop it, take a photo with the phone camera, or paste a screenshot with Ctrl + V. Supported formats include JPG, PNG, WEBP, BMP, and TIFF, with a maximum file size of 10 MB.
-- **Extract text from images:** OpenCV prepares the image for reading, and Tesseract OCR extracts the text. The application tries different image-processing approaches to improve the result.
+- **Extract text from images:** a phone photo is straightened, its lighting flattened, deskewed and enlarged before Tesseract reads it, more than once if the first pass is unsure; the best reading of each line is kept. How that was measured is in [`data/training/README.md`](data/training/README.md).
 - **Organize medicine details:** The parser identifies available information such as medicine name, strength, dosage form, dose, frequency, duration, and additional instructions.
 - **Read patient information:** When available and readable, the application can extract details such as the patient's name, age, prescription date, and doctor's name.
 - **Review scan results:** Each scan includes information such as OCR confidence, word count, number of medicines, and processing time.

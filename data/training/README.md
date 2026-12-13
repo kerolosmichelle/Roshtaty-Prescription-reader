@@ -248,3 +248,49 @@ read by Tesseract. The failure modes that remain are in
 `results/arabic_summary.md`: a name that is only in the official tier has no
 Arabic alias to match, and a line whose form word disagrees with every row of
 that brand can lose to a longer name that merely contains the span.
+
+## The OCR reader on phone photos
+
+`ocr_images/` holds the two sample prescriptions plus five degraded versions of
+each, made by `backend/tools/build_ocr_eval_images.py`: rotated by 1.4 to 4.5
+degrees, pushed into perspective, shot smaller than a scan, given a shadow
+across the page, blurred, grained and JPEG compressed. Fixed seed, so the same
+command always rebuilds the same set. Each image sits next to a sidecar with the
+text lines it contains.
+
+`backend/tools/evaluate_ocr.py` reads every image with the same
+`read_prescription` the API calls and reports lines detected, mean confidence,
+lines resolved (similarity 0.90 or better against the line the image contains)
+and character error rate.
+
+Results of the phone-photo pipeline, `ocr_baseline.json` against `ocr_new.json`:
+
+| | before | after |
+| --- | --- | --- |
+| lines resolved (of 150) | 92 (61.3%) | 94 (62.7%) |
+| medicine lines resolved (of 42) | 35 | 35 |
+| mean confidence, photos | 72.96 | 79.23 |
+| mean character error rate, photos | 0.28 | 0.28 |
+| mean seconds per page | 6.63 | 4.23 |
+| slowest page | 18.5 s | 8.3 s |
+
+Where it moved: confidence up about six points and the slowest pages more than
+halved, with the dim and shadowed pages improving most (32.0 to 54.2 and 37.7 to
+51.5 confidence). Where it did not: the number of lines read correctly, which
+was already close to the ceiling on these clean printed samples, and one tilted
+page read slightly worse.
+
+Which steps earned their place, measured one at a time on this set:
+
+| step | what it was worth | kept |
+| --- | --- | --- |
+| lighting flattening | 94 lines resolved with it, 91 without | yes |
+| denoise | 11 lines resolved on the three noisiest pages with it, 3 without | yes |
+| deskew | injected angle recovered to within 0.6 degrees on all ten photos, 0.0 on the clean scans | yes |
+| sharpen | +1 line, error rate 0.282 against 0.299, no time cost | yes |
+| upscale to 2600 px | reads better than the previous 1600 px cap, and the enlarged page is what the extra passes work on | yes |
+
+What this does not show: handwriting. Every image here is printed text, and the
+reader still reads a handwritten prescription badly. A handwriting number needs
+handwritten prescriptions with the text written out by hand, which the repo does
+not have.

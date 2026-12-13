@@ -74,9 +74,15 @@ def run_one(client, entry: dict, corpus_dir: str) -> dict:
     started = time.perf_counter()
     try:
         with open(path, "rb") as handle:
+            form = {"image": (handle, os.path.basename(path)), "ocr_engine": "tesseract"}
+            # The scan endpoint takes the OCR language as a form field; older
+            # builds read OCR_LANG from the environment, which this run also sets.
+            language = os.environ.get("OCR_LANG")
+            if language:
+                form["language"] = language
             response = client.post(
                 "/extract-text",
-                data={"image": (handle, os.path.basename(path)), "ocr_engine": "tesseract"},
+                data=form,
                 content_type="multipart/form-data",
             )
         extracted = response.get_json(silent=True) or {}

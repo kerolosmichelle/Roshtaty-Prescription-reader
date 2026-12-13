@@ -161,6 +161,17 @@
                     <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff" hidden>
                 </div>
 
+                <div class="upload-alternatives">
+                    <button class="button button-secondary button-block camera-button" id="cameraButton" type="button" data-i18n="cameraButton">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.6-2.4h6.8L17 8.5h3v10.2H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                        Take a photo
+                    </button>
+
+                    <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+
+                    <p class="paste-hint" data-i18n="pasteHint">or paste a screenshot with Ctrl + V</p>
+                </div>
+
                 <div class="preview" id="preview" hidden>
                     <img id="previewImage" alt="Selected prescription preview" data-i18n-attr="alt:previewAlt">
                     <div class="preview-meta">

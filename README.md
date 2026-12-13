@@ -6,7 +6,7 @@ Roshtaty reads a photo of a prescription and turns it into text plus a medicine 
 
 ## What you need
 
-- **Upload prescriptions:** Select an image or drag and drop it into the application. Supported formats include JPG, PNG, WEBP, BMP, and TIFF, with a maximum file size of 10 MB.
+- **Upload prescriptions:** Choose a file, drag and drop it, take a photo with the phone camera, or paste a screenshot with Ctrl + V. Supported formats include JPG, PNG, WEBP, BMP, and TIFF, with a maximum file size of 10 MB.
 - **Extract text from images:** OpenCV prepares the image for reading, and Tesseract OCR extracts the text. The application tries different image-processing approaches to improve the result.
 - **Organize medicine details:** The parser identifies available information such as medicine name, strength, dosage form, dose, frequency, duration, and additional instructions.
 - **Read patient information:** When available and readable, the application can extract details such as the patient's name, age, prescription date, and doctor's name.
@@ -182,7 +182,7 @@ If you had `opencv-python-headless` installed in the same environment, remove it
 
 ## Screenshots
 
-The `screenshots/` folder holds captures of the app: `01-upload-empty.png` and `02-upload-selected.png` for the upload screen, `03b-results-workspace.png` and `04-results-full.png` for a scan result, `05-history.png` for the scan history, `08-mobile-results.png` for a phone-sized window, and `code/` for the source files as code images. They were taken before the latest interface changes, so the colours and layout may differ from what you see.
+The `screenshots/` folder holds captures of the current app in both languages: `ar-01-empty.png` and `en-01-empty.png` for the upload screen, `ar-03-result.png` and `en-03-result.png` for a scan result, `ar-05-rx-check.png` and `en-05-rx-check.png` for the prescription check, `ar-06-error.png` and `en-06-error.png` for the error state, `ar-07-mobile-result.png` and `en-07-mobile-result.png` for a phone-sized window, and the `*-04-result-full.png` files for full-page captures. The `code/` folder holds the source files as code images and predates the current interface.
 
 ![Prescription results workspace](screenshots/03b-results-workspace.png)
 

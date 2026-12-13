@@ -713,6 +713,33 @@ img {
     color: var(--muted);
 }
 
+/* Camera and paste, the two ways in besides the file picker */
+.upload-alternatives {
+    margin-block-start: 10px;
+}
+
+.camera-button {
+    min-block-size: 38px;
+    font-size: 13px;
+}
+
+.paste-hint {
+    margin-block-start: 8px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Paste is a keyboard gesture; phones get no claim they cannot keep. */
+@media (pointer: coarse) {
+    .paste-hint {
+        display: none;
+    }
+}
+
 .preview {
     display: flex;
     align-items: center;

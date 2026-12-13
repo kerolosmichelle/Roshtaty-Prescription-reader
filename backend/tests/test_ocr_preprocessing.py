@@ -132,10 +132,55 @@ class ExifTest(unittest.TestCase):
             self.assertGreater(loaded.shape[0], loaded.shape[1])
 
 
+class QualityGateTest(unittest.TestCase):
+    """A page of debris must not be reported as a page that was read."""
+
+    def test_debris_is_not_text(self):
+        debris = ["\u2014 =", "Q", "yo", "oo", "> $<", "12", "\u2014\u2014\u2014\u2014\u2014", "=."]
+        for text in debris:
+            self.assertFalse(ocr._line_carries_text({"text": text, "confidence": 96.0}), text)
+
+    def test_real_lines_are_text(self):
+        for text in ["Date", "mod? No:", "Augmentin 625mg - 1 tab every 12 hours", "Betaderm cream"]:
+            self.assertTrue(ocr._line_carries_text({"text": text, "confidence": 45.0}), text)
+
+    def test_confidence_does_not_decide_on_its_own(self):
+        # The reader gave 96% to a lone "Rx" and 85% to a lone "Q" on a page of
+        # handwriting. Shape is what separates them, not confidence.
+        self.assertFalse(ocr._line_carries_text({"text": "Rx", "confidence": 99.0}))
+        self.assertTrue(ocr._line_carries_text({"text": "Panadol 500mg", "confidence": 41.0}))
+
+    def test_the_floor_keeps_a_dim_but_real_line(self):
+        self.assertGreaterEqual(41.0, ocr.LINE_MIN_CONFIDENCE)
+
+
+@unittest.skipUnless(shutil.which("tesseract") or os.environ.get("TESSERACT_CMD"), "Tesseract is not installed")
+class JunkPageTest(unittest.TestCase):
+    def test_a_ruled_page_of_scribbles_is_not_readable(self):
+        page = np.full((1000, 800, 3), 255, np.uint8)
+        for y in range(120, 960, 60):
+            cv2.line(page, (40, y), (760, y), (200, 205, 210), 2)
+        for x, y in [(90, 150), (200, 320), (330, 500), (420, 700), (600, 260)]:
+            cv2.line(page, (x, y), (x + 60, y + 20), (120, 70, 40), 4)
+            cv2.line(page, (x + 60, y + 20), (x + 20, y + 45), (120, 70, 40), 4)
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "scribbles.png")
+            cv2.imwrite(path, page)
+            result = ocr.read_prescription(path)
+
+        self.assertFalse(result["readable"])
+        self.assertEqual(result["text"], "")
+        self.assertEqual(result["word_count"], 0)
+        self.assertEqual(result["confidence"], 0.0)
+
+
 @unittest.skipUnless(shutil.which("tesseract") or os.environ.get("TESSERACT_CMD"), "Tesseract is not installed")
 class EndToEndTest(unittest.TestCase):
     def test_a_clean_sample_comes_back_readable(self):
         result = ocr.read_prescription(SAMPLE)
+        self.assertTrue(result["readable"])
+        self.assertGreaterEqual(result["content_words"], ocr.PAGE_MIN_WORDS)
         self.assertGreater(result["confidence"], 60.0)
         self.assertGreaterEqual(len(result["lines"]), 8)
         self.assertIn("NORTHBRIDGE", result["text"].upper())

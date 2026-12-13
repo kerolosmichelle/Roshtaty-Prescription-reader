@@ -6,6 +6,107 @@ Roshtaty reads a photo of a prescription and turns it into text plus a medicine 
 
 ## What you need
 
+- **Upload prescriptions:** Select an image or drag and drop it into the application. Supported formats include JPG, PNG, WEBP, BMP, and TIFF, with a maximum file size of 10 MB.
+- **Extract text from images:** OpenCV prepares the image for reading, and Tesseract OCR extracts the text. The application tries different image-processing approaches to improve the result.
+- **Organize medicine details:** The parser identifies available information such as medicine name, strength, dosage form, dose, frequency, duration, and additional instructions.
+- **Read patient information:** When available and readable, the application can extract details such as the patient's name, age, prescription date, and doctor's name.
+- **Review scan results:** Each scan includes information such as OCR confidence, word count, number of medicines, and processing time.
+- **Export results:** Copy the extracted summary or download it as a text file or CSV spreadsheet.
+- **View recent scans:** The browser keeps a history of the last six scans, including thumbnails.
+- **Try sample prescriptions:** Two sample prescriptions are included to help users explore the application without uploading their own images.
+
+## Screenshots
+
+The interface is Arabic first, with an English switch in the header. Both are shown below.
+
+### العربية (default)
+
+Empty state, then a finished scan with the prescription check:
+
+![Arabic empty state](screenshots/ar-01-empty.png)
+
+![Arabic scan result](screenshots/ar-03-result.png)
+
+The prescription check, in Arabic, with the label quote and the review list:
+
+![Arabic prescription check](screenshots/ar-05-rx-check.png)
+
+Reading a page, and the error state when nothing readable is found:
+
+![Arabic reading state](screenshots/ar-02-scanning.png)
+
+![Arabic error state](screenshots/ar-06-error.png)
+
+### English
+
+![English empty state](screenshots/en-01-empty.png)
+
+![English scan result](screenshots/en-03-result.png)
+
+![English prescription check](screenshots/en-05-rx-check.png)
+
+### Mobile
+
+![Arabic result on a phone](screenshots/ar-07-mobile-result.png)
+
+![English result on a phone](screenshots/en-07-mobile-result.png)
+
+Full page captures are in the [`screenshots`](screenshots/) folder (`*-04-result-full.png`).
+
+## Technologies Used
+
+- **Python** – backend logic and prescription processing
+- **Flask** – web server and API endpoints
+- **OpenCV** – image preprocessing
+- **Tesseract OCR** – text extraction from prescription images
+- **HTML, CSS, and JavaScript** – frontend interface
+- **SQLite** – local database support in the project
+
+## Project Structure
+
+```text
+Roshtaty-Prescription-reader/
+├── backend/
+│   ├── api/
+│   │   └── v1/
+│   │       └── routes/
+│   │           ├── __init__.py
+│   │           ├── medicines.py
+│   │           └── safety.py
+│   ├── core/
+│   │   ├── config.py
+│   │   └── database.py
+│   ├── data/
+│   │   └── roshtaty.db
+│   ├── models/
+│   │   └── medicine.py
+│   ├── services/
+│   │   ├── ingestion/
+│   │   └── safety/
+│   ├── tools/
+│   ├── app.py
+│   ├── init_db.py
+│   ├── ocr.py
+│   ├── parser.py
+│   └── requirements.txt
+├── frontend/
+│   ├── assets/
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
+├── screenshots/
+├── tools/
+├── .gitignore
+├── README.md
+└── start.bat
+```
+
+## Getting Started
+
+### Requirements
+
+Before running the application, make sure you have:
+
 - Python 3.10 or newer (3.14 works)
 - Tesseract OCR 5.x
 - Git, to clone the repo

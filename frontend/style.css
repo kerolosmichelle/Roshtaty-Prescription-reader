@@ -209,10 +209,48 @@ img {
 .header-nav {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 18px;
     font-size: 13.5px;
     font-weight: 500;
     color: var(--ink-2);
+}
+
+/* العربية / English */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface-2);
+}
+
+.lang-button {
+    min-inline-size: 34px;
+    padding-block: 4px;
+    padding-inline: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-button:hover {
+    color: var(--ink);
+}
+
+.lang-button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(12, 17, 29, 0.12);
 }
 
 .header-nav a {
@@ -1119,6 +1157,27 @@ img {
 .stat-label {
     font-size: 9px;
     letter-spacing: 0.11em;
+}
+
+/* Data that stays in Latin inside an Arabic page: let the browser decide each
+   run's direction from its first strong character, so "625 mg" never flips to
+   "mg 625" and an Arabic value still reads right to left. */
+.med-name h3,
+.med-strength,
+.med-grid strong,
+.med-note,
+.meta-chip strong,
+.stat-value,
+.history-title,
+.rx-meds,
+.rx-review code,
+.rx-quote,
+.rx-disclaimer,
+.rx-finding > p,
+.rx-note,
+.medicine-empty,
+.raw-text pre {
+    unicode-bidi: plaintext;
 }
 
 /* --------------------------------------------------------------------------

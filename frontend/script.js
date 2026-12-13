@@ -10,6 +10,367 @@ const HISTORY_LIMIT = 6;
 const MAX_UPLOAD_MB = 10;
 const ALLOWED_TYPES = /^image\/(png|jpe?g|webp|bmp|tiff)$/i;
 
+/* --------------------------------------------------------------------------
+   Language: Egyptian-facing Arabic first, English second
+   -------------------------------------------------------------------------- */
+
+const LANG_KEY = "Roshtaty.lang.v1";
+
+const I18N = {
+    en: {
+        metaDescription: "Roshtaty turns a photo of any prescription into a clean, structured list of medicines, doses, frequency and duration.",
+        pageTitle: "Roshtaty — Prescription Reader",
+        brandName: "Roshtaty",
+        brandTagline: "Prescription reader",
+        homeLabel: "Roshtaty home",
+        mainNavLabel: "Main",
+        langLabel: "Language",
+        navHow: "How it works",
+        navHistory: "History",
+        newScan: "New scan",
+        welcomeTitle: "Welcome to Roshtaty",
+        welcomeLede: "We're in the early stages of development.",
+        welcomeBody: "Our prescription recognition system is still being improved, and its reading accuracy is currently limited. We're working to make it more accurate, reliable and useful.",
+        welcomeWarning: "Results may contain errors. Do not use them to make medication or treatment decisions without verification by a qualified pharmacist or healthcare professional.",
+        welcomeThanks: "Thank you for your patience, and for being part of the journey.",
+        welcomeSign: "The Roshtaty Team",
+        welcomeButton: "I understand, continue",
+        eyebrow: "Early build",
+        heroTitle: "A prescription,<br><em>read back clearly.</em>",
+        heroCopy: "Photograph a printed or handwritten prescription. Roshtaty reads the page with OCR and lays out every medicine, strength, dose, frequency and course length in one list you can check against the paper.",
+        pointPrivateKey: "Private",
+        pointPrivateValue: "Images are deleted straight after reading.",
+        pointStructuredKey: "Structured",
+        pointStructuredValue: "Name, strength, dose, frequency, duration.",
+        pointCheckableKey: "Checkable",
+        pointCheckableValue: "The raw OCR text stays next to the summary.",
+        safetyLabel: "Safety notice",
+        safetyCopy: "<strong>A reading aid, not a prescription.</strong> Roshtaty misreads handwriting and photos often. Check every line against the paper prescription, and have a pharmacist confirm it, before any medicine is taken.",
+        scannerLabel: "Prescription scanner",
+        stepOne: "Step 01",
+        stepTwo: "Step 02",
+        uploadTitle: "Upload a prescription",
+        resultsTitle: "What the page says",
+        dropzoneLabel: "Choose a prescription image or drop it here",
+        dropTitle: "Drop a photo here",
+        dropSub: 'or <span class="link-look">browse your files</span>',
+        dropHint: "Up to 10 MB · sharp, well-lit photos work best",
+        previewAlt: "Selected prescription preview",
+        removeTitle: "Remove image",
+        ocrEngine: "OCR engine",
+        enginePaddleEn: "PaddleOCR (English)",
+        enginePaddleAr: "PaddleOCR (Arabic)",
+        extractButton: "Read this prescription",
+        orWord: "or",
+        sampleButton: "Try a sample prescription",
+        privacyNote: "Images are processed once and deleted immediately. Nothing is stored on the server.",
+        emptyTitle: "Nothing read yet",
+        emptyCopy: "The medicine list, the dosing lines and the raw OCR text all appear here.",
+        loadingTitle: "Reading the page",
+        loadingCopy: "Straightening the image, then pulling out every line of text.",
+        copyButton: "Copy",
+        rawTextTitle: "Raw OCR text",
+        historyKicker: "On this device",
+        historyTitle: "Recent scans",
+        clearHistory: "Clear history",
+        howKicker: "How it works",
+        howTitle: "From photo to medicine list",
+        step1Title: "Upload or drop",
+        step1Copy: "Take a photo with your phone or drag in a scan. JPG, PNG, WEBP, BMP and TIFF are supported.",
+        step2Title: "OCR reads the page",
+        step2Copy: "The image is straightened, cleaned and upscaled, then Tesseract extracts every line of text.",
+        step3Title: "Details are organized",
+        step3Copy: "Medicine names, strengths, doses, frequency and course length are pulled into a structured summary.",
+        footerNote: "Built with Flask, OpenCV and Tesseract OCR. For informational use — always follow your doctor's advice.",
+        statusIdle: "Waiting for image",
+        statusReady: "Ready to scan",
+        statusReading: "Reading…",
+        statusDone: "Completed",
+        statusError: "Not recognized",
+        statusSaved: "Saved scan",
+        statusLoadingSample: "Loading sample…",
+        statusSampleFailed: "Sample failed",
+        errNoFile: "Choose an image first.",
+        errType: "Unsupported file type. Use JPG, PNG, WEBP, BMP or TIFF.",
+        errSize: "That image is {size}. The limit is {limit} MB.",
+        errTitle: "We could not read this image",
+        retry: "Try again",
+        chipPatient: "Patient",
+        chipDate: "Date",
+        chipDoctor: "Doctor",
+        chipSource: "Source",
+        chipEngine: "OCR engine",
+        statScore: "OCR score",
+        statOneMedicine: "Medicine found",
+        statManyMedicines: "Medicines found",
+        statTime: "Processing time",
+        dose: "Dose",
+        frequency: "Frequency",
+        duration: "Duration",
+        unnamedMedicine: "Unnamed medicine",
+        noMedicineDetails: "Text was read, but no medicine details were recognised. Open the raw text below to review the scan.",
+        wordsRead: "{count} words read",
+        rxTitle: "Prescription check",
+        rxConflicts: "{count} conflicts",
+        rxOneConflict: "1 conflict",
+        rxToCheck: "{count} to check",
+        rxNone: "no conflict found in the database",
+        rxInsteadOf: "Instead of {name}",
+        rxSource: "label source",
+        rxReviewTitle: "Check these picks against the paper",
+        rxNotChecked: "Not checked: {names} — {reason}",
+        rxLine: "line {n}",
+        bandHigh: "confident",
+        bandMedium: "check this",
+        bandLow: "weak match",
+        toastSavedScan: "This is a saved scan. Choose a new image to scan again.",
+        toastNoImage: "Choose a prescription image first.",
+        toastRead: "Prescription read — {count} {word} found.",
+        medicineOne: "medicine",
+        medicineMany: "medicines",
+        toastFailed: "Extraction failed. Please try again.",
+        toastCopied: "Summary copied to clipboard.",
+        toastCopyFailed: "Copy failed — use the download buttons.",
+        toastTxt: ".txt report downloaded.",
+        toastCsv: ".csv spreadsheet downloaded.",
+        toastCleared: "Scan history cleared.",
+        justNow: "Just now",
+        minutesAgo: "{count} min ago",
+        hoursAgo: "{count} h ago",
+        savedScan: "Saved scan",
+        tagMedicine: "{count} medicine",
+        tagMedicines: "{count} medicines",
+        apiNoText: "No readable text was found. Try a sharper, well-lit photo.",
+        apiInvalidImage: "That file could not be opened as an image.",
+        apiTooLarge: "That image is too large for the server.",
+        apiUnsupportedType: "That file type is not supported. Use JPG, PNG, WEBP, BMP or TIFF.",
+        apiEngineUnavailable: "That OCR engine is not available on this server.",
+        apiOcrFailed: "The OCR step failed. Try again, or try a different engine.",
+        noteNoEngine: "This server has no OCR engine installed, so photo scanning cannot run here.",
+        noteEngineMissing: "{name} is not installed on this server. Choose Tesseract, or install the PaddleOCR packages to use it.",
+        noteNoArabic: "This engine has no Arabic reading on the server yet, so Arabic handwriting will not be recognised. You can still read a printed prescription.",
+        tagNotInstalled: "not installed here",
+        reportTitle: "Roshtaty — Prescription summary",
+        reportPatient: "Patient",
+        reportAge: "Age",
+        reportDate: "Date",
+        reportDoctor: "Doctor",
+        reportNotes: "Notes",
+        reportRaw: "Raw OCR text",
+        csvHeaders: ["Medicine", "Strength", "Form", "Dose", "Frequency", "Duration", "Instructions"],
+    },
+    ar: {
+        metaDescription: "روشتاتي بيحوّل صورة أي روشتة لقايمة أدوية منظّمة، بالجرعات وعدد المرات ومدة العلاج.",
+        pageTitle: "روشتاتي — قارئ الروشتات",
+        brandName: "روشتاتي",
+        brandTagline: "قارئ الروشتات",
+        homeLabel: "روشتاتي — الصفحة الرئيسية",
+        mainNavLabel: "القائمة",
+        langLabel: "اللغة",
+        navHow: "إزاي بيشتغل",
+        navHistory: "السجل",
+        newScan: "روشتة جديدة",
+        welcomeTitle: "أهلًا بيك في روشتاتي",
+        welcomeLede: "إحنا لسه في أول الطريق.",
+        welcomeBody: "نظام قراءة الروشتات لسه بيتطوّر، ودقته محدودة دلوقتي. بنشتغل على إنه يبقى أدق وأوثق وأنفع.",
+        welcomeWarning: "النتايج ممكن يكون فيها غلط. متستخدمهاش في قرار دواء أو علاج من غير ما صيدلي أو دكتور مؤهّل يراجعها.",
+        welcomeThanks: "شكرًا على صبرك، وعلى إنك جزء من التجربة.",
+        welcomeSign: "فريق روشتاتي",
+        welcomeButton: "فهمت، يلا نكمّل",
+        eyebrow: "نسخة تجريبية",
+        heroTitle: "روشتة الدكتور،<br><em>تتقرا وتتظبط.</em>",
+        heroCopy: "صوّر الروشتة المطبوعة أو المكتوبة بخط الإيد. روشتاتي بيقرا الصفحة ويطلّع كل دواء وتركيزه وجرعته وعدد مراته ومدة العلاج في قايمة واحدة تراجعها على الورق.",
+        pointPrivateKey: "خصوصية",
+        pointPrivateValue: "الصور بتتمسح بعد القراءة على طول.",
+        pointStructuredKey: "منظّمة",
+        pointStructuredValue: "الاسم والتركيز والجرعة وعدد المرات والمدة.",
+        pointCheckableKey: "قابلة للمراجعة",
+        pointCheckableValue: "النص اللي اتقرأ موجود جنب الملخص.",
+        safetyLabel: "تنبيه مهم",
+        safetyCopy: "<strong>ده مساعد للقراءة، مش روشتة.</strong> روشتاتي بيغلط في الخط وفي الصور كتير. راجع كل سطر على الروشتة الأصلية، وخلّي الصيدلي يتأكد منه، قبل أي دواء يتاخد.",
+        scannerLabel: "قارئ الروشتات",
+        stepOne: "خطوة 01",
+        stepTwo: "خطوة 02",
+        uploadTitle: "ارفع الروشتة",
+        resultsTitle: "اللي مكتوب في الروشتة",
+        dropzoneLabel: "اختار صورة الروشتة أو اسحبها هنا",
+        dropTitle: "اسحب الصورة هنا",
+        dropSub: 'أو <span class="link-look">اختار من الملفات</span>',
+        dropHint: "لحد 10 ميجا · الصورة الواضحة وإضاءتها الكويسة بتفرق",
+        previewAlt: "الصورة اللي اخترتها",
+        removeTitle: "شيل الصورة",
+        ocrEngine: "محرّك القراءة",
+        enginePaddleEn: "PaddleOCR (إنجليزي)",
+        enginePaddleAr: "PaddleOCR (عربي)",
+        extractButton: "اقرا الروشتة",
+        orWord: "أو",
+        sampleButton: "جرّب روشتة نموذج",
+        privacyNote: "الصور بتتعالج مرة واحدة وتتمسح فورًا. مفيش حاجة بتتخزن على السيرفر.",
+        emptyTitle: "لسه مفيش حاجة اتقرأت",
+        emptyCopy: "قايمة الأدوية وسطور الجرعات والنص اللي اتقرأ هيظهروا هنا.",
+        loadingTitle: "بيقرا الصفحة",
+        loadingCopy: "بيعدّل الصورة، وبعدين بيطلّع كل سطر فيها.",
+        copyButton: "انسخ",
+        rawTextTitle: "النص اللي اتقرأ",
+        historyKicker: "على الجهاز ده",
+        historyTitle: "آخر الروشتات",
+        clearHistory: "امسح السجل",
+        howKicker: "إزاي بيشتغل",
+        howTitle: "من صورة لقايمة أدوية",
+        step1Title: "ارفع أو اسحب",
+        step1Copy: "صوّر بالموبايل أو اسحب سكان. JPG و PNG و WEBP و BMP و TIFF كلهم مدعومين.",
+        step2Title: "المحرّك بيقرا الصفحة",
+        step2Copy: "الصورة بتتعدّل وتتنضّف وتتكبّر، وبعدين Tesseract بيطلّع كل سطر.",
+        step3Title: "التفاصيل بتترتب",
+        step3Copy: "أسماء الأدوية والتركيزات والجرعات وعدد المرات ومدة العلاج بتتجمع في ملخص منظّم.",
+        footerNote: "مبني بـ Flask و OpenCV و Tesseract OCR. للمعرفة بس — اتبع كلام دكتورك دايمًا.",
+        statusIdle: "مستني صورة",
+        statusReady: "جاهز للقراءة",
+        statusReading: "بيقرا…",
+        statusDone: "خلصت",
+        statusError: "متعرفتش",
+        statusSaved: "روشتة محفوظة",
+        statusLoadingSample: "بيحمّل النموذج…",
+        statusSampleFailed: "النموذج مافتحش",
+        errNoFile: "اختار صورة الأول.",
+        errType: "نوع الملف مش مدعوم. استخدم JPG أو PNG أو WEBP أو BMP أو TIFF.",
+        errSize: "الصورة حجمها {size}. الحد الأقصى {limit} ميجا.",
+        errTitle: "مقدرناش نقرا الصورة دي",
+        retry: "جرّب تاني",
+        chipPatient: "المريض",
+        chipDate: "التاريخ",
+        chipDoctor: "الدكتور",
+        chipSource: "المصدر",
+        chipEngine: "المحرّك",
+        statScore: "دقة القراءة",
+        statOneMedicine: "دواء اتلقى",
+        statManyMedicines: "أدوية اتلقت",
+        statTime: "وقت المعالجة",
+        dose: "الجرعة",
+        frequency: "عدد المرات",
+        duration: "المدة",
+        unnamedMedicine: "دواء من غير اسم",
+        noMedicineDetails: "النص اتقرأ، بس مفيش تفاصيل أدوية اتعرّفت. افتح النص اللي تحت وراجعه.",
+        wordsRead: "{count} كلمة اتقرأت",
+        rxTitle: "مراجعة الروشتة",
+        rxConflicts: "{count} تعارض",
+        rxOneConflict: "تعارض واحد",
+        rxToCheck: "{count} محتاجين مراجعة",
+        rxNone: "مفيش تعارض في قاعدة البيانات",
+        rxInsteadOf: "بدل {name}",
+        rxSource: "مصدر التحذير",
+        rxReviewTitle: "راجع الاختيارات دي على الورق",
+        rxNotChecked: "مش اتفحص: {names} — {reason}",
+        rxLine: "سطر {n}",
+        bandHigh: "متأكد",
+        bandMedium: "راجعه",
+        bandLow: "ترشيح ضعيف",
+        toastSavedScan: "دي روشتة محفوظة. اختار صورة جديدة لو عايز تقراها تاني.",
+        toastNoImage: "اختار صورة الروشتة الأول.",
+        toastRead: "الروشتة اتقرأت — {count} {word}.",
+        medicineOne: "دواء",
+        medicineMany: "أدوية",
+        toastFailed: "القراءة فشلت. جرّب تاني.",
+        toastCopied: "الملخص اتنسخ.",
+        toastCopyFailed: "النسخ مافيشش — استخدم أزرار التحميل.",
+        toastTxt: "ملف .txt اتحمّل.",
+        toastCsv: "ملف .csv اتحمّل.",
+        toastCleared: "السجل اتمسح.",
+        justNow: "دلوقتي",
+        minutesAgo: "من {count} دقيقة",
+        hoursAgo: "من {count} ساعة",
+        savedScan: "روشتة محفوظة",
+        tagMedicine: "{count} دواء",
+        tagMedicines: "{count} أدوية",
+        apiNoText: "مفيش نص مقروء في الصورة دي. جرّب صورة أوضح وإضاءتها أحسن.",
+        apiInvalidImage: "الملف ده مش صورة نقدر نفتحها.",
+        apiTooLarge: "الصورة كبيرة على السيرفر.",
+        apiUnsupportedType: "نوع الملف ده مش مدعوم. استخدم JPG أو PNG أو WEBP أو BMP أو TIFF.",
+        apiEngineUnavailable: "محرّك القراءة ده مش متاح على السيرفر.",
+        apiOcrFailed: "القراءة نفسها فشلت. جرّب تاني أو جرّب محرّك تاني.",
+        noteNoEngine: "السيرفر ده مش عليه محرّك قراءة، فقراءة الصور مش هتشتغل هنا.",
+        noteEngineMissing: "{name} مش متثبّت على السيرفر ده. اختار Tesseract، أو ثبّت حزم PaddleOCR لو عايز تستخدمه.",
+        noteNoArabic: "المحرّك ده لسه مابيقراش عربي على السيرفر، فالخط العربي مش هيتعرّف. تقدر تقرا روشتة مطبوعة.",
+        tagNotInstalled: "مش متثبّت هنا",
+        reportTitle: "روشتاتي — ملخص الروشتة",
+        reportPatient: "المريض",
+        reportAge: "السن",
+        reportDate: "التاريخ",
+        reportDoctor: "الدكتور",
+        reportNotes: "ملاحظات",
+        reportRaw: "النص اللي اتقرأ",
+        csvHeaders: ["الدواء", "التركيز", "الشكل", "الجرعة", "عدد المرات", "المدة", "ملاحظات"],
+    },
+};
+
+let currentLang = "en";
+
+function t(key, vars) {
+    const table = I18N[currentLang] || I18N.en;
+    let value = table[key];
+    if (value === undefined) value = I18N.en[key];
+    if (value === undefined) return key;
+    if (Array.isArray(value)) return value;
+    if (!vars) return value;
+    return String(value).replace(/\{(\w+)\}/g, (match, name) =>
+        Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : match
+    );
+}
+
+function storedLang() {
+    try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === "ar" || saved === "en") return saved;
+    } catch (error) { /* storage blocked: fall through to the default */ }
+    return "ar";
+}
+
+function applyLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "ar";
+    const html = document.documentElement;
+    html.lang = currentLang;
+    html.dir = currentLang === "ar" ? "rtl" : "ltr";
+    document.title = t("pageTitle");
+
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+        node.textContent = t(node.dataset.i18n);
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((node) => {
+        node.innerHTML = t(node.dataset.i18nHtml);
+    });
+
+    document.querySelectorAll("[data-i18n-attr]").forEach((node) => {
+        node.dataset.i18nAttr.split(";").forEach((pair) => {
+            const [attribute, key] = pair.split(":");
+            if (attribute && key) node.setAttribute(attribute.trim(), t(key.trim()));
+        });
+    });
+
+    document.querySelectorAll(".lang-button").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.lang === currentLang ? "true" : "false");
+    });
+
+    // Anything the script drew itself has to be drawn again in the new language.
+    if (state.statusKey) elements.statusText.textContent = t(state.statusKey);
+    renderHistory();
+    if (state.result && !elements.resultsContent.hidden) {
+        const keepError = elements.resultsContent.dataset.state === "error";
+        if (!keepError) renderResult(state.result);
+    }
+    if (Array.isArray(ocrModelsAvailable) && currentLang === "ar" && ocrModelsAvailable.includes("paddle-ar")) {
+        selectOcrModel("paddle-ar");
+    }
+    updateOcrNote();
+    updateEngineTagText();
+}
+
+function setLanguage(lang) {
+    applyLanguage(lang);
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (error) { /* ignore */ }
+}
+
+
 const elements = {
     dropzone: document.getElementById("dropzone"),
     imageInput: document.getElementById("imageInput"),
@@ -50,6 +411,7 @@ const elements = {
 
 const state = {
     file: null,
+    statusKey: "statusIdle",
     previewUrl: null,
     result: null,
     busy: false,
@@ -77,9 +439,10 @@ function formatBytes(bytes) {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function setStatus(stateName, label) {
+function setStatus(stateName, key) {
+    state.statusKey = key;
     elements.statusPill.dataset.state = stateName;
-    elements.statusText.textContent = label;
+    elements.statusText.textContent = t(key);
 }
 
 function showToast(message, isError = false) {
@@ -121,12 +484,12 @@ function safeFileName(result, extension) {
    -------------------------------------------------------------------------- */
 
 function validateFile(file) {
-    if (!file) return "Choose an image first.";
+    if (!file) return t("errNoFile");
     if (!ALLOWED_TYPES.test(file.type || "")) {
-        return "Unsupported file type. Use JPG, PNG, WEBP, BMP or TIFF.";
+        return t("errType");
     }
     if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
-        return `That image is ${formatBytes(file.size)}. The limit is ${MAX_UPLOAD_MB} MB.`;
+        return t("errSize", { size: formatBytes(file.size), limit: MAX_UPLOAD_MB });
     }
     return "";
 }
@@ -154,7 +517,7 @@ function setFile(file) {
 
     state.result = null;
     showEmpty();
-    setStatus("idle", "Ready to scan");
+    setStatus("idle", "statusReady");
     return true;
 }
 
@@ -176,7 +539,7 @@ function clearFile({ keepResult = false } = {}) {
     if (!keepResult) {
         state.result = null;
         showEmpty();
-        setStatus("idle", "Waiting for image");
+        setStatus("idle", "statusIdle");
     }
 }
 
@@ -220,16 +583,33 @@ function showError(message) {
 
     elements.medicineList.innerHTML = `
         <div class="medicine-empty is-error">
-            <strong class="error-title">We could not read this image</strong>
+            <strong class="error-title">${escapeHtml(t("errTitle"))}</strong>
             <span>${escapeHtml(message)}</span>
             <div class="error-action">
-                <button class="button button-small button-secondary" id="retryButton" type="button">Try again</button>
+                <button class="button button-small button-secondary" id="retryButton" type="button">${escapeHtml(t("retry"))}</button>
             </div>
         </div>
     `;
 
     const retry = document.getElementById("retryButton");
     if (retry) retry.addEventListener("click", runExtraction);
+}
+
+const API_ERROR_KEYS = {
+    no_text: "apiNoText",
+    invalid_image: "apiInvalidImage",
+    file_too_large: "apiTooLarge",
+    unsupported_type: "apiUnsupportedType",
+    ocr_engine_unavailable: "apiEngineUnavailable",
+    ocr_failed: "apiOcrFailed",
+    missing_file: "apiNoText",
+    empty_filename: "apiNoText",
+};
+
+function describeError(error) {
+    const key = error && error.apiCode ? API_ERROR_KEYS[error.apiCode] : null;
+    if (key) return t(key);
+    return (error && error.message) || t("toastFailed");
 }
 
 function resultActionsState(enabled) {
@@ -262,12 +642,12 @@ function renderResult(result) {
 
     /* Meta chips */
     const chips = [];
-    if (patient.name) chips.push(metaChip(ICON_PATIENT, "Patient", patient.name));
-    if (patient.date) chips.push(metaChip(ICON_CALENDAR, "Date", patient.date));
-    if (patient.doctor) chips.push(metaChip(ICON_DOCTOR, "Doctor", patient.doctor));
-    if (result.filename) chips.push(metaChip(ICON_FILE, "Source", result.filename));
+    if (patient.name) chips.push(metaChip(ICON_PATIENT, t("chipPatient"), patient.name));
+    if (patient.date) chips.push(metaChip(ICON_CALENDAR, t("chipDate"), patient.date));
+    if (patient.doctor) chips.push(metaChip(ICON_DOCTOR, t("chipDoctor"), patient.doctor));
+    if (result.filename) chips.push(metaChip(ICON_FILE, t("chipSource"), result.filename));
     const engine = ocrModelOptions().find(option => option.dataset.value === result.ocr_engine);
-    if (engine) chips.push(metaChip(ICON_FILE, "OCR engine", ocrModelLabel(result.ocr_engine)));
+    if (engine) chips.push(metaChip(ICON_FILE, t("chipEngine"), ocrModelLabel(result.ocr_engine)));
     elements.resultMeta.innerHTML = chips.join("");
 
     /* Stats */
@@ -275,32 +655,29 @@ function renderResult(result) {
     elements.statRow.innerHTML = `
         <div class="stat">
             <span class="stat-value">${Math.round(result.confidence || 0)}%</span>
-            <span class="stat-label">OCR score</span>
+            <span class="stat-label">${escapeHtml(t("statScore"))}</span>
         </div>
         <div class="stat">
             <span class="stat-value">${medicines.length}</span>
-            <span class="stat-label">${medicines.length === 1 ? "Medicine found" : "Medicines found"}</span>
+            <span class="stat-label">${escapeHtml(medicines.length === 1 ? t("statOneMedicine") : t("statManyMedicines"))}</span>
         </div>
         <div class="stat">
             <span class="stat-value">${seconds}s</span>
-            <span class="stat-label">Processing time</span>
+            <span class="stat-label">${escapeHtml(t("statTime"))}</span>
         </div>
     `;
 
     /* Medicines */
     if (!medicines.length) {
         elements.medicineList.innerHTML = `
-            <div class="medicine-empty">
-                Text was read, but no medicine details were recognised.
-                Open the raw text below to review the scan.
-            </div>
+            <div class="medicine-empty">${escapeHtml(t("noMedicineDetails"))}</div>
         `;
     } else {
         elements.medicineList.innerHTML = medicines.map((medicine, index) => {
             const details = [
-                ["Dose", medicine.dose],
-                ["Frequency", medicine.frequency],
-                ["Duration", medicine.duration],
+                [t("dose"), medicine.dose],
+                [t("frequency"), medicine.frequency],
+                [t("duration"), medicine.duration],
             ]
                 .map(
                     ([label, value]) => `
@@ -331,7 +708,7 @@ function renderResult(result) {
                         <span class="med-index">${index + 1}</span>
                         <div class="med-name">
                             <h3>
-                                ${escapeHtml(medicine.name || "Unnamed medicine")}
+                                ${escapeHtml(medicine.name || t("unnamedMedicine"))}
                                 ${medicine.strength ? `<span class="med-strength">${escapeHtml(medicine.strength)}</span>` : ""}
                             </h3>
                         </div>
@@ -350,7 +727,7 @@ function renderResult(result) {
     /* Raw text */
     elements.rawText.textContent = result.raw_text || "";
     elements.rawText.dir = result.language === "ara" ? "rtl" : "auto";
-    elements.rawMeta.textContent = result.word_count ? `${result.word_count} words read` : "";
+    elements.rawMeta.textContent = result.word_count ? t("wordsRead", { count: result.word_count }) : "";
 
     resultActionsState(true);
     showResults();
@@ -360,7 +737,11 @@ function renderResult(result) {
    Prescription check: closest medicine per line, conflicts, options
    -------------------------------------------------------------------------- */
 
-const RX_BAND_LABEL = { high: "confident", medium: "check this", low: "weak match" };
+function rxBandLabel(band) {
+    if (band === "high") return t("bandHigh");
+    if (band === "medium") return t("bandMedium");
+    return t("bandLow");
+}
 
 function rxShorten(value, limit = 260) {
     const clean = String(value || "")
@@ -375,7 +756,7 @@ function rxMedicineLine(medicine) {
     if (medicine.strength) parts.push(medicine.strength);
     if (medicine.dosage_form) parts.push(medicine.dosage_form.toLowerCase());
     const where = Number.isInteger(medicine.line_index)
-        ? `<span class="rx-line-ref">line ${medicine.line_index + 1}</span>`
+        ? `<span class="rx-line-ref">${escapeHtml(t("rxLine", { n: medicine.line_index + 1 }))}</span>`
         : "";
     return `${parts.join(" \u00b7 ")} ${where}`.trim();
 }
@@ -423,16 +804,16 @@ function renderRxAnalysis(data) {
 
     const counts = [];
     if (findings.length) {
-        counts.push(`${findings.length} conflict${findings.length === 1 ? "" : "s"}`);
+        counts.push(findings.length === 1 ? t("rxOneConflict") : t("rxConflicts", { count: findings.length }));
     }
-    if (review.length) counts.push(`${review.length} to check`);
-    if (!counts.length) counts.push("no conflict found in the database");
+    if (review.length) counts.push(t("rxToCheck", { count: review.length }));
+    if (!counts.length) counts.push(t("rxNone"));
 
     const header = `
         <div class="rx-head">
             <span class="rx-mark ${strong ? "is-alert" : findings.length ? "is-warn" : "is-ok"}" aria-hidden="true">${strong || findings.length ? "!" : "\u2713"}</span>
             <div>
-                <strong>Prescription check</strong>
+                <strong>${escapeHtml(t("rxTitle"))}</strong>
                 <span>${escapeHtml(counts.join(" \u00b7 "))}</span>
             </div>
         </div>
@@ -452,7 +833,7 @@ function renderRxAnalysis(data) {
             ? `<blockquote class="rx-quote">${escapeHtml(rxShorten(evidence.label_quote))}</blockquote>`
             : "";
         const source = typeof evidence.source_url === "string" && /^https:\/\//.test(evidence.source_url)
-            ? `<a class="rx-source" href="${escapeHtml(evidence.source_url)}" target="_blank" rel="noopener noreferrer">label source</a>`
+            ? `<a class="rx-source" href="${escapeHtml(evidence.source_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("rxSource"))}</a>`
             : "";
 
         let options = "";
@@ -471,7 +852,7 @@ function renderRxAnalysis(data) {
             options = `
                 <div class="rx-options">
                     <p class="rx-options-title">
-                        Instead of ${escapeHtml(proposal.reconsider.brand_name || "this line")}
+                        ${escapeHtml(t("rxInsteadOf", { name: proposal.reconsider.brand_name || "—" }))}
                     </p>
                     ${items ? `<ul>${items}</ul>` : ""}
                     ${note}
@@ -495,14 +876,14 @@ function renderRxAnalysis(data) {
     const reviewBlock = review.length
         ? `
             <div class="rx-review">
-                <p class="rx-review-title">Check these picks against the paper</p>
+                <p class="rx-review-title">${escapeHtml(t("rxReviewTitle"))}</p>
                 <ul>
                     ${review.map((medicine) => `
                         <li>
                             <code>${escapeHtml(rxShorten(medicine.raw_line, 60))}</code>
                             <span class="rx-arrow" aria-hidden="true">\u2192</span>
                             <strong>${escapeHtml(medicine.brand_name || "no product")}</strong>
-                            <span class="rx-band" data-band="${escapeHtml(medicine.band || "")}">${escapeHtml(RX_BAND_LABEL[medicine.band] || medicine.band || "")}</span>
+                            <span class="rx-band" data-band="${escapeHtml(medicine.band || "")}">${escapeHtml(rxBandLabel(medicine.band))}</span>
                             ${medicine.review_reason ? `<em>${escapeHtml(medicine.review_reason)}</em>` : ""}
                         </li>
                     `).join("")}
@@ -512,9 +893,10 @@ function renderRxAnalysis(data) {
         : "";
 
     const uncheckedBlock = unchecked.length
-        ? `<p class="rx-unchecked">Not checked: ${unchecked
-            .map((item) => escapeHtml(item.brand_name || "a product"))
-            .join(", ")} \u2014 ${escapeHtml(unchecked[0].reason)}</p>`
+        ? `<p class="rx-unchecked">${escapeHtml(t("rxNotChecked", {
+            names: unchecked.map((item) => item.brand_name || "—").join("، "),
+            reason: unchecked[0].reason,
+        }))}</p>`
         : "";
 
     box.innerHTML = `
@@ -538,10 +920,10 @@ async function runExtraction() {
 
     if (!state.file) {
         if (state.fromHistory) {
-            showToast("This is a saved scan. Choose a new image to scan again.", true);
+            showToast(t("toastSavedScan"), true);
             return;
         }
-        showToast("Choose a prescription image first.", true);
+        showToast(t("toastNoImage"), true);
         return;
     }
 
@@ -550,7 +932,7 @@ async function runExtraction() {
 
     elements.extractButton.disabled = true;
     elements.resultsPanel.setAttribute("aria-busy", "true");
-    setStatus("working", "Reading…");
+    setStatus("working", "statusReading");
     showLoading();
 
     try {
@@ -574,24 +956,29 @@ async function runExtraction() {
         if (requestId !== state.requestId) return;
 
         if (!response.ok || !data || !data.success) {
-            throw new Error(
+            const failure = new Error(
                 data && data.error
                     ? data.error
                     : `The server returned an error (${response.status}).`
             );
+            if (data && typeof data.code === "string") failure.apiCode = data.code;
+            throw failure;
         }
 
         renderResult(data);
-        setStatus("done", "Completed");
+        setStatus("done", "statusDone");
         saveToHistory(data);
-        showToast(`Prescription read — ${data.medicines.length} medicine${data.medicines.length === 1 ? "" : "s"} found.`);
+        showToast(t("toastRead", {
+            count: data.medicines.length,
+            word: data.medicines.length === 1 ? t("medicineOne") : t("medicineMany"),
+        }));
     } catch (error) {
         if (requestId !== state.requestId) return;
 
         console.error(error);
-        setStatus("error", "Not recognized");
-        showError(error.message || "Could not reach the OCR server.");
-        showToast("Extraction failed. Please try again.", true);
+        setStatus("error", "statusError");
+        showError(describeError(error));
+        showToast(t("toastFailed"), true);
     } finally {
         state.busy = false;
 
@@ -680,13 +1067,13 @@ function relativeTime(timestamp) {
     const diff = Date.now() - timestamp;
     const minutes = Math.round(diff / 60000);
 
-    if (minutes < 1) return "Just now";
-    if (minutes < 60) return `${minutes} min ago`;
+    if (minutes < 1) return t("justNow");
+    if (minutes < 60) return t("minutesAgo", { count: minutes });
 
     const hours = Math.round(minutes / 60);
-    if (hours < 24) return `${hours} h ago`;
+    if (hours < 24) return t("hoursAgo", { count: hours });
 
-    return new Date(timestamp).toLocaleDateString(undefined, {
+    return new Date(timestamp).toLocaleDateString(currentLang === "ar" ? "ar-EG" : undefined, {
         day: "2-digit",
         month: "short",
     });
@@ -717,7 +1104,7 @@ function renderHistory(entries = readHistory()) {
                         <span class="history-title">${escapeHtml(title)}</span>
                         <span class="history-sub">${escapeHtml(meta)}</span>
                         <span class="history-tags">
-                            <span class="history-tag">${count} ${count === 1 ? "medicine" : "medicines"}</span>
+                            <span class="history-tag">${escapeHtml(count === 1 ? t("tagMedicine", { count }) : t("tagMedicines", { count }))}</span>
                             <span class="history-tag">${Math.round(entry.confidence)}%</span>
                         </span>
                     </span>
@@ -754,7 +1141,7 @@ function restoreHistory(id) {
     if (entry.thumbnail) {
         elements.previewImage.src = entry.thumbnail;
         elements.fileName.textContent = entry.filename;
-        elements.fileSize.textContent = "Saved scan";
+        elements.fileSize.textContent = t("savedScan");
         elements.preview.hidden = false;
         elements.dropzone.hidden = true;
     } else {
@@ -765,7 +1152,7 @@ function restoreHistory(id) {
     elements.extractButton.disabled = true;
 
     renderResult(entry);
-    setStatus("done", "Saved scan");
+    setStatus("done", "statusSaved");
 
     document.querySelector(".workspace").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -778,7 +1165,7 @@ async function loadSample(index = 0) {
     if (state.busy) return;
 
     elements.sampleButton.disabled = true;
-    setStatus("working", "Loading sample…");
+    setStatus("working", "statusLoadingSample");
 
     try {
         const response = await fetch(SAMPLES[index % SAMPLES.length]);
@@ -794,7 +1181,7 @@ async function loadSample(index = 0) {
         await runExtraction();
     } catch (error) {
         console.error(error);
-        setStatus("error", "Sample failed");
+        setStatus("error", "statusSampleFailed");
         showError(error.message || "Could not load the sample image.");
     } finally {
         elements.sampleButton.disabled = false;
@@ -807,25 +1194,25 @@ async function loadSample(index = 0) {
 
 function buildTextReport(result) {
     const patient = result.patient || {};
-    const lines = ["Roshtaty — Prescription summary", "=".repeat(32)];
+    const lines = [t("reportTitle"), "=".repeat(32)];
 
-    if (patient.name) lines.push(`Patient: ${patient.name}`);
-    if (patient.age) lines.push(`Age: ${patient.age}`);
-    if (patient.date) lines.push(`Date: ${patient.date}`);
-    if (patient.doctor) lines.push(`Doctor: ${patient.doctor}`);
+    if (patient.name) lines.push(`${t("reportPatient")}: ${patient.name}`);
+    if (patient.age) lines.push(`${t("reportAge")}: ${patient.age}`);
+    if (patient.date) lines.push(`${t("reportDate")}: ${patient.date}`);
+    if (patient.doctor) lines.push(`${t("reportDoctor")}: ${patient.doctor}`);
     if (patient.name || patient.age || patient.date || patient.doctor) lines.push("");
 
     (result.medicines || []).forEach((medicine, index) => {
         lines.push(`${index + 1}. ${medicine.name}${medicine.strength ? ` ${medicine.strength}` : ""}${medicine.form ? ` (${medicine.form})` : ""}`);
-        if (medicine.dose) lines.push(`   Dose: ${medicine.dose}`);
-        if (medicine.frequency) lines.push(`   Frequency: ${medicine.frequency}`);
-        if (medicine.duration) lines.push(`   Duration: ${medicine.duration}`);
-        if (medicine.instructions) lines.push(`   Notes: ${medicine.instructions}`);
+        if (medicine.dose) lines.push(`   ${t("dose")}: ${medicine.dose}`);
+        if (medicine.frequency) lines.push(`   ${t("frequency")}: ${medicine.frequency}`);
+        if (medicine.duration) lines.push(`   ${t("duration")}: ${medicine.duration}`);
+        if (medicine.instructions) lines.push(`   ${t("reportNotes")}: ${medicine.instructions}`);
         lines.push("");
     });
 
     if (result.raw_text) {
-        lines.push("-".repeat(32), "Raw OCR text", "-".repeat(32), result.raw_text);
+        lines.push("-".repeat(32), t("reportRaw"), "-".repeat(32), result.raw_text);
     }
 
     return lines.join("\n");
@@ -833,7 +1220,7 @@ function buildTextReport(result) {
 
 function buildCsv(result) {
     const escapeCell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
-    const rows = [["Medicine", "Strength", "Form", "Dose", "Frequency", "Duration", "Instructions"]];
+    const rows = [t("csvHeaders")];
 
     (result.medicines || []).forEach((medicine) => {
         rows.push([
@@ -857,7 +1244,7 @@ async function copyReport() {
 
     try {
         await navigator.clipboard.writeText(text);
-        showToast("Summary copied to clipboard.");
+        showToast(t("toastCopied"));
     } catch {
         const area = document.createElement("textarea");
         area.value = text;
@@ -869,7 +1256,7 @@ async function copyReport() {
         const copied = document.execCommand("copy");
         area.remove();
 
-        showToast(copied ? "Summary copied to clipboard." : "Copy failed — use the download buttons.", !copied);
+        showToast(copied ? t("toastCopied") : t("toastCopyFailed"), !copied);
     }
 }
 
@@ -921,13 +1308,13 @@ elements.copyButton.addEventListener("click", copyReport);
 elements.downloadTxt.addEventListener("click", () => {
     if (!state.result) return;
     downloadFile(safeFileName(state.result, "txt"), buildTextReport(state.result), "text/plain;charset=utf-8");
-    showToast(".txt report downloaded.");
+    showToast(t("toastTxt"));
 });
 
 elements.downloadCsv.addEventListener("click", () => {
     if (!state.result) return;
     downloadFile(safeFileName(state.result, "csv"), buildCsv(state.result), "text/csv;charset=utf-8");
-    showToast(".csv spreadsheet downloaded.");
+    showToast(t("toastCsv"));
 });
 
 function resetToNewScan() {
@@ -942,7 +1329,7 @@ elements.headerNewScan.addEventListener("click", resetToNewScan);
 elements.clearHistory.addEventListener("click", () => {
     writeHistory([]);
     renderHistory([]);
-    showToast("Scan history cleared.");
+    showToast(t("toastCleared"));
 });
 
 /* --------------------------------------------------------------------------
@@ -972,6 +1359,27 @@ function ocrMenuOpen() {
 /* Engine ids the server reported, or null while that is still unknown. */
 let ocrModelsAvailable = null;
 
+/* Languages the server says it can read, read from /api/health and never assumed.
+   It reports either ocr_language ("eng") or ocr_languages (["eng", "ara"]). */
+let ocrLanguages = null;
+
+function engineReadsArabic() {
+    if (!Array.isArray(ocrLanguages)) return false;
+    return ocrLanguages.some((item) => {
+        const lang = String(item || "").toLowerCase();
+        return lang === "ar" || lang === "ara" || lang === "arabic" || lang.startsWith("ar-");
+    });
+}
+
+/* Keeps the "not installed here" tags in the current language. */
+function updateEngineTagText() {
+    for (const option of ocrModelOptions()) {
+        const tag = option.querySelector(".ocr-engine-option-tag");
+        if (!tag || tag.hidden) continue;
+        tag.textContent = t("tagNotInstalled");
+    }
+}
+
 function updateOcrNote() {
     const note = elements.ocrEngineNote;
     const value = elements.ocrEngine.value;
@@ -984,13 +1392,19 @@ function updateOcrNote() {
 
     if (!ocrModelsAvailable.length) {
         note.hidden = false;
-        note.textContent = "This server has no OCR engine installed, so photo scanning cannot run here.";
+        note.textContent = t("noteNoEngine");
         return;
     }
 
     if (!ocrModelsAvailable.includes(value)) {
         note.hidden = false;
-        note.textContent = `${ocrModelLabel(value)} is not installed on this server. Choose Tesseract, or install the PaddleOCR packages to use it.`;
+        note.textContent = t("noteEngineMissing", { name: ocrModelLabel(value) });
+        return;
+    }
+
+    if (currentLang === "ar" && !engineReadsArabic(value)) {
+        note.hidden = false;
+        note.textContent = t("noteNoArabic");
         return;
     }
 
@@ -1071,6 +1485,15 @@ document.addEventListener("keydown", (event) => {
 
 selectOcrModel(elements.ocrEngine.value);
 
+applyLanguage(storedLang());
+
+document.querySelectorAll(".lang-button").forEach((button) => {
+    button.addEventListener("click", () => {
+        if (button.dataset.lang === currentLang) return;
+        setLanguage(button.dataset.lang);
+    });
+});
+
 async function loadOcrEngines() {
     let engines = null;
 
@@ -1079,6 +1502,8 @@ async function loadOcrEngines() {
         if (response.ok) {
             const data = await response.json();
             if (Array.isArray(data.ocr_engines)) engines = data.ocr_engines;
+            if (Array.isArray(data.ocr_languages)) ocrLanguages = data.ocr_languages;
+            else if (typeof data.ocr_language === "string") ocrLanguages = [data.ocr_language];
         }
     } catch {
         // Leave every model selectable if the server cannot report its engines.
@@ -1094,11 +1519,13 @@ async function loadOcrEngines() {
         const tag = option.querySelector(".ocr-engine-option-tag");
         if (tag) {
             tag.hidden = available;
-            tag.textContent = available ? "" : "not installed here";
+            tag.textContent = available ? "" : t("tagNotInstalled");
         }
     }
 
-    if (engines.includes("paddle-en") && elements.ocrEngine.value !== "paddle-en") {
+    if (currentLang === "ar" && engines.includes("paddle-ar")) {
+        selectOcrModel("paddle-ar");
+    } else if (engines.includes("paddle-en") && currentLang !== "ar" && elements.ocrEngine.value !== "paddle-en") {
         selectOcrModel("paddle-en");
     } else {
         updateOcrNote();

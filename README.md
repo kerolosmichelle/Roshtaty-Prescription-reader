@@ -1,10 +1,10 @@
-﻿# Roshtaty – Prescription Reader
+# Roshtaty - Prescription Reader
 
-Roshtaty is a web application I built to make reading medical prescriptions easier. It takes an image of a printed or handwritten prescription, extracts the text, and organizes the information into a medicine list that is easier to read.
+Roshtaty reads a photo of a prescription and turns it into text plus a medicine list you can check. OpenCV cleans up the image, Tesseract reads the text, and a rule-based parser picks out medicine names, strengths, doses and durations. It is a small Flask app with a browser front end.
 
-The goal is to reduce the time spent reading prescription details and make the extracted information easier to review. Since handwriting and image quality can affect the results, the original prescription should always be checked before relying on the extracted information.
+**Roshtaty is a reading aid, not a prescription.** It does not diagnose, prescribe or confirm a dose. Always read the original prescription, and ask the pharmacist or doctor about anything that looks wrong or unclear.
 
-## What the Project Can Do
+## What you need
 
 - **Upload prescriptions:** Select an image or drag and drop it into the application. Supported formats include JPG, PNG, WEBP, BMP, and TIFF, with a maximum file size of 10 MB.
 - **Extract text from images:** OpenCV prepares the image for reading, and Tesseract OCR extracts the text. The application tries different image-processing approaches to improve the result.
@@ -107,144 +107,134 @@ Roshtaty-Prescription-reader/
 
 Before running the application, make sure you have:
 
-- Python 3.10 or later
+- Python 3.10 or newer (3.14 works)
 - Tesseract OCR 5.x
-- The Python packages listed in `backend/requirements.txt`
+- Git, to clone the repo
 
-On Windows, Tesseract can be installed using the [UB Mannheim Windows installer](https://github.com/UB-Mannheim/tesseract/wiki).
+### Install Tesseract
 
-### Installation
+Windows: use the [UB Mannheim installer](https://github.com/UB-Mannheim/tesseract/wiki) and keep the default folder, `C:\Program Files\Tesseract-OCR`. The app looks there by itself, so PATH does not need changing. Under "Additional language data", tick Arabic if you want Arabic scans.
 
-Clone the repository and enter the project directory:
+macOS: `brew install tesseract` (Arabic: `brew install tesseract-lang`)
+
+Debian/Ubuntu: `sudo apt install tesseract-ocr` (Arabic: `sudo apt install tesseract-ocr-ara`)
+
+## Set up and run
+
+Clone the repo and open a terminal in its folder:
 
 ```bash
 git clone https://github.com/kerolosmichelle/Roshtaty-Prescription-reader.git
 cd Roshtaty-Prescription-reader
 ```
 
-Create and activate a virtual environment:
+Windows, in PowerShell:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\setup.ps1
+.\run.ps1
 ```
 
-Install the required Python packages:
+If PowerShell blocks the scripts, run them like this:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+powershell -ExecutionPolicy Bypass -File .\run.ps1
+```
+
+macOS or Linux:
 
 ```bash
-python -m pip install -r backend/requirements.txt
+chmod +x setup.sh run.sh     # only if git dropped the executable bit
+./setup.sh
+./run.sh
 ```
 
-If PowerShell does not allow the activation script to run, you can install the packages using `.venv\Scripts\python.exe` instead.
+`setup` makes a virtual environment in `.venv`, installs `requirements-lite.txt`, and checks Tesseract. `run` starts the app and prints the address. Open **http://127.0.0.1:5000**. Ctrl+C stops it.
 
-### Configure Tesseract
+If port 5000 is busy, use another one: `PORT=5001 ./run.sh` on macOS/Linux, or `$env:PORT=5001; .\run.ps1` on Windows.
 
-Make sure Tesseract is installed and accessible to the application. If it is not available through your system PATH, configure the executable path using the `TESSERACT_CMD` environment variable, if supported by the current configuration.
+The scripts never install Tesseract for you. When it is missing they print the exact command to run.
 
-The OCR language defaults to English. Arabic recognition requires the appropriate Arabic language data to be installed and configured.
+`start.bat` still works on Windows if you prefer it: it sets up `.venv`, installs the packages and opens the browser for you.
 
-### Enable PaddleOCR
+## What you should see
 
-Install the optional packages in the same virtual environment to enable the PaddleOCR choices in the scanner.
+- The upload page, with two sample prescriptions you can try without a photo.
+- After a scan: the raw text, the medicine list, and the OCR confidence, word count and processing time.
+- `http://127.0.0.1:5000/api/health` shows what the server has. On a plain install it reports `"ocr_engines": ["tesseract"]`.
+
+## PaddleOCR is optional
+
+The scanner can also use PaddleOCR for English and Arabic. It needs its own packages:
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r backend\requirements-paddle.txt
 ```
 
-If your virtual environment previously used `opencv-python-headless`, uninstall that package before installing the PaddleOCR requirements. Both OpenCV packages use the `cv2` namespace.
-
-PaddleOCR uses Learnova's model choices for local image recognition. The English mode uses PP-OCRv6 Small for detection and recognition. The Arabic mode uses the same detector and the Arabic PP-OCRv5 Mobile recognizer. Use **Raw text** to review Arabic scans. The model files are downloaded on first use and recognition runs on the local CPU. The browser defaults to PaddleOCR (English) when the optional packages are installed.
-
-### Run the Application
-
-On Windows, double-click `start.bat` to start the app. It creates the project's virtual environment if needed and opens the browser once the server is ready.
-
-Start the Flask application:
-
 ```bash
-python backend/app.py
+.venv/bin/python -m pip install -r backend/requirements-paddle.txt
 ```
 
-If the application starts successfully, open the local address configured by Flask in your browser. The default address for the original application is:
+If you had `opencv-python-headless` installed in the same environment, remove it first: both OpenCV builds use the `cv2` name.
 
-http://127.0.0.1:5000
+**On Python 3.14 PaddleOCR cannot be installed yet.** The current paddlepaddle release has wheels up to Python 3.13. Setup says so and carries on. The app runs on Tesseract, and the Paddle choices stay greyed out in the scanner instead of failing.
 
-The actual startup command and address may depend on the current backend configuration.
+## Screenshots
 
-## API
+The `screenshots/` folder holds captures of the app: `01-upload-empty.png` and `02-upload-selected.png` for the upload screen, `03b-results-workspace.png` and `04-results-full.png` for a scan result, `05-history.png` for the scan history, `08-mobile-results.png` for a phone-sized window, and `code/` for the source files as code images. They were taken before the latest interface changes, so the colours and layout may differ from what you see.
 
-The original prescription-reading interface uses a POST endpoint to submit an image for text extraction. The project also contains versioned API routes for medicine-related and safety-related functionality.
+![Prescription results workspace](screenshots/03b-results-workspace.png)
 
-### Prescription Extraction
+## Tests
 
-The original interface uses:
+The parser and matcher tests use the standard library, so no extra package is needed:
 
-`POST /extract-text`
+```bash
+.venv/bin/python -m unittest discover -s backend/tests -t backend
+```
 
-The endpoint also supports the alias:
+On Windows: `.venv\Scripts\python.exe -m unittest discover -s backend\tests -t backend`
 
-`POST /api/extract`
+## Project layout
 
-The request uses `multipart/form-data` with an `image` field. The optional `ocr_engine` field accepts `tesseract`, `paddle-en`, or `paddle-ar`. Requests that omit it use Tesseract. The response identifies the engine that ran.
+```text
+backend/            Flask app, OCR, parser, matcher, tests
+  app.py            the server and its endpoints
+  ocr.py            OpenCV preprocessing and Tesseract
+  paddle_reader.py  optional PaddleOCR engines
+  parser.py         turns OCR text into medicines and patient details
+  services/         matcher, interaction checks, the analysis pipeline
+  tests/            unittest suite
+frontend/           index.html, style.css, script.js, sample images
+data/               medicine database and the evaluation set
+screenshots/        app screenshots
+requirements-lite.txt   packages without PaddleOCR
+```
 
-A successful response can contain:
+## Endpoints
 
-- Extracted text
-- OCR confidence and word count
-- Detected medicines and their available details
-- Patient information, when readable
-- Processing time
+- `POST /extract-text` (alias `POST /api/extract`) takes a `multipart/form-data` upload in the field `image`, plus an optional `ocr_engine` of `tesseract`, `paddle-en` or `paddle-ar`. Without `ocr_engine` it uses Tesseract.
+- `GET /api/health` reports status, the OCR language and the engines actually available.
+- `POST /api/medicines/lookup` searches the medicine database for a short piece of text.
 
-The exact response fields depend on the active backend implementation.
+Accepted images: JPG, PNG, WEBP, BMP, TIFF, up to 10 MB.
 
-### Health Check
+## Evaluation set
 
-The original application also defines:
-
-`GET /api/health`
-
-This endpoint reports service information such as status and OCR configuration.
-
-## Privacy and Data Handling
-
-Prescription images may contain sensitive personal information. The original OCR workflow is designed to remove uploaded images from its temporary upload directory after processing.
-
-However, this should not be treated as a guarantee that every part of the current application is automatically private. Database records, browser history, server logs, and deployment settings must also be reviewed before using real patient information.
-
-For testing and demonstrations, use sample or appropriately anonymized prescriptions.
-
-## Evaluation Set
-
-`data/training/` holds a 100,000 case set of OCR-style prescription lines, each
-with the product row it was built from, plus the scripts that build it and
-measure the medicine matcher against it.
+`data/training/` holds a 100,000 case set of OCR-style prescription lines and the scripts that build and measure it:
 
 ```bash
 python3 backend/tools/build_ocr_eval_set.py --out data/training
 python3 backend/tools/evaluate_matcher.py --split both
 ```
 
-The held-out split is mangled with a different seed from the train split, so the
-held-out number is the one to read. The set measures how well the matcher
-recovers the right product from damaged text. It does not measure clinical
-accuracy, and it does not train or measure the OCR engine, which would need real
-prescription images with labelled text. `data/training/README.md` has the
-results, the damage the lines carry, and the caveats.
+It measures how well the matcher recovers the right product from damaged text. It does not measure clinical accuracy, and it does not measure the OCR engine. `data/training/README.md` has the numbers and the caveats.
 
-## Limitations
+## Privacy
 
-Handwritten prescriptions can be difficult to read, and OCR may misinterpret medicine names, strengths, or dosage instructions. Extracted information may also be incomplete or incorrectly categorized.
-
-Roshtaty is a prescription-reading and information-organizing tool. It does not diagnose medical conditions, prescribe medicines, or replace a doctor's or pharmacist's judgment.
-
-**Always compare the extracted information with the original prescription and ask a qualified healthcare professional to clarify anything uncertain.**
-
-## About the Project
-
-I developed Roshtaty to explore how image processing and OCR can be used to make prescription information easier to read and organize. Building it involved working with a Python backend, a browser-based interface, image preprocessing, and text parsing.
-
-The project is a work in progress, and I plan to continue improving its accuracy, reliability, and usability.
+Prescription images can carry personal data. Uploads are deleted after each request, but the browser history, server logs and any deployment still need reviewing before real patient data goes near this app. Use sample or anonymised prescriptions for testing.
 
 ## License
 
-No license has been specified yet. Please check the repository's licensing terms before reusing or distributing this project.
+No license has been set yet. Ask before reusing or distributing this code.

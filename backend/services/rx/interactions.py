@@ -143,12 +143,25 @@ class InteractionEngine:
             },
         }
 
+    @staticmethod
+    def _add_medicine(finding: dict, medicine: dict) -> None:
+        """Add a medicine to a finding once, keyed by the product row it is."""
+        key = (medicine.get("tier"), medicine.get("product_id"))
+        for existing in finding["medicines"]:
+            if (existing.get("tier"), existing.get("product_id")) == key:
+                return
+        finding["medicines"].append(medicine)
+
     def check(self, picked: list[dict]) -> dict:
         """Check every pair of picked medicines. Returns findings and gaps."""
         self._load_pairs()
         findings: list[dict] = []
         unchecked: list[dict] = []
         seen: set[tuple] = set()
+        # One finding per rule and per pair of active ingredients. The same drug
+        # can sit on two lines under two product rows ("Ciproxin" and
+        # "Ciprofloxacin"), and that is one conflict to review, not two.
+        by_ingredient_pair: dict[tuple, dict] = {}
 
         prepared = []
         for item in picked:
@@ -259,21 +272,25 @@ class InteractionEngine:
                             # A context flag means the label wording is narrower
                             # than a plain contraindication, so it is a review item.
                             effective = "medium" if pair.get("context_flag") else severity
-                            dedupe = (rule, key, frozenset((left_key, right_key)))
-                            if dedupe in seen:
+                            left_label = self._medicine_label(left["item"])
+                            right_label = self._medicine_label(right["item"])
+                            dedupe = (rule, key)
+                            existing = by_ingredient_pair.get(dedupe)
+                            if existing is not None:
+                                self._add_medicine(existing, left_label)
+                                self._add_medicine(existing, right_label)
                                 continue
-                            seen.add(dedupe)
-                            findings.append(
-                                self._label_finding(
-                                    rule,
-                                    effective,
-                                    pair,
-                                    self._medicine_label(left["item"]),
-                                    self._medicine_label(right["item"]),
-                                    ingredient_a,
-                                    ingredient_b,
-                                )
+                            finding = self._label_finding(
+                                rule,
+                                effective,
+                                pair,
+                                left_label,
+                                right_label,
+                                ingredient_a,
+                                ingredient_b,
                             )
+                            by_ingredient_pair[dedupe] = finding
+                            findings.append(finding)
 
         order = {"high": 0, "medium": 1, "low": 2}
         findings.sort(key=lambda item: (order.get(item["severity"], 3), item["rule"]))

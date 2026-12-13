@@ -64,6 +64,40 @@ class LabelPairs(unittest.TestCase):
         self.assertEqual(finding["severity"], "medium")
 
 
+class OneFindingPerIngredientPair(unittest.TestCase):
+    """A drug written on two lines is one conflict, not two cards.
+
+    "Ciproxin" and "Ciprofloxacin" are two product rows that both carry
+    ciprofloxacin. Paired with tizanidine they used to produce the same
+    "Label interaction: Ciprofloxacin with Tizanidine" card twice, so the panel
+    counted four conflicts for a prescription with two real ones.
+    """
+
+    LINES = ("Ciproxin 500mg tab", "Ciprofloxacin 500mg tab", "Tizanidine 2mg tab")
+
+    def test_the_same_pair_from_two_product_rows_is_one_finding(self):
+        result = check(*self.LINES)
+        cautions = [finding for finding in result["findings"] if finding["rule"] == "label_caution"]
+        self.assertEqual(len(cautions), 1, [finding["title"] for finding in cautions])
+        self.assertEqual(cautions[0]["title"], "Label interaction: Ciprofloxacin with Tizanidine")
+
+    def test_the_one_finding_keeps_every_product_that_carries_the_pair(self):
+        finding = next(
+            item for item in check(*self.LINES)["findings"] if item["rule"] == "label_caution"
+        )
+        brands = [medicine["brand_name"] for medicine in finding["medicines"]]
+        self.assertEqual(len(brands), 3, brands)
+        self.assertEqual(len(set(brands)), 3, brands)
+
+    def test_no_two_findings_share_a_rule_and_an_ingredient_pair(self):
+        result = check(*self.LINES, "Brufen 400mg tab", "Aggrex 75mg tab")
+        keys = [
+            (finding["rule"], tuple(sorted(finding["ingredients"])))
+            for finding in result["findings"]
+        ]
+        self.assertEqual(len(keys), len(set(keys)), keys)
+
+
 class TwoAntibiotics(unittest.TestCase):
     def test_two_antibiotics_are_flagged(self):
         result = check("Zithromax tab 500mg", "Augmentin 1gm tab")

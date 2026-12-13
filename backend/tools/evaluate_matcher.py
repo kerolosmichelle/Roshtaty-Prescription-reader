@@ -59,7 +59,7 @@ SPLIT_FILES = {
     "heldout": "ocr_eval_heldout.jsonl.gz",
     "arabic": "arabic_eval_heldout.jsonl.gz",
 }
-REAL_FILE = "real_prescription_lines.jsonl"
+HAND_FILE = "hand_transcribed_prescription_lines.jsonl"
 
 BANDS = ("high", "medium", "low")
 
@@ -465,10 +465,16 @@ def main() -> int:
     pending = False
 
     for split in splits:
-        path = os.path.join(args.data_dir, REAL_FILE if split == "real" else SPLIT_FILES[split])
+        path = os.path.join(args.data_dir, HAND_FILE if split == "real" else SPLIT_FILES[split])
         if not os.path.isfile(path):
             print(f"missing {path}, run backend/tools/build_ocr_eval_set.py first", file=sys.stderr)
             return 2
+        if split == "real":
+            print(
+                f"{split}: these lines were transcribed by hand from the prescription photo, "
+                "not produced by any OCR engine. They measure the matcher, not the reader.",
+                flush=True,
+            )
         cases = read_cases(path, args.sample, args.sample_seed)
         raw_path = os.path.join(raw_dir, f"{split}.jsonl")
         if args.rebuild and os.path.isfile(raw_path):

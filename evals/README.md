@@ -86,8 +86,9 @@ produced.
 - **The handwriting variants are typefaces, not doctors' hands.** Caveat,
   Patrick Hand and Gulzar are cleaner than a real prescription. Treat the
   handwriting rows as an upper bound; the honest evidence for real handwriting
-  is still `data/training/real_prescription_lines.jsonl`, the three lines from
-  his own prescription.
+  is still `data/training/hand_transcribed_prescription_lines.jsonl`: three lines
+  transcribed by hand from his own prescription, which the reader itself cannot
+  read (0 of 3 medicines). They are ground truth, not reader output.
 - **The numbers belong to one OCR install.** Tesseract's version and its
   traineddata change the text, and the table changes with it. The header of
   every run prints the Tesseract version, `OCR_LANG` and the languages that were

@@ -19,7 +19,7 @@ from parser import parse_prescription  # noqa: E402
 from services.rx import normalize  # noqa: E402
 from services.rx.fuzzy_match import get_index  # noqa: E402
 from services.rx import messages  # noqa: E402
-from services.rx.line_filter import classify_line  # noqa: E402
+from services.rx.line_filter import classify_line, classify_lines  # noqa: E402
 from services.rx.pipeline import analyse_text  # noqa: E402
 
 INDEX = get_index()
@@ -166,6 +166,46 @@ class ArabicLineLabels(unittest.TestCase):
 
     def test_the_rx_marker(self):
         self.assertEqual(classify_line("روشتة")["kind"], "rx_marker")
+
+
+class ArabicPageFurniture(unittest.TestCase):
+    """The header of an Arabic page is never a medicine.
+
+    On a real Arabic page these lines were matched as drugs: the hospital became
+    Eltroxin, the department became Asmalair, the doctor's name became Nortens.
+    """
+
+    def test_hospital_name(self):
+        self.assertEqual(classify_line("مستشفى الشفاء التخصصي")["kind"], "doctor")
+
+    def test_department(self):
+        self.assertEqual(classify_line("قسم القلب والصدر")["kind"], "doctor")
+
+    def test_doctor_with_a_title(self):
+        self.assertEqual(classify_line("د. نورهان عادل")["kind"], "doctor")
+
+    def test_doctor_with_a_garbled_title(self):
+        self.assertEqual(classify_line("ل نورهان عادل")["kind"], "doctor")
+
+    def test_address_and_phone(self):
+        self.assertEqual(
+            classify_line("8 شارع قصر العيني, القاهرة | ت: 4411236402")["kind"], "doctor"
+        )
+
+    def test_a_name_above_the_rx_block_is_furniture(self):
+        page = "ل نورهان عادل\nروشتة\n١- أبيمول ٥٠٠ مجم قرص ٣ مرات يوميا\n"
+        labels = classify_lines(page)
+        self.assertEqual(labels[0]["kind"], "doctor")
+        self.assertEqual(labels[1]["kind"], "rx_marker")
+        self.assertEqual(labels[2]["kind"], "medicine")
+
+    def test_a_medicine_with_a_dose_above_the_marker_stays_a_medicine(self):
+        labels = classify_lines("أبيمول ٥٠٠ مجم قرص\nروشتة\n")
+        self.assertEqual(labels[0]["kind"], "medicine")
+
+    def test_a_medicine_line_that_names_a_hospital_is_still_a_medicine(self):
+        self.assertEqual(classify_line("أبيمول ٥٠٠ مجم قرص مستشفى")["kind"], "medicine")
+
 
 
 class ArabicMedicineNames(unittest.TestCase):

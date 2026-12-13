@@ -6,6 +6,7 @@ variants a second keyboard or a second OCR reading gives.
 """
 
 import os
+import re
 import sys
 import unittest
 
@@ -17,7 +18,9 @@ from ocr_languages import resolve_languages  # noqa: E402
 from parser import parse_prescription  # noqa: E402
 from services.rx import normalize  # noqa: E402
 from services.rx.fuzzy_match import get_index  # noqa: E402
+from services.rx import messages  # noqa: E402
 from services.rx.line_filter import classify_line  # noqa: E402
+from services.rx.pipeline import analyse_text  # noqa: E402
 
 INDEX = get_index()
 
@@ -211,6 +214,61 @@ class OcrLanguage(unittest.TestCase):
     def test_an_unknown_language_is_an_error(self):
         with self.assertRaises(ValueError):
             resolve_languages("klingon", {"eng"})
+
+
+class ArabicGeneratedText(unittest.TestCase):
+    """The sentences the API writes itself, not the OCR text."""
+
+    TEXT = "Rx\n1- Ciprofloxacin 500mg tab\n2- Tizanidine 2mg tab\n3- Ciproxin 500mg tab\n"
+
+    def arabic(self):
+        return analyse_text(self.TEXT, language="ar")
+
+    def test_the_disclaimer_is_arabic(self):
+        self.assertRegex(self.arabic()["disclaimer"], r"[\u0600-\u06ff]")
+
+    def test_every_finding_is_arabic(self):
+        for finding in self.arabic()["interactions"]:
+            self.assertRegex(finding["title"], r"[\u0600-\u06ff]")
+            self.assertRegex(finding["message"], r"[\u0600-\u06ff]")
+            self.assertIn(finding["severity_label"], {"خطير", "متوسط", "منخفض"})
+
+    def test_drug_names_are_not_translated(self):
+        finding = next(
+            item for item in self.arabic()["interactions"] if item["rule"] == "label_caution"
+        )
+        self.assertIn("Ciprofloxacin", finding["title"])
+        self.assertIn("Tizanidine", finding["title"])
+
+    def test_the_quote_stays_english_with_an_arabic_note(self):
+        finding = next(
+            item for item in self.arabic()["interactions"] if item["rule"] == "label_caution"
+        )
+        self.assertTrue(finding["evidence"]["label_quote"])
+        self.assertIn("بالإنجليزية", finding["message"])
+
+    def test_review_reasons_are_arabic(self):
+        for medicine in self.arabic()["medicines"]:
+            if medicine["review_reason"]:
+                self.assertRegex(medicine["review_reason"], r"[\u0600-\u06ff]")
+
+    def test_english_output_is_untouched(self):
+        result = analyse_text(self.TEXT)
+        self.assertTrue(result["disclaimer"].startswith("Every line that looks like a medicine"))
+        self.assertIn(
+            "Label interaction: Ciprofloxacin with Tizanidine",
+            [finding["title"] for finding in result["interactions"]],
+        )
+        for finding in result["interactions"]:
+            self.assertNotIn("severity_label", finding)
+
+    def test_language_codes(self):
+        self.assertEqual(messages.language_code("ar"), "ar")
+        self.assertEqual(messages.language_code("ar-EG"), "ar")
+        self.assertEqual(messages.language_code("Arabic"), "ar")
+        self.assertEqual(messages.language_code("عربي"), "ar")
+        self.assertEqual(messages.language_code("en-GB"), "en")
+        self.assertEqual(messages.language_code(None), "en")
 
 
 if __name__ == "__main__":

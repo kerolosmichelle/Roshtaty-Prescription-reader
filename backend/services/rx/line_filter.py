@@ -60,6 +60,8 @@ DATE_LABEL_RE = re.compile(r"^\s*(?:date|dated|d\.?o\.?b)\b\s*[:.\-]?", re.IGNOR
 LETTERHEAD_STRONG_RE = re.compile(
     r"\b(dr|doctor|professor|consultant|specialist|clinic|hospital|polyclinic|"
     r"pharmacy|dispensary|laborator(?:y|ies)|medical\s+cent(?:er|re)|"
+    r"street|st\.|road|rd\.|avenue|ave\.|building|floor|suite|tel|telephone|"
+    r"phone|mobile|fax|address|"
     r"دكتور|دكتورة|عياد[هة]|مستشف[ىي]|صيدلي[هة]|معمل|تحاليل)\b",
     re.IGNORECASE,
 )
@@ -69,12 +71,13 @@ LETTERHEAD_STRONG_RE = re.compile(
 # left alone they match EDICIN and Fam in the drug list.
 LETTERHEAD_SPECIALTY_RE = re.compile(
     r"\b(?:internal|family|general|community|emergency|critical|intensive|"
+    r"child|children|women|men|"
     r"pediatric|paediatric|geriatric|cardio\w*|dermato\w*|ortho\w*|neuro\w*|"
     r"psych\w*|obstetric\w*|gynec\w*|gynaec\w*|gastro\w*|endo\w*|nephro\w*|"
     r"ophthalm\w*|surg\w*|dental|dentistry|physio\w*|nutrition\w*|radiol\w*|"
     r"pathol\w*|an?esth\w*|urol\w*|rheum\w*|pulmon\w*|oncol\w*|hemat\w*|"
     r"hepat\w*|diabet\w*|tropical)\s+"
-    r"(?:medicine|med|surgery|care|clinic|center|centre|department|dept|unit|"
+    r"(?:medicine|med|surgery|care|health|clinic|center|centre|department|dept|unit|"
     r"practice|hospital)\b",
     re.IGNORECASE,
 )
@@ -91,6 +94,8 @@ RX_MARKER_RE = re.compile(
 
 INSTRUCTION_START_RE = re.compile(
     r"^\s*(?:take|use|apply|give|administer|continue|stop|follow|advice|advise|"
+    r"drink|keep|avoid|return|increase|reduce|complete|finish|contact|call|visit|"
+    r"plenty|rest|hydrate|"
     r"notes?|review|investigations?|refer|come\s+back|"
     r"خذ|تناول|استعمل|استخدم|دهان|استمر|ايقاف|تعليمات|ملاحظات|نصائح)\b",
     re.IGNORECASE,
@@ -111,6 +116,15 @@ ARABIC_FURNITURE_RE = re.compile(
 # A line before the Rx marker that carries no dose at all is the page header,
 # whatever words it uses. This is the fallback for a name the OCR garbled, such
 # as "د. نورهان عادل" read as "ل نورهان عادل".
+# Lines that close a page: "This prescription is valid for 30 days from the
+# date of issue.", "Doctor's Signature". They carry a duration, so the dose
+# checks do not catch them, and they are never a medicine.
+FOOTER_RE = re.compile(
+    r"\b(this prescription|prescription is valid|valid for \d+|date of issue|"
+    r"doctor'?s signature|signature|stamp|refill|pharmacist)\b",
+    re.IGNORECASE,
+)
+
 MIN_NAME_LETTERS = 2
 
 
@@ -193,6 +207,9 @@ def classify_line(line: str, patient_hints: list[set[str]] | None = None) -> dic
     if DEPARTMENT_RE.search(text) and not (normalize.strengths(text) or normalize.forms(text)):
         return {"raw": raw, "kind": "doctor", "reason": "letterhead or doctor line"}
 
+    if FOOTER_RE.search(text) and not (normalize.strengths(text) or normalize.forms(text)):
+        return {"raw": raw, "kind": "doctor", "reason": "a footer line"}
+
     if RX_MARKER_RE.match(text):
         return {"raw": raw, "kind": "rx_marker", "reason": "the Rx block marker"}
 
@@ -211,8 +228,14 @@ def classify_line(line: str, patient_hints: list[set[str]] | None = None) -> dic
     if not name_tokens:
         return {"raw": raw, "kind": "instruction", "reason": "dosing words only"}
 
-    if INSTRUCTION_START_RE.match(text) and len(name_tokens) < MIN_NAME_LETTERS:
-        return {"raw": raw, "kind": "instruction", "reason": "dosing words only"}
+    if INSTRUCTION_START_RE.match(text) and (
+        len(name_tokens) < MIN_NAME_LETTERS
+        or not (normalize.strengths(text) or normalize.forms(text))
+    ):
+        # "Drink plenty of water. Return if the fever persists." starts with an
+        # instruction and names no strength or dosage form: it is advice, not a
+        # product, however many words it has.
+        return {"raw": raw, "kind": "instruction", "reason": "advice, not a medicine"}
 
     return {"raw": raw, "kind": "medicine", "reason": "a name plus a dose or form"}
 

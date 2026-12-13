@@ -1,5 +1,5 @@
 ﻿/* ==========================================================================
-   Roshtaty â€” frontend logic
+   Roshtaty — frontend logic
    ========================================================================== */
 
 const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:5000" : "";
@@ -219,10 +219,10 @@ function showError(message) {
     resultActionsState(false);
 
     elements.medicineList.innerHTML = `
-        <div class="medicine-empty" style="padding:30px 20px;">
-            <strong style="display:block;color:#b42318;font-size:14px;margin-bottom:6px;">We could not read this image</strong>
+        <div class="medicine-empty is-error">
+            <strong class="error-title">We could not read this image</strong>
             <span>${escapeHtml(message)}</span>
-            <div style="margin-top:16px;">
+            <div class="error-action">
                 <button class="button button-small button-secondary" id="retryButton" type="button">Try again</button>
             </div>
         </div>
@@ -502,7 +502,7 @@ function renderRxAnalysis(data) {
                             <code>${escapeHtml(rxShorten(medicine.raw_line, 60))}</code>
                             <span class="rx-arrow" aria-hidden="true">\u2192</span>
                             <strong>${escapeHtml(medicine.brand_name || "no product")}</strong>
-                            <span class="rx-band">${escapeHtml(RX_BAND_LABEL[medicine.band] || medicine.band || "")}</span>
+                            <span class="rx-band" data-band="${escapeHtml(medicine.band || "")}">${escapeHtml(RX_BAND_LABEL[medicine.band] || medicine.band || "")}</span>
                             ${medicine.review_reason ? `<em>${escapeHtml(medicine.review_reason)}</em>` : ""}
                         </li>
                     `).join("")}
@@ -550,7 +550,7 @@ async function runExtraction() {
 
     elements.extractButton.disabled = true;
     elements.resultsPanel.setAttribute("aria-busy", "true");
-    setStatus("working", "Readingâ€¦");
+    setStatus("working", "Reading…");
     showLoading();
 
     try {
@@ -584,7 +584,7 @@ async function runExtraction() {
         renderResult(data);
         setStatus("done", "Completed");
         saveToHistory(data);
-        showToast(`Prescription read â€” ${data.medicines.length} medicine${data.medicines.length === 1 ? "" : "s"} found.`);
+        showToast(`Prescription read — ${data.medicines.length} medicine${data.medicines.length === 1 ? "" : "s"} found.`);
     } catch (error) {
         if (requestId !== state.requestId) return;
 
@@ -620,7 +620,7 @@ function writeHistory(entries) {
     try {
         localStorage.setItem(HISTORY_KEY, JSON.stringify(entries));
     } catch {
-        /* Storage may be full or disabled â€” history is a nice-to-have. */
+        /* Storage may be full or disabled — history is a nice-to-have. */
     }
 }
 
@@ -704,7 +704,7 @@ function renderHistory(entries = readHistory()) {
         .map((entry) => {
             const title = entry.patient?.name || entry.filename || "Prescription";
             const meta = entry.patient?.date
-                ? `${entry.patient.date} Â· ${relativeTime(entry.createdAt)}`
+                ? `${entry.patient.date} · ${relativeTime(entry.createdAt)}`
                 : relativeTime(entry.createdAt);
             const count = entry.medicines?.length || 0;
 
@@ -778,7 +778,7 @@ async function loadSample(index = 0) {
     if (state.busy) return;
 
     elements.sampleButton.disabled = true;
-    setStatus("working", "Loading sampleâ€¦");
+    setStatus("working", "Loading sample…");
 
     try {
         const response = await fetch(SAMPLES[index % SAMPLES.length]);
@@ -807,7 +807,7 @@ async function loadSample(index = 0) {
 
 function buildTextReport(result) {
     const patient = result.patient || {};
-    const lines = ["Roshtaty â€” Prescription summary", "=".repeat(32)];
+    const lines = ["Roshtaty — Prescription summary", "=".repeat(32)];
 
     if (patient.name) lines.push(`Patient: ${patient.name}`);
     if (patient.age) lines.push(`Age: ${patient.age}`);
@@ -869,7 +869,7 @@ async function copyReport() {
         const copied = document.execCommand("copy");
         area.remove();
 
-        showToast(copied ? "Summary copied to clipboard." : "Copy failed â€” use the download buttons.", !copied);
+        showToast(copied ? "Summary copied to clipboard." : "Copy failed — use the download buttons.", !copied);
     }
 }
 

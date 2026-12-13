@@ -55,6 +55,7 @@ FORM_FAMILIES = {
     "lotion": "lotion", "vial": "injection", "ampoule": "injection", "injection": "injection",
     "inhaler": "inhaler", "spray": "spray", "suppository": "suppository",
     "oral_drops": "drops", "eye_drops": "drops", "ear_drops": "drops", "drops": "drops",
+    "nasal_drops": "drops", "nasal_spray": "spray",
     "solution": "solution", "patch": "patch",
 }
 

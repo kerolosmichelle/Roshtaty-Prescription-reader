@@ -57,6 +57,26 @@ LETTERHEAD_STRONG_RE = re.compile(
     re.IGNORECASE,
 )
 
+# A letterhead often names the department rather than the doctor: "Internal
+# Medicine", "Family Medicine", "Pediatric Clinic". Those are not medicines, and
+# left alone they match EDICIN and Fam in the drug list.
+LETTERHEAD_SPECIALTY_RE = re.compile(
+    r"\b(?:internal|family|general|community|emergency|critical|intensive|"
+    r"pediatric|paediatric|geriatric|cardio\w*|dermato\w*|ortho\w*|neuro\w*|"
+    r"psych\w*|obstetric\w*|gynec\w*|gynaec\w*|gastro\w*|endo\w*|nephro\w*|"
+    r"ophthalm\w*|surg\w*|dental|dentistry|physio\w*|nutrition\w*|radiol\w*|"
+    r"pathol\w*|an?esth\w*|urol\w*|rheum\w*|pulmon\w*|oncol\w*|hemat\w*|"
+    r"hepat\w*|diabet\w*|tropical)\s+"
+    r"(?:medicine|med|surgery|care|clinic|center|centre|department|dept|unit|"
+    r"practice|hospital)\b",
+    re.IGNORECASE,
+)
+
+DEPARTMENT_RE = re.compile(
+    r"\b(department|dept|division|practice|specialist|consultant|consultation)\b",
+    re.IGNORECASE,
+)
+
 RX_MARKER_RE = re.compile(r"^\s*(?:rx|r\s*/|prescription)\s*[:.\-]?\s*$", re.IGNORECASE)
 
 INSTRUCTION_START_RE = re.compile(
@@ -137,6 +157,14 @@ def classify_line(line: str, patient_hints: list[set[str]] | None = None) -> dic
     if LETTERHEAD_STRONG_RE.search(text) and not (
         normalize.strengths(text) or normalize.forms(text)
     ):
+        return {"raw": raw, "kind": "doctor", "reason": "letterhead or doctor line"}
+
+    if LETTERHEAD_SPECIALTY_RE.search(text) and not (
+        normalize.strengths(text) or normalize.forms(text)
+    ):
+        return {"raw": raw, "kind": "doctor", "reason": "a department letterhead"}
+
+    if DEPARTMENT_RE.search(text) and not (normalize.strengths(text) or normalize.forms(text)):
         return {"raw": raw, "kind": "doctor", "reason": "letterhead or doctor line"}
 
     if RX_MARKER_RE.match(text):

@@ -30,6 +30,22 @@ MEDIUM_BAND = 0.70
 MAX_SPAN_TOKENS = 3
 _FALLBACK_CANDIDATES = 400
 
+# A ratio match, or a pick that contradicts a dosage form or strength written on
+# the line, is never allowed to claim the high band. It can still be the best
+# answer available, but it is said with less certainty and it asks for review.
+UNCERTAIN_CEILING = 0.84
+
+# Two products this close to each other are a coin toss, so the pick is flagged
+# for review even when it lands in the high band.
+AMBIGUITY_GAP = 0.03
+
+# What the rest of the line is worth when it agrees with a product. A dosage
+# form word and a strength spelled out in the product's own name are strong
+# evidence that this row, and not a sibling row, is the one on the paper.
+FORM_BONUS = 0.08
+NAME_STRENGTH_BONUS = 0.04
+COVERAGE_BONUS = 0.04
+
 # Dosage forms that a prescription line usually means, most common first.
 _FORM_ORDER = {
     "tablet": 0, "capsule": 1, "sachet": 2, "syrup": 3, "suspension": 4,
@@ -100,7 +116,12 @@ class MedicineIndex:
                 """
             ):
                 product = dict(row)
-                product["strength_parts"] = {
+                # Official rows often carry the strength inside the name and
+                # leave the strength column empty, so both count.
+                product["name_strength_parts"] = {
+                    part.replace(",", ".") for part in normalize.strengths(product["name"] or "")
+                }
+                product["strength_parts"] = product["name_strength_parts"] | {
                     part.replace(",", ".") for part in normalize.strengths(product["strength_text"] or "")
                 }
                 product["form_family"] = normalize.form_family(product["form_code"])
@@ -284,7 +305,7 @@ class MedicineIndex:
                 "band": "low",
             }
 
-        best_by_alias: dict[int, tuple[float, str, str]] = {}
+        best_by_alias: dict[int, tuple[float, str, str, int]] = {}
         for folded, compact_span in spans:
             slots = self._candidate_slots(compact_span)
             if not slots:
@@ -296,7 +317,7 @@ class MedicineIndex:
                     continue
                 current = best_by_alias.get(slot)
                 if current is None or score > current[0]:
-                    best_by_alias[slot] = (score, kind, folded)
+                    best_by_alias[slot] = (score, kind, folded, len(compact_span))
 
         if not best_by_alias:
             # Last resort: compare the line against every brand name and keep
@@ -313,7 +334,7 @@ class MedicineIndex:
             if best_name:
                 for slot, alias in enumerate(self._aliases):
                     if alias["compact"] == best_name:
-                        best_by_alias[slot] = (best_score, "fuzzy", compact_line)
+                        best_by_alias[slot] = (best_score, "fuzzy", compact_line, len(compact_line))
         if not best_by_alias:
             return {
                 "raw_line": raw,
@@ -327,19 +348,36 @@ class MedicineIndex:
 
         line_strengths = normalize.strengths(raw)
         line_forms = normalize.forms(raw)
+        line_length = max(1, len(normalize.compact(raw)))
         products: dict[tuple[str, int], dict] = {}
 
-        for slot, (score, kind, folded_span) in best_by_alias.items():
+        for slot, (score, kind, folded_span, span_length) in best_by_alias.items():
             alias = self._aliases[slot]
             product = self._products[(alias["tier"], alias["product_id"])]
             strength_confirmed = bool(line_strengths & product["strength_parts"])
+            name_strength_confirmed = bool(line_strengths & product["name_strength_parts"])
             if not strength_confirmed and not line_strengths:
                 # "Zithromax 500" names a strength without its unit.
                 bare = set(_BARE_NUMBER.findall(normalize.fold(raw)))
                 strength_confirmed = bool(bare & {part[: len(part) - len(part.lstrip("0123456789"))]
                                                   for part in product["strength_parts"]})
             form_confirmed = bool(line_forms) and product["form_family"] in line_forms
-            confidence = score + (0.03 if strength_confirmed else 0.0) + (0.03 if form_confirmed else 0.0)
+            # How much of the line this alias explains. The longer name wins a tie
+            # against a shorter one it starts with ("Glucophage Xr" over "Glucophage").
+            coverage = min(1.0, span_length / line_length)
+            adjusted = (
+                score
+                + (FORM_BONUS if form_confirmed else 0.0)
+                + (NAME_STRENGTH_BONUS if name_strength_confirmed else 0.0)
+                + COVERAGE_BONUS * coverage
+            )
+            confidence = adjusted + (0.03 if strength_confirmed else 0.0)
+            if kind == "fuzzy":
+                confidence = min(confidence, UNCERTAIN_CEILING)
+            if line_forms and not form_confirmed:
+                confidence = min(confidence, UNCERTAIN_CEILING)
+            if line_strengths and not strength_confirmed:
+                confidence = min(confidence, UNCERTAIN_CEILING)
             confidence = round(min(1.0, confidence), 3)
 
             key = (alias["tier"], alias["product_id"])
@@ -371,6 +409,9 @@ class MedicineIndex:
                 "has_composition": bool(product["has_composition"]),
                 "score": round(score, 3),
                 "confidence": confidence,
+                "adjusted": round(adjusted, 4),
+                "coverage": round(coverage, 3),
+                "name_strength_confirmed": name_strength_confirmed,
                 "band": band,
                 "matched_on": alias["kind"],
                 "match_type": kind,
@@ -384,12 +425,11 @@ class MedicineIndex:
         ordered = sorted(
             products.values(),
             key=lambda item: (
-                -item["score"],
                 -item["confidence"],
+                -item["adjusted"],
                 _FORM_ORDER.get(item["dosage_form_code"], 20),
+                not item["has_composition"],
                 item["tier"] != "community",
-                not item["strength_confirmed"],
-                not item["form_confirmed"],
                 item["brand_name"],
                 item["strength"] or "",
             ),
@@ -407,14 +447,31 @@ class MedicineIndex:
             collapsed.append(item)
 
         candidate = collapsed[0]
+        needs_review = candidate["needs_review"]
+        review_reason = candidate["review_reason"]
+        if len(collapsed) > 1:
+            runner_up = collapsed[1]
+            # A sibling row of the same family ("CONGESTAL" against "CONGESTAL DAY",
+            # "Telfast 180 mg" against "Telfast") is not an ambiguity worth a flag.
+            # A different drug family that is just as close is.
+            candidate_family = (normalize.name_tokens(candidate["brand_name"] or "") or [""])[0]
+            runner_family = (normalize.name_tokens(runner_up["brand_name"] or "") or [""])[0]
+            different_brand = runner_family != candidate_family
+            if different_brand and candidate["adjusted"] - runner_up["adjusted"] < AMBIGUITY_GAP:
+                needs_review = True
+                review_reason = "; ".join(
+                    part
+                    for part in (review_reason, f"{runner_up['brand_name']} is almost as close")
+                    if part
+                )
         return {
             "raw_line": raw,
             "candidate": candidate,
             "alternatives": collapsed[1:limit],
             "score": candidate["score"],
             "band": candidate["band"],
-            "needs_review": candidate["needs_review"],
-            "review_reason": candidate["review_reason"],
+            "needs_review": needs_review,
+            "review_reason": review_reason,
         }
 
 

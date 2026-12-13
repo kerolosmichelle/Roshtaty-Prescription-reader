@@ -1,0 +1,18 @@
+{
+  "database": "data/roshtaty_medicines.db",
+  "database_sha256": "048ec4fcaf0bbfc2531c50520a33565bb7aac9783f5661faf43261f7ca96c1d7",
+  "files": {
+    "heldout": "ocr_eval_heldout.jsonl.gz",
+    "sample": "ocr_eval_sample.csv",
+    "train": "ocr_eval_train.jsonl.gz"
+  },
+  "generated_by": "backend/tools/build_ocr_eval_set.py",
+  "heldout_cases": 20000,
+  "pool_products": 14075,
+  "products_in_database": 14770,
+  "python": "3.10.12",
+  "seed_heldout": 777001,
+  "seed_train": 20261213,
+  "total_cases": 100000,
+  "train_cases": 80000
+}

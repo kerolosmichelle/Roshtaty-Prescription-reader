@@ -1,0 +1,11 @@
+{
+  "cases": 5000,
+  "database": "data/roshtaty_medicines.db",
+  "database_sha256": "048ec4fcaf0bbfc2531c50520a33565bb7aac9783f5661faf43261f7ca96c1d7",
+  "file": "arabic_eval_heldout.jsonl.gz",
+  "generated_by": "backend/tools/build_arabic_eval_set.py",
+  "note": "Only the community tier carries Arabic names. Every case is built from a row that has one, so this slice measures the Arabic path only.",
+  "pool_products": 3065,
+  "python": "3.10.12",
+  "seed": 20261213
+}

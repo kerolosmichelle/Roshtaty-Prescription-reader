@@ -34,3 +34,7 @@ backend/data/*.sqlite3
 
 # Raw per-case answers from an evaluation run (regenerate with the script)
 data/training/results/_raw/
+
+# Benchmark corpus and results (rebuild with evals/build_corpus.py, same seed)
+evals/corpus/
+evals/results/

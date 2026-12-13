@@ -57,20 +57,27 @@ def _localise(result: dict) -> None:
     result["disclaimer"] = messages.DISCLAIMER_AR
     result["review_notice"] = messages.REVIEW_ONLY_AR
 
-    for finding in result["interactions"]:
-        finding["title"] = messages.finding_title(finding["rule"], finding["ingredients"])
+    # Every field here is read with .get: a line can be a resolved medicine, an
+    # unanswered line or an unchecked one, and no shape is allowed to raise on a
+    # missing key and take the whole analysis down with it.
+    for finding in result.get("interactions") or []:
+        rule = finding.get("rule") or ""
+        ingredients = finding.get("ingredients") or []
+        finding["title"] = messages.finding_title(rule, ingredients)
         finding["message"] = messages.finding_message(finding)
-        finding["severity_label"] = messages.SEVERITY_LABEL_AR.get(
-            finding["severity"], finding["severity"]
-        )
+        severity = finding.get("severity") or "medium"
+        finding["severity_label"] = messages.SEVERITY_LABEL_AR.get(severity, severity)
 
-    for medicine in result["medicines"]:
-        medicine["review_reason"] = messages.review_reason(medicine["review_reason"], "ar")
+    for medicine in result.get("medicines") or []:
+        if medicine.get("status") == "not_in_database":
+            medicine["reason"] = messages.empty_answer_reason(medicine)
+            continue
+        medicine["review_reason"] = messages.review_reason(medicine.get("review_reason"), "ar")
 
-    for item in result["unchecked"]:
+    for item in result.get("unchecked") or []:
         item["reason"] = messages.UNCHECKED_REASON_AR
 
-    for proposal in result["substitutions"]:
+    for proposal in result.get("substitutions") or []:
         proposal["advisory"] = messages.ADVISORY_AR
         if proposal.get("note"):
             proposal["note"] = messages.substitution_note(

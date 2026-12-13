@@ -20,7 +20,7 @@ from services.rx import normalize  # noqa: E402
 from services.rx.fuzzy_match import get_index  # noqa: E402
 from services.rx import messages  # noqa: E402
 from services.rx.line_filter import classify_line, classify_lines  # noqa: E402
-from services.rx.pipeline import analyse_text  # noqa: E402
+from services.rx.pipeline import _localise, analyse_text  # noqa: E402
 
 INDEX = get_index()
 
@@ -254,6 +254,64 @@ class OcrLanguage(unittest.TestCase):
     def test_an_unknown_language_is_an_error(self):
         with self.assertRaises(ValueError):
             resolve_languages("klingon", {"eng"})
+
+
+class ArabicLocaliserShapes(unittest.TestCase):
+    """The Arabic localiser must survive every line shape the API returns.
+
+    A line that resolves to nothing carries "reason", not "review_reason"; a
+    direct [] read on the missing key would have been a 500 on any Arabic
+    request that had such a line.
+    """
+
+    def localise(self, medicines):
+        result = {
+            "disclaimer": "",
+            "review_notice": "",
+            "interactions": [],
+            "unchecked": [],
+            "substitutions": [],
+            "medicines": medicines,
+        }
+        _localise(result)
+        return result
+
+    def test_a_not_in_database_line_is_localised(self):
+        result = self.localise(
+            [
+                {
+                    "status": "not_in_database",
+                    "brand_name": None,
+                    "reason": "not in the database: no product name or ingredient matches ZORBLAX",
+                    "unknown_words": ["ZORBLAX"],
+                }
+            ]
+        )
+        self.assertRegex(result["medicines"][0]["reason"], r"[\u0600-\u06ff]")
+        self.assertIn("ZORBLAX", result["medicines"][0]["reason"])
+
+    def test_a_line_with_no_name_like_text_gets_its_own_reason(self):
+        result = self.localise(
+            [{"status": "not_in_database", "brand_name": None, "reason": "the line has no name-like text"}]
+        )
+        self.assertRegex(result["medicines"][0]["reason"], r"[\u0600-\u06ff]")
+
+    def test_a_medicine_without_a_review_reason_does_not_raise(self):
+        result = self.localise([{"status": "resolved", "brand_name": "Augmentin"}])
+        self.assertEqual(result["medicines"][0]["review_reason"], "")
+
+    def test_missing_optional_blocks_do_not_raise(self):
+        result = {"medicines": [{"status": "resolved", "review_reason": "weak text similarity to this product"}]}
+        _localise(result)
+        self.assertRegex(result["medicines"][0]["review_reason"], r"[\u0600-\u06ff]")
+
+    def test_a_finding_without_optional_fields_does_not_raise(self):
+        result = {
+            "interactions": [{"rule": "label_caution", "severity": "medium", "ingredients": ["A", "B"]}],
+            "medicines": [],
+        }
+        _localise(result)
+        self.assertRegex(result["interactions"][0]["title"], r"[\u0600-\u06ff]")
 
 
 class ArabicGeneratedText(unittest.TestCase):

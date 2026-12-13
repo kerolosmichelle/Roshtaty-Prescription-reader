@@ -52,6 +52,10 @@ NO_ALTERNATIVE_AR = {
 
 SEVERITY_LABEL_AR = {"high": "خطير", "medium": "متوسط", "low": "منخفض"}
 
+EMPTY_ANSWER_AR = "مش موجود في قاعدة البيانات: مفيش منتج أو مادة فعالة بالاسم ده."
+NO_NAME_TEXT_AR = "السطر ملهوش نص يشبه اسم دواء."
+NO_CLOSE_NAME_AR = "مفيش اسم دواء في قاعدة البيانات قريب من السطر ده."
+
 UNCHECKED_REASON_AR = (
     "قاعدة البيانات ملهاش قائمة مكونات للدواء ده، فمفيش فحص تفاعلات ممكن."
 )
@@ -97,6 +101,19 @@ def review_reason(text: str | None, language: str) -> str:
             translated = f"{match.group('name')} قريب جدًا كمان" if match else part
         parts.append(translated)
     return "؛ ".join(parts)
+
+
+def empty_answer_reason(medicine: dict) -> str:
+    """Arabic text for a line the database could not answer."""
+    reason = (medicine.get("reason") or medicine.get("review_reason") or "").lower()
+    if "no name-like text" in reason:
+        return NO_NAME_TEXT_AR
+    if "no medicine name" in reason:
+        return NO_CLOSE_NAME_AR
+    words = medicine.get("unknown_words") or []
+    if words:
+        return EMPTY_ANSWER_AR + " (" + ", ".join(words[:3]) + ")"
+    return EMPTY_ANSWER_AR
 
 
 def finding_title(rule: str, ingredients: list[str]) -> str:

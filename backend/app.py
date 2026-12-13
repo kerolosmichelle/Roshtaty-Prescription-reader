@@ -17,7 +17,7 @@ from flask_cors import CORS
 from PIL import UnidentifiedImageError
 from werkzeug.exceptions import RequestEntityTooLarge
 
-from ocr import LANGUAGE, read_prescription
+from ocr import LANGUAGE, available_languages, read_prescription, resolve_languages
 from paddle_reader import RECOGNIZERS, paddle_available, read_paddle_prescription
 from parser import parse_prescription
 from medicines_lookup import lookup, normalize
@@ -88,6 +88,7 @@ def health():
             "success": True,
             "status": "ok",
             "ocr_language": LANGUAGE,
+            "ocr_languages": sorted(available_languages()),
             "ocr_engines": engines,
             "max_upload_mb": MAX_UPLOAD_MB,
         }
@@ -170,13 +171,25 @@ def extract_text_api():
         return _error("Tesseract is not installed in this environment. Use the text-only lookup for this trial.",
                       503, "ocr_engine_unavailable")
 
+    # Which script to read: "ar", "arabic", "eng+ara", or nothing for the
+    # default. Checked before any work so an unavailable language is a clean 400.
+    language = (
+        request.form.get("language")
+        or request.form.get("ocr_language")
+        or request.form.get("lang")
+    )
+    try:
+        resolve_languages(language)
+    except ValueError as exc:
+        return _error(str(exc), 400, "unsupported_language")
+
     filename = f"{uuid.uuid4().hex}.{extension}"
     image_path = os.path.join(UPLOAD_FOLDER, filename)
     file.save(image_path)
 
     try:
         if engine == "tesseract":
-            ocr_result = read_prescription(image_path)
+            ocr_result = read_prescription(image_path, language)
         else:
             ocr_result = read_paddle_prescription(image_path, engine)
 

@@ -23,6 +23,32 @@ _AR_FOLD = str.maketrans(
 _AR_MARKS = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
 _NON_WORD = re.compile(r"[^0-9A-Z\u0600-\u06ff]+")
 
+# Arabic-Indic digits (an Egyptian keyboard, and many Arabic OCR runs) and the
+# extended Persian forms, with the Arabic decimal and thousands marks.
+_DIGITS = str.maketrans(
+    {
+        **{chr(0x0660 + index): str(index) for index in range(10)},
+        **{chr(0x06F0 + index): str(index) for index in range(10)},
+        0x066B: ".",
+        0x066C: "",
+    }
+)
+
+# Bidi marks Tesseract leaves in Arabic output: invisible, and they break every
+# regex and every exact comparison downstream.
+_BIDI = re.compile(r"[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+
+# The Arabic article is written onto the word it marks. Dropping it on both the
+# line and the database name keeps the two comparable ("القرص" -> "قرص").
+_AR_ARTICLE = re.compile(r"(?<![^\s])\u0627\u0644(?=[\u0621-\u064a]{3,})")
+
+
+def fold_digits(text: str) -> str:
+    """Latin digits and no bidi marks, whatever script the digits came in."""
+    if not text:
+        return ""
+    return _BIDI.sub("", text).translate(_DIGITS)
+
 # Digits OCR swaps for letters inside a name ("Z1THRO", "8ETADERM").
 _LEET = str.maketrans(
     {"0": "O", "1": "I", "2": "Z", "3": "E", "4": "A", "5": "S", "6": "G", "7": "T", "8": "B", "9": "G"}
@@ -47,6 +73,29 @@ FORM_WORDS = {
     "SOLUTION": "solution", "SOL": "solution",
     "PATCH": "patch", "PATCHES": "patch",
 }
+
+# Arabic dosage forms, written the way fold() leaves them (ة -> ه, أ -> ا).
+_ARABIC_FORMS = {
+    "tablet": "قرص اقراص حب حبوب حبه",
+    "capsule": "كبسوله كبسولات كبسول",
+    "syrup": "شراب شربات سيرب",
+    "drops": "نقط قطره قطرات",
+    "suppository": "لبوس لبوسه تحاميل تحميله",
+    "ointment": "مرهم مراهم",
+    "cream": "كريم كريمات",
+    "gel": "جل جيل",
+    "lotion": "لوشن غسول",
+    "injection": "امبول امبوله امبولات فيال فياله حقنه ابره انجكشن",
+    "spray": "بخاخ بخاخه سبراي",
+    "inhaler": "استنشاق",
+    "sachet": "اكياس كيس ساشيه",
+    "solution": "محلول",
+    "suspension": "معلق",
+    "patch": "لاصقه لصقه",
+}
+for _family, _words in _ARABIC_FORMS.items():
+    for _word in _words.split():
+        FORM_WORDS[_word] = _family
 
 # Form codes in the database that mean the same thing to a reader.
 FORM_FAMILIES = {
@@ -73,19 +122,57 @@ NOISE_TOKENS = {
     "DATE", "DATED", "TIME", "TOTAL", "MG/5ML",
 }
 
+# Arabic words that carry no medicine name: strengths, dose words, timings,
+# instructions and letterhead words, as fold() leaves them.
+_ARABIC_NOISE = (
+    "مجم ملجم ميكروجرام ميكروغرام جم جرام غرام مل مللي وحده وحدات "
+    "ملعقه ملاعق صغيره كبيره نصف ربع "
+    "مره مرتين مرات كل ساعه ساعات ساعتين "
+    "يوم ايام يومين يوميا اسبوع اسابيع اسبوعين شهر شهور اشهر لمده مده "
+    "صباحا مساء ليلا ظهرا عصرا قبل بعد الاكل اكل الطعام طعام الوجبات وجبه وجبات "
+    "مع علي الريق ريق معده فارغه عند الحاجه حاجه حسب "
+    "دهان موضعي موضعيا فمويا "
+    "واحد واحده اثنين اتنيين ثلاث ثلاثه اربع اربعه خمس خمسه ست سته سبع سبعه "
+    "ثمان ثمانيه تسع تسعه عشر عشره "
+    "روشته روشته المريض مريض الاسم اسم السن العمر النوع الجنس الوزن العنوان "
+    "التاريخ التشخيص دكتور د عياده مستشفي مركز صيدليه معمل تحاليل هاتف تليفون موبايل"
+)
+NOISE_TOKENS |= set(_ARABIC_NOISE.split())
+
 _DOSE_RE = re.compile(r"^\d+(?:[.,]\d+)?(?:MG|MCG|GM|G|ML|IU|MEQ|%|UNITS?)?$")
 _DOSE_SPLIT_RE = re.compile(r"^(\d+(?:[.,]\d+)?)(MG|MCG|GM|G|ML|IU|MEQ|%|UNITS?)?$")
 _FREQ_RE = re.compile(r"^(?:[0-4]X[0-9]|[X][0-9]|[0-9]X[A-Z]?|[0-9]{1,2}/[0-9]{1,2})$")
-_STRENGTH_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(MG|MCG|GM|G|ML|IU|MEQ|%|UNITS?)(?![A-Z0-9])", re.IGNORECASE)
+_STRENGTH_RE = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*"
+    r"(MG|MCG|GM|G|ML|IU|MEQ|%|UNITS?|"
+    r"ميكروجرام|ميكروغرام|ملجم|مجم|جرام|غرام|جم|وحدات|وحده|مل)"
+    r"(?![A-Z0-9\u0600-\u06ff])",
+    re.IGNORECASE,
+)
+
+# Arabic strength units, reduced to the unit the English path writes.
+_ARABIC_UNITS = {
+    "مجم": "MG",
+    "ملجم": "MG",
+    "ميكروجرام": "MCG",
+    "ميكروغرام": "MCG",
+    "جم": "G",
+    "جرام": "G",
+    "غرام": "G",
+    "مل": "ML",
+    "وحده": "UNITS",
+    "وحدات": "UNITS",
+}
 
 
 def fold(text: str) -> str:
     """Upper-case, fold Arabic variants, strip diacritics, punctuation to space."""
     if not text:
         return ""
-    out = text.strip().upper().translate(_AR_FOLD)
+    out = fold_digits(text).strip().upper().translate(_AR_FOLD)
     out = _AR_MARKS.sub("", out)
     out = _NON_WORD.sub(" ", out)
+    out = _AR_ARTICLE.sub("", out)
     return re.sub(r"\s+", " ", out).strip()
 
 
@@ -150,8 +237,9 @@ def name_tokens(line: str) -> list[str]:
 def strengths(line: str) -> set[str]:
     """Strength strings named on a line, normalised ('500 mg' -> '500MG')."""
     found: set[str] = set()
-    for number, unit in _STRENGTH_RE.findall(line or ""):
-        found.add(f"{number.replace(',', '.')}{unit.upper()}")
+    for number, unit in _STRENGTH_RE.findall(fold_digits(line or "")):
+        unit = _ARABIC_UNITS.get(unit, unit.upper())
+        found.add(f"{number.replace(',', '.')}{unit}")
     return found
 
 

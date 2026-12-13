@@ -54,6 +54,7 @@ _FORM_ORDER = {
 }
 
 _BARE_NUMBER = re.compile(r"(?<![0-9.])(\d{2,4})(?![0-9.])")
+_ARABIC_LETTER = re.compile(r"[\u0621-\u064a]")
 
 
 def _trigrams(text: str) -> set[str]:
@@ -70,6 +71,31 @@ def _band(confidence: float) -> str:
     if confidence >= MEDIUM_BAND:
         return "medium"
     return "low"
+
+
+def _arabic_aliases(name_ar: str | None) -> list[str]:
+    """The Arabic names a prescription line could carry for this product.
+
+    The Arabic name in the database often has the pack and the dosage form
+    transliterated onto it ("أدول 24 كابليتس"), which no one writes on a
+    prescription. The whole name is kept, and so is the brand part in front of
+    that: one word, then two. A name with no Arabic letters is skipped, since it
+    cannot match an Arabic line.
+    """
+    if not name_ar:
+        return []
+    folded = normalize.fold(name_ar)
+    if not _ARABIC_LETTER.search(folded):
+        return []
+    words = folded.split()
+    aliases = [" ".join(words)]
+    for size in (1, 2):
+        if len(words) > size:
+            prefix = " ".join(words[:size])
+            if len(normalize.compact(prefix)) >= 3:
+                aliases.append(prefix)
+    seen: set[str] = set()
+    return [alias for alias in aliases if not (alias in seen or seen.add(alias))]
 
 
 class MedicineIndex:
@@ -190,8 +216,8 @@ class MedicineIndex:
                 if product["name"]:
                     add_alias(product["name"], "brand", tier, product_id)
                     brands.setdefault(normalize.compact(product["name"]), product["name"])
-                if product["name_ar"]:
-                    add_alias(product["name_ar"], "brand_ar", tier, product_id)
+                for arabic in _arabic_aliases(product["name_ar"]):
+                    add_alias(arabic, "brand_ar", tier, product_id)
                 for generic in product["generic_names"]:
                     add_alias(generic, "generic", tier, product_id)
 

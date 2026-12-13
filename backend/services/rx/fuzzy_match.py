@@ -147,9 +147,13 @@ class MedicineIndex:
                 product["name_strength_parts"] = {
                     part.replace(",", ".") for part in normalize.strengths(product["name"] or "")
                 }
-                product["strength_parts"] = product["name_strength_parts"] | {
-                    part.replace(",", ".") for part in normalize.strengths(product["strength_text"] or "")
-                }
+                product["strength_parts"] = normalize.strength_components(
+                    product["name_strength_parts"]
+                    | {
+                        part.replace(",", ".")
+                        for part in normalize.strengths(product["strength_text"] or "")
+                    }
+                )
                 product["form_family"] = normalize.form_family(product["form_code"])
                 product["generic_names"] = []
                 self._products[(product["tier"], product["product_id"])] = product
@@ -373,6 +377,7 @@ class MedicineIndex:
             }
 
         line_strengths = normalize.strengths(raw)
+        line_strength_parts = normalize.strength_components(line_strengths)
         line_forms = normalize.forms(raw)
         line_length = max(1, len(normalize.compact(raw)))
         products: dict[tuple[str, int], dict] = {}
@@ -380,8 +385,10 @@ class MedicineIndex:
         for slot, (score, kind, folded_span, span_length) in best_by_alias.items():
             alias = self._aliases[slot]
             product = self._products[(alias["tier"], alias["product_id"])]
-            strength_confirmed = bool(line_strengths & product["strength_parts"])
-            name_strength_confirmed = bool(line_strengths & product["name_strength_parts"])
+            strength_confirmed = bool(line_strength_parts & product["strength_parts"])
+            name_strength_confirmed = bool(
+                line_strength_parts & normalize.strength_components(product["name_strength_parts"])
+            )
             if not strength_confirmed and not line_strengths:
                 # "Zithromax 500" names a strength without its unit.
                 bare = set(_BARE_NUMBER.findall(normalize.fold(raw)))

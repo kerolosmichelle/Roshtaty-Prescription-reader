@@ -358,10 +358,10 @@ def assemble(name: str, row: dict, rng: random.Random) -> tuple[str, list[str]]:
         head = head + " " + dose
         context.append("dose:" + dose)
 
-    if rng.random() < 0.2:
-        count = rng.choice(COUNTS)
-        head = head + " " + count
-        context.append("count:" + count)
+    # No pack count on the line. The database has no pack column at all
+    # (pack_text is empty on every row) and holds some products more than once
+    # with the same brand, form and strength, so a count on the line could only
+    # ask the matcher to tell apart rows the database cannot tell apart.
 
     if rng.random() < 0.14:
         debris = rng.choice(DEBRIS)

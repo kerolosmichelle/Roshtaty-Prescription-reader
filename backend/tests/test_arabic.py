@@ -231,6 +231,36 @@ class ArabicMedicineNames(unittest.TestCase):
         self.assertEqual(match["candidate"]["brand_name"], "Abimol")
 
 
+class StrengthComparison(unittest.TestCase):
+    """Named cases, the ones a pharmacist would point at."""
+
+    def test_a_syrup_amount_matches_its_concentration(self):
+        line = normalize.strength_components(normalize.strengths("سيتال ١٢٥ مجم شراب"))
+        row = normalize.strength_components({"125MG/5ML"})
+        self.assertEqual(line, {"125MG"})
+        self.assertTrue(line & row)
+
+    def test_plain_mg_matches(self):
+        self.assertTrue(
+            normalize.strength_components(normalize.strengths("500 mg"))
+            & normalize.strength_components({"500MG"})
+        )
+
+    def test_a_compound_strength_keeps_both_parts(self):
+        self.assertEqual(normalize.strength_components({"250MG/5ML"}), {"250MG", "5ML"})
+
+    def test_a_missing_strength_asks_nothing(self):
+        self.assertEqual(normalize.strength_components(normalize.strengths("Amoxil tab")), set())
+
+    def test_the_matcher_confirms_a_concentration_from_the_amount(self):
+        match = INDEX.match_line("أبيمول ١٥٠ مجم شراب")
+        self.assertTrue(match["candidate"]["strength_confirmed"])
+
+    def test_a_wrong_strength_is_not_confirmed(self):
+        match = INDEX.match_line("أبيمول ٥٠٠ مجم شراب")
+        self.assertFalse(match["candidate"]["strength_confirmed"])
+
+
 class OcrLanguage(unittest.TestCase):
     def test_arabic_aliases(self):
         self.assertEqual(resolve_languages("ar", {"eng", "ara"}), "ara")

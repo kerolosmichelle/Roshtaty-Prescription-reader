@@ -147,15 +147,36 @@ def judge(case: dict, match: dict) -> dict:
     truth_brand_key = truth["brand_key"]
     brand_ok = pred_brand_key == truth_brand_key
     form_ok = (not required_forms) or (normalize.form_family(candidate.get("dosage_form_code")) in required_forms)
-    # A product whose own name carries the strength ("Contracton 25mg" with an
-    # empty strength column) satisfies the strength on the line just as well.
-    name_strengths = normalize.strengths(candidate.get("brand_name") or "")
-    strength_ok = (
-        (not line_strengths)
-        or bool(candidate.get("strength_confirmed"))
-        or bool(line_strengths & name_strengths)
+
+    # Strength is judged from the row the line was built from, not from the
+    # matcher's own flag, so a matcher change cannot move this number by itself.
+    # Components are compared because a syrup is written 125MG/5ML and the line
+    # often carries only the 125MG.
+    line_parts = normalize.strength_components(line_strengths)
+    truth_parts = normalize.strength_components(
+        normalize.strengths(truth.get("brand") or "") | normalize.strengths(truth.get("strength") or "")
     )
-    exact_row = candidate.get("tier") == truth["tier"] and candidate.get("product_id") == truth["product_id"]
+    pred_parts = normalize.strength_components(
+        normalize.strengths(candidate.get("brand_name") or "")
+        | normalize.strengths(candidate.get("strength") or "")
+    )
+    # The line has to agree with the row it was built from, and the pick has to
+    # agree with the line. Judged from the text, never from the matcher's flag.
+    strength_ok = (
+        (not line_parts) or bool(line_parts & truth_parts)
+    ) and ((not line_parts) or bool(line_parts & pred_parts))
+
+    # The database holds some products more than once with the same brand, form
+    # and strength, and no pack data to tell those rows apart. Picking either of
+    # them is the same row to a pharmacist, so that counts as the exact row.
+    same_row = (
+        brand_ok
+        and normalize.form_family(candidate.get("dosage_form_code")) == (truth.get("form_family") or None)
+        and pred_parts == truth_parts
+    )
+    exact_row = (
+        candidate.get("tier") == truth["tier"] and candidate.get("product_id") == truth["product_id"]
+    ) or same_row
     right_product = bool(brand_ok and form_ok and strength_ok)
 
     if right_product:

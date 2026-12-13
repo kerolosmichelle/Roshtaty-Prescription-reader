@@ -243,6 +243,23 @@ def strengths(line: str) -> set[str]:
     return found
 
 
+def strength_components(values) -> set[str]:
+    """The parts of a strength, so 125MG matches 125MG/5ML.
+
+    A syrup is written 125MG/5ML and a prescription line often carries only the
+    125MG. Comparing whole strings says those disagree, which is wrong: the
+    first number and unit is the amount of drug, the rest is the volume it is
+    dissolved in.
+    """
+    out: set[str] = set()
+    for value in values or ():
+        for part in re.split(r"[/+\\]", value or ""):
+            part = part.strip().upper()
+            if part:
+                out.add(part)
+    return out
+
+
 def forms(line: str) -> set[str]:
     """Dosage-form families named on a line ('tab' -> 'tablet')."""
     return {FORM_WORDS[token] for token in tokens(line) if token in FORM_WORDS}

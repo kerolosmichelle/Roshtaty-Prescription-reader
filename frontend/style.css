@@ -579,7 +579,15 @@ svg {
     font-weight: 600;
 }
 
-.ocr-engine select {
+.ocr-engine-select {
+    position: relative;
+}
+
+.ocr-engine-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--line-strong);
@@ -587,11 +595,89 @@ svg {
     background: var(--surface);
     color: var(--ink);
     font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
 }
 
-.ocr-engine select:focus-visible {
+.ocr-engine-button:hover {
+    border-color: var(--teal);
+}
+
+.ocr-engine-button:focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 2px;
+}
+
+.ocr-engine-button svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--muted);
+    transition: transform 0.18s ease;
+}
+
+.ocr-engine-button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+.ocr-engine-menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: 0 18px 34px -20px rgba(16, 32, 29, 0.45);
+}
+
+.ocr-engine-option {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: calc(var(--radius-sm) - 3px);
+    color: var(--ink);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ocr-engine-option:hover,
+.ocr-engine-option:focus-visible {
+    background: var(--teal-soft);
+    outline: none;
+}
+
+.ocr-engine-option.is-selected {
+    background: var(--teal-soft);
+}
+
+.ocr-engine-option.is-selected .ocr-engine-option-name::after {
+    content: " \2713";
+    color: var(--teal);
+}
+
+.ocr-engine-option.is-unavailable .ocr-engine-option-name {
+    color: var(--ink-soft);
+}
+
+.ocr-engine-option-tag {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.ocr-engine-note {
+    color: var(--amber);
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.45;
 }
 
 .upload-divider {

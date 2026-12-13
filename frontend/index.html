@@ -149,14 +149,42 @@
                     </button>
                 </div>
 
-                <label class="ocr-engine" for="ocrEngine">
-                    OCR engine
-                    <select id="ocrEngine">
-                        <option value="tesseract">Tesseract</option>
-                        <option value="paddle-en" disabled>PaddleOCR (English)</option>
-                        <option value="paddle-ar" disabled>PaddleOCR (Arabic)</option>
-                    </select>
-                </label>
+                <div class="ocr-engine">
+                    <span class="ocr-engine-label" id="ocrEngineLabel">OCR engine</span>
+
+                    <div class="ocr-engine-select">
+                        <button
+                            class="ocr-engine-button"
+                            id="ocrEngineButton"
+                            type="button"
+                            aria-haspopup="listbox"
+                            aria-expanded="false"
+                            aria-labelledby="ocrEngineLabel ocrEngineValue"
+                        >
+                            <span id="ocrEngineValue">Tesseract</span>
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+
+                        <ul class="ocr-engine-menu" id="ocrEngineMenu" role="listbox" aria-labelledby="ocrEngineLabel" hidden>
+                            <li class="ocr-engine-option" role="option" tabindex="-1" data-value="tesseract" aria-selected="true">
+                                <span class="ocr-engine-option-name">Tesseract</span>
+                                <span class="ocr-engine-option-tag" hidden></span>
+                            </li>
+                            <li class="ocr-engine-option" role="option" tabindex="-1" data-value="paddle-en" aria-selected="false">
+                                <span class="ocr-engine-option-name">PaddleOCR (English)</span>
+                                <span class="ocr-engine-option-tag" hidden></span>
+                            </li>
+                            <li class="ocr-engine-option" role="option" tabindex="-1" data-value="paddle-ar" aria-selected="false">
+                                <span class="ocr-engine-option-name">PaddleOCR (Arabic)</span>
+                                <span class="ocr-engine-option-tag" hidden></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p class="ocr-engine-note" id="ocrEngineNote" hidden></p>
+
+                    <input type="hidden" id="ocrEngine" value="tesseract">
+                </div>
 
                 <button class="button button-primary" id="extractButton" type="button" disabled>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>

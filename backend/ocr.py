@@ -14,6 +14,7 @@ size. Clean scans stop after the first pass, so they stay fast.
 """
 
 import os
+import re
 import shutil
 import time
 
@@ -101,6 +102,20 @@ GOOD_WORDS = 25
 # A line under this confidence is read again on its own at a larger size.
 REOCR_CONFIDENCE = 72.0
 REOCR_MAX_LINES = 18
+
+# A line only counts if it looks like words at all. Confidence alone does not
+# separate text from noise: on a page of cursive handwriting the reader gave
+# 96% to a lone "Date" and 85% to a lone "Q", while a dim but real printed line
+# can sit at 44%. What separates them is shape, so the shape test does the work
+# and the confidence floor only removes lines whose text means nothing. The
+# floor is 40 because on the evaluation set 40 costs no real line and 45 already
+# costs one. See data/training/README.md.
+LINE_MIN_CONFIDENCE = 40.0
+
+# A page is only "readable" when the lines that survive carry real words. On the
+# evaluation set the worst printed page keeps 26 words of three letters or more
+# and a page of cursive handwriting keeps 7, so the floor sits between them.
+PAGE_MIN_WORDS = 12
 
 # Wall-clock guard for the extra passes, in seconds. A page that has already
 # spent this long keeps what it has instead of trying every variant.
@@ -287,6 +302,35 @@ def prepare(image_path):
 # ---------------------------------------------------------------------------
 # OCR
 # ---------------------------------------------------------------------------
+
+_WORD = re.compile(r"[^\W\d_]{3,}", re.UNICODE)
+
+
+def _content_words(text):
+    """Words of three letters or more: what is left when noise is stripped."""
+
+    return _WORD.findall(text)
+
+
+def _line_carries_text(line):
+    """Is this line words, or is it the debris a page leaves behind?
+
+    A prescription line has letters in it and at least one real word. A ruled
+    line, a stray mark, a single glyph or a row of punctuation does not, however
+    confident Tesseract was about it.
+    """
+
+    text = line["text"].strip()
+    if len(text) < 3:
+        return False
+
+    letters = sum(1 for character in text if character.isalpha())
+    visible = sum(1 for character in text if not character.isspace())
+    if visible and letters / visible < 0.5:
+        return False
+
+    return bool(_content_words(text))
+
 
 def _ocr_lines(image, psm, lang=None):
     """One Tesseract pass, returned as lines with their own confidence and box."""
@@ -478,6 +522,9 @@ def read_prescription(image_path, language=None):
         run(otsu, 11, "otsu/sparse")
         merged = _merge_lines(passes)
 
+    # Debris is not worth reading again, and it must not raise the page number.
+    merged = [line for line in merged if _line_carries_text(line)]
+
     # Read the unsure lines again, one at a time, larger.
     unsure = [line for line in merged if line["confidence"] < REOCR_CONFIDENCE]
     if unsure:
@@ -491,7 +538,29 @@ def read_prescription(image_path, language=None):
                 line["confidence"] = better["confidence"]
                 line["reocr"] = True
 
+    merged = [line for line in merged if line["confidence"] >= LINE_MIN_CONFIDENCE]
     merged.sort(key=lambda line: (line["top"], line["left"]))
+
+    content_words = sum(len(_content_words(line["text"])) for line in merged)
+    readable = content_words >= PAGE_MIN_WORDS
+
+    if not readable:
+        # A page of noise is not a page that was read badly, it is a page the
+        # reader could not read. Saying so keeps the matcher from inventing
+        # medicines out of debris.
+        return {
+            "text": "",
+            "confidence": 0.0,
+            "word_count": 0,
+            "language": lang,
+            "lines": [],
+            "readable": False,
+            "content_words": content_words,
+            "skew_degrees": round(prepared["angle"], 2),
+            "passes": attempts,
+            "processing_ms": round((time.perf_counter() - started) * 1000),
+        }
+
     text = "\n".join(line["text"] for line in merged).strip()
     confidence = _line_confidence(merged)
     word_count = sum(len(line["text"].split()) for line in merged)
@@ -501,6 +570,8 @@ def read_prescription(image_path, language=None):
         "confidence": confidence,
         "word_count": word_count,
         "language": lang,
+        "readable": True,
+        "content_words": content_words,
         "lines": [
             {
                 "text": line["text"],

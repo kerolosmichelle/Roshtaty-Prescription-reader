@@ -9,7 +9,7 @@ code the API calls.
 | --- | --- |
 | `ocr_eval_train.jsonl.gz` | 80,000 cases, mangling seed 20261213 |
 | `ocr_eval_heldout.jsonl.gz` | 20,000 cases, mangling seed 777001 |
-| `real_prescription_lines.jsonl` | the three lines from his own handwritten prescription |
+| `hand_transcribed_prescription_lines.jsonl` | three lines transcribed by hand from his own handwritten prescription (not OCR output) |
 | `ocr_eval_sample.csv` | 300 cases as a spreadsheet, for eyeballing |
 | `arabic_eval_heldout.jsonl.gz` | 5,000 Arabic prescription lines, from `build_arabic_eval_set.py` |
 | `arabic_eval_sample.csv` | 150 of them as a spreadsheet |
@@ -149,11 +149,39 @@ The number that would mean something for the product is the same measurement on
 real prescription photos with the lines labelled by a pharmacist. That set does
 not exist yet.
 
-## The real prescription lines
+## The hand-transcribed prescription lines
 
-`real_prescription_lines.jsonl` holds the three items from the handwritten
-prescription photo he sent on 13 December 2026, with the product row each one
-means. They are in the file as written on the photo, not mangled.
+`hand_transcribed_prescription_lines.jsonl` holds three items read off the
+handwritten prescription photo he sent on 13 December 2026, with the product row
+each one means. They are in the file as written on the photo, not mangled.
+
+**What produced them: a person, not the reader.** The file used to be called
+`real_prescription_lines.jsonl` and its rows said `"source": "real_prescription"`,
+which read as if the OCR engine had returned those strings. It did not. On that
+photo, measured on 13 December 2026: plain Tesseract with no preprocessing
+returns 30 lines of debris, the reader before this work returns 16, and the
+reader with the phone-photo pipeline returns 31, in English and in English plus
+Arabic; none of the three configurations produces any of these three lines, and
+the reader recovers **0 of 3 medicines**. A tight crop of each handwritten line
+on its own, upscaled, still gives `Ganka`, `tela eos` and `eh fe` at 0 to 22%
+confidence, so the limit is Tesseract reading cursive, not page segmentation or
+preprocessing. The rows now say `"source": "hand_transcription"` and carry a
+`provenance` field; the file name says it too.
+
+What this affects, so the record is honest:
+
+- `results/real_results.json`, `results/real_summary.md` and
+  `results/worst_failures_real.csv` were produced from these three lines before
+  the rename. They describe how the matcher handles three hand-written lines. They
+  are left as they were, and they say nothing about what the reader can read.
+- `backend/tests/test_pipeline.py::test_the_three_real_lines_are_matched` and the
+  `test_garbled_ocr.py` cases commented as "real line 1/2/3" still test the
+  matcher, which is what they are for. Their premise, that these strings came out
+  of the reader, was wrong; the tests are not.
+- `evals/README.md` pointed at the old file name as the honest evidence for real
+  handwriting. It now says what the file is.
+- `backend/tools/evaluate_matcher.py --split real` still runs these lines, and now
+  prints a line saying they were transcribed by hand.
 
 An earlier prescription, read out on 25 November 2026 (Angiflash, Stopadol Cold,
 Evastine), is not in the set. Angiflash is not in the database at all, and the
@@ -202,8 +230,9 @@ in this branch, scored 63.0% right product with 65.4% precision in the high band
 on 77% of lines. The fixes moved both numbers, and the high band now covers
 about half the lines instead of three quarters.
 
-The three real prescription lines land on the right product, in the high band,
-with no review flag: `results/real_results.json`.
+The three hand-transcribed prescription lines land on the right product, in the
+high band, with no review flag: `results/real_results.json`. That is the matcher
+working on a human's reading of a photo the reader cannot read at all.
 
 ## The Arabic slice
 
@@ -294,3 +323,53 @@ What this does not show: handwriting. Every image here is printed text, and the
 reader still reads a handwritten prescription badly. A handwriting number needs
 handwritten prescriptions with the text written out by hand, which the repo does
 not have.
+
+## When a page cannot be read
+
+The reader used to report whatever it produced. On the handwritten photo that was
+31 lines of debris at 46% confidence, and the matcher turned some of them into
+medicines. Two gates now stand between the page and the result:
+
+- **A line counts only if it looks like words**: at least three characters, at
+  least half of them letters, at least one word of three letters or more, and a
+  confidence of at least 40. Debris is dropped before the per-line re-read, so it
+  costs no time, and it cannot raise the page number.
+- **A page is readable only if the surviving lines carry at least 12 words of
+  three letters or more.** Below that, `read_prescription` returns empty text and
+  `readable: False`, and the API answers 422 "No readable text was found", which
+  it already did for an empty page.
+
+Where the numbers come from, over 203 lines from the 12 evaluation images plus
+the handwritten page:
+
+| group | lines | confidence min | p10 | median | max |
+| --- | --- | --- | --- | --- | --- |
+| lines that match a ground-truth line | 106 | 44 | 76 | 93 | 96 |
+| lines that look like text but match nothing | 63 | 10 | 26 | 64 | 96 |
+| lines that do not look like text (debris) | 65 | 0 | 13 | 46 | 96 |
+
+Confidence does not separate text from debris: the debris group reaches 96% on
+short tokens ("Rx" 96, "Advice" 96, and on the handwritten page "Q" 85 and "Nt"
+73), while real content goes down to 44% on a dim page. Shape separates them, so
+the shape test does the separating and the floor is set where it costs nothing:
+40 costs no real line on the evaluation set, 45 costs one, 50 costs three, 55
+costs four. Page word counts do separate cleanly: the worst printed page keeps 26
+words, the handwritten page keeps 7, so the page floor sits at 12.
+
+Effect on the printed evaluation set (`ocr_new.json` against `ocr_gated.json`):
+
+| | before the gate | after |
+| --- | --- | --- |
+| lines resolved (of 150) | 94 | 94 |
+| medicine lines resolved (of 42) | 35 | 35 |
+| mean confidence, photos | 79.23 | 81.41 |
+| mean character error rate, photos | 0.28 | 0.29 |
+| mean seconds per page | 4.23 | 3.99 |
+
+The error rate cost is real and it is all on the two dim pages (0.47 -> 0.52 and
+0.57 -> 0.61), where the lines the gate drops were most of what the page had. On
+a page too dark to read, the error rate now measures an emptier page.
+
+On the handwritten photo: before the gate, 31 lines and 46.0% confidence with 0
+of 3 medicines; after, `readable: False`, no lines, no medicines. Same reading,
+honest number.

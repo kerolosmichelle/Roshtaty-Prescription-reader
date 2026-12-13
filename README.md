@@ -193,6 +193,24 @@ However, this should not be treated as a guarantee that every part of the curren
 
 For testing and demonstrations, use sample or appropriately anonymized prescriptions.
 
+## Evaluation Set
+
+`data/training/` holds a 100,000 case set of OCR-style prescription lines, each
+with the product row it was built from, plus the scripts that build it and
+measure the medicine matcher against it.
+
+```bash
+python3 backend/tools/build_ocr_eval_set.py --out data/training
+python3 backend/tools/evaluate_matcher.py --split both
+```
+
+The held-out split is mangled with a different seed from the train split, so the
+held-out number is the one to read. The set measures how well the matcher
+recovers the right product from damaged text. It does not measure clinical
+accuracy, and it does not train or measure the OCR engine, which would need real
+prescription images with labelled text. `data/training/README.md` has the
+results, the damage the lines carry, and the caveats.
+
 ## Limitations
 
 Handwritten prescriptions can be difficult to read, and OCR may misinterpret medicine names, strengths, or dosage instructions. Extracted information may also be incomplete or incorrectly categorized.

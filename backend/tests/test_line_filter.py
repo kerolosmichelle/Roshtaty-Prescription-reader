@@ -101,5 +101,22 @@ class MedicineLines(unittest.TestCase):
             self.assertTrue(label["reason"])
 
 
+class LetterheadIsNotAMedicine(unittest.TestCase):
+    """A department line used to reach the drug matcher as a medicine."""
+
+    def test_internal_medicine(self):
+        self.assertEqual(kind("Internal Medicine"), "doctor")
+
+    def test_family_medicine(self):
+        self.assertEqual(kind("Family Medicine"), "doctor")
+
+    def test_department_line(self):
+        self.assertEqual(kind("Internal Medicine Department"), "doctor")
+
+    def test_a_real_medicine_line_is_still_a_medicine(self):
+        self.assertEqual(kind("Augmentin 1 gm tab"), "medicine")
+        self.assertEqual(kind("Congestal tab"), "medicine")
+
+
 if __name__ == "__main__":
     unittest.main()

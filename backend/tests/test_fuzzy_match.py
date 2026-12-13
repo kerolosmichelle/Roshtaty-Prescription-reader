@@ -163,5 +163,62 @@ class GenericAndFallbackBehaviour(unittest.TestCase):
         self.assertLess(time.perf_counter() - started, 5.0)
 
 
+class DefectsFoundOnTheEvaluationSet(unittest.TestCase):
+    """Five defects that a smaller evaluation run surfaced, one test each."""
+
+    def test_strength_spelled_out_in_the_product_name(self):
+        # PANADOL EXTRA used to win here: the strength on the line was stripped
+        # before matching and only the other row had a strength column.
+        result = candidate("Panadol 500 mg tab")
+        self.assertEqual(result["brand_name"], "Panadol 500 mg")
+        self.assertTrue(result["strength_confirmed"])
+        self.assertEqual(result["band"], "high")
+
+    def test_second_product_with_the_strength_in_its_name(self):
+        result = candidate("Telfast 180 mg")
+        self.assertEqual(result["brand_name"], "Telfast 180 mg")
+
+    def test_the_form_on_the_line_settles_the_tie(self):
+        self.assertEqual(candidate("Otrivin spray")["dosage_form"], "Nasal spray")
+        self.assertEqual(candidate("Declofenac gel")["dosage_form"], "Gel")
+        self.assertEqual(candidate("Augmentin susp 457mg/5ml")["dosage_form"], "Suspension")
+
+    def test_longer_brand_beats_the_shorter_one_it_starts_with(self):
+        result = candidate("Glucophage Xr")
+        self.assertEqual(result["brand_name"].upper(), "GLUCOPHAGE XR")
+
+    def test_capsule_line_lands_on_the_row_that_has_the_ingredients(self):
+        # The official ACAPRIL tablet carries no ingredient list, so the
+        # enalapril and valsartan contraindication was never checked.
+        result = candidate("Acapril cap 20mg")
+        self.assertEqual(result["dosage_form"], "Capsule")
+        self.assertTrue(result["has_composition"])
+        self.assertTrue(result["generic_names"])
+
+
+class ConfidenceBandsAreHonest(unittest.TestCase):
+    def test_a_form_no_row_has_is_never_high_band(self):
+        result = match("Congestal capsule")
+        self.assertNotEqual(result["band"], "high")
+        self.assertTrue(result["needs_review"])
+        self.assertIn("form", result["review_reason"])
+
+    def test_two_drug_families_that_close_are_flagged(self):
+        result = match("xi thro tab z a4 s")
+        self.assertTrue(result["needs_review"])
+        self.assertIn("almost as close", result["review_reason"])
+
+    def test_a_clear_pick_is_not_flagged_for_review(self):
+        for line in (
+            "Congestal tab",
+            "Zithromax tab 500mg 24",
+            "Betaderm Cream",
+            "Panadol 500 mg tab",
+            "Glucophage Xr",
+            "Otrivin spray",
+        ):
+            self.assertFalse(match(line)["needs_review"], line)
+
+
 if __name__ == "__main__":
     unittest.main()

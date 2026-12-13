@@ -24,12 +24,6 @@ else
         fail "Python 3.10 or newer is required. Found $("$PY" -V 2>&1) at $(command -v "$PY")."
     fi
 
-    # numpy is pinned below 2.3 and numpy has no wheel for 3.14 in that range, so
-    # pip would try to build it from source and fail halfway through setup.
-    if ! "$PY" -c 'import sys; sys.exit(0 if sys.version_info < (3, 14) else 1)' 2>/dev/null; then
-        fail "Python $("$PY" -c 'import sys; print("%d.%d" % sys.version_info[:2])') is newer than this project can install: the pinned numpy has no wheel for it yet. Install Python 3.13 and run this again."
-    fi
-
     say "Python: $("$PY" -V 2>&1) ($(command -v "$PY"))"
     say "Virtual environment: creating $VENV"
     "$PY" -m venv "$VENV" || fail "Could not create the virtual environment. On Debian/Ubuntu, install python3-venv first: sudo apt install python3-venv"
